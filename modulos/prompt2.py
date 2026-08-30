@@ -8,6 +8,8 @@
 import re
 import json
 import os
+import hashlib
+from time import perf_counter
 from google import genai
 from google.genai import types as genai_types
 from config import MODELO_LLM, MAX_TOKENS_NARRATIVA
@@ -157,11 +159,17 @@ def executar_prompt_narrativa(
     ticker:            str,
     nome_empresa:      str,
     periodo:           str = "",
+    retornar_telemetria: bool = False,
 ) -> dict:
     """
     Gera a narrativa para o investidor usando os dados do Prompt 1.
     Aceita `periodo` externo (do orquestrador) para não depender do Prompt 1.
     Sempre retorna um dict com chaves: sucesso, narrativa_completa, secoes, periodo.
+
+    Com `retornar_telemetria=True` o retorno ganha a chave "telemetria" (ver
+    _montar_telemetria) em TODOS os caminhos, inclusive nos de erro — assim quem
+    mede não precisa tratar a ausência da chave. O padrão é False para não
+    alterar o contrato consumido por orquestrador.py, app.py e api.py.
     """
     dados   = dados_extracao.get("dados", {})
     periodo = periodo or dados.get("periodo_referencia", "nao identificado")
@@ -175,15 +183,29 @@ def executar_prompt_narrativa(
         periodo            = periodo,
     )
 
+    # O modelo é lido do namespace do módulo no INSTANTE da chamada: avaliações
+    # comparativas reatribuem MODELO_LLM em runtime, e é esse valor — não o do
+    # config.py — que precisa constar da telemetria. Passar `modelo_efetivo` ao
+    # generate_content garante que o registrado é literalmente o que foi enviado.
+    modelo_efetivo = MODELO_LLM
+    # Prova de que dois modelos receberam entrada idêntica: hash da string exata.
+    hash_prompt = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+    latencia_s  = None
+
     try:
+        # A janela de medição cobre APENAS a chamada de rede. Montagem do prompt,
+        # leitura de resp.text e parsing ficam de fora de propósito: o que se quer
+        # comparar entre modelos é o tempo de geração, não o overhead do processo.
+        _t0  = perf_counter()
         resp = cliente.models.generate_content(
-            model    = MODELO_LLM,
+            model    = modelo_efetivo,
             contents = prompt,
             config   = genai_types.GenerateContentConfig(
                 temperature       = 0.3,   # alguma fluidez narrativa, sem alucinação
                 max_output_tokens = MAX_TOKENS_NARRATIVA,
             ),
         )
+        latencia_s = perf_counter() - _t0
         texto = resp.text
     except Exception as e:
         erro_str = str(e).lower()
@@ -201,13 +223,19 @@ def executar_prompt_narrativa(
             msg = "Chave de API Gemini inválida ou sem permissão. Verifique a API Key informada."
         else:
             msg = f"Erro na API Gemini ao gerar narrativa: {e}"
-        return {
+        saida = {
             "sucesso":            False,
             "erro":               msg,
             "narrativa_completa": "",
             "secoes":             {s: "" for s in _SECOES_CANONICAS},
             "periodo":            periodo,
         }
+        if retornar_telemetria:
+            # Sem resposta: tokens e finish_reason ficam None, mas o modelo e o
+            # hash do prompt ainda identificam a tentativa que falhou.
+            saida["telemetria"] = _montar_telemetria(
+                modelo_efetivo, hash_prompt, latencia_s, None, None)
+        return saida
 
     # Verifica se a resposta foi interrompida pelo limite de tokens
     finish = "STOP"
@@ -216,6 +244,9 @@ def executar_prompt_narrativa(
             finish = resp.candidates[0].finish_reason.name
     except Exception:
         pass
+
+    telemetria = (_montar_telemetria(modelo_efetivo, hash_prompt, latencia_s, resp, finish)
+                  if retornar_telemetria else None)
 
     secoes = _parsear_secoes(texto)
 
@@ -234,19 +265,55 @@ def executar_prompt_narrativa(
                 "A narrativa gerada não continha seções legíveis. "
                 "Tente novamente. Se o problema persistir, verifique a API Key."
             )
-        return {
+        saida = {
             "sucesso":            False,
             "erro":               msg,
             "narrativa_completa": texto,
             "secoes":             secoes,
             "periodo":            periodo,
         }
+        if telemetria is not None:
+            saida["telemetria"] = telemetria
+        return saida
 
-    return {
+    saida = {
         "sucesso":            True,
         "narrativa_completa": texto,
         "secoes":             secoes,
         "periodo":            periodo,
+    }
+    if telemetria is not None:
+        saida["telemetria"] = telemetria
+    return saida
+
+
+def _montar_telemetria(modelo_efetivo: str, hash_prompt: str,
+                       latencia_s, resp, finish) -> dict:
+    """
+    Telemetria da chamada de redação, para comparação entre modelos.
+
+    `tokens_raciocinio` (thoughts_token_count) importa porque os modelos da
+    linha 2.5 raciocinam antes de responder, e esse consumo NÃO aparece em
+    candidates_token_count — ignorá-lo subestima o custo do Pro. Todos os
+    campos de token são lidos defensivamente: a SDK omite os que não se
+    aplicam ao modelo, e ausência vira None, nunca zero (zero seria uma
+    afirmação falsa sobre o consumo).
+    """
+    uso = getattr(resp, "usage_metadata", None) if resp is not None else None
+
+    def _token(campo: str):
+        valor = getattr(uso, campo, None) if uso is not None else None
+        return int(valor) if isinstance(valor, int) else None
+
+    return {
+        "modelo_efetivo":    modelo_efetivo,
+        "hash_prompt":       hash_prompt,
+        "latencia_s":        round(latencia_s, 3) if latencia_s is not None else None,
+        "tokens_prompt":     _token("prompt_token_count"),
+        "tokens_saida":      _token("candidates_token_count"),
+        "tokens_raciocinio": _token("thoughts_token_count"),
+        "tokens_total":      _token("total_token_count"),
+        "finish_reason":     finish,
     }
 
 

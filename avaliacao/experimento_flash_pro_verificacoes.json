@@ -1,0 +1,496 @@
+{
+  "WEGE3_flash_exec1": {
+    "ticker": "WEGE3",
+    "empresa": "WEG S.A.",
+    "modelo": "flash",
+    "modelo_id": "gemini-2.5-flash",
+    "execucao": 1,
+    "ordem_global": 1,
+    "timestamp": "2026-08-30T20:25:25.156308+00:00",
+    "hashes": {
+      "documento": "3be520b57bb051ae4a77337c2ecaade38fc7d005381412444feaa474a84bf19d",
+      "contexto": "dac77fcd847e51fad23e687fe09a77f54b977c50a82d1d380047688dfcf801dd",
+      "prompt": "d560dbbbd99a12e1c4d52b2ae2d80bbb338bcfa490d126b070ddf547cc2fde3f"
+    },
+    "telemetria": {
+      "modelo_efetivo": "gemini-2.5-flash",
+      "hash_prompt": "d560dbbbd99a12e1c4d52b2ae2d80bbb338bcfa490d126b070ddf547cc2fde3f",
+      "latencia_s": 30.428,
+      "tokens_prompt": 4467,
+      "tokens_saida": 1116,
+      "tokens_raciocinio": 4395,
+      "tokens_total": 9978,
+      "finish_reason": "STOP"
+    },
+    "resumo": {
+      "total_numeros": 31,
+      "conferem": 31,
+      "divergentes": 0,
+      "nao_encontrados": 0,
+      "taxa_conformidade": 100.0,
+      "escopo": "Verifica valores monetários, percentuais e razões citados no texto, com sinal e direção. Não verifica afirmações qualitativas nem números por extenso."
+    },
+    "verificacoes": [
+      {
+        "secao": "RESUMO",
+        "trecho": "R$ 1,58 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,58 bilhões",
+        "origem_fato": "métrica calculada: lucro_liquido.valor_atual"
+      },
+      {
+        "secao": "RESUMO",
+        "trecho": "6,1%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-6,1%",
+        "origem_fato": "métrica calculada: receita_principal.variacao_pct"
+      },
+      {
+        "secao": "RESUMO",
+        "trecho": "3,5%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,5%",
+        "origem_fato": "métrica calculada: lucro_liquido.variacao_pct"
+      },
+      {
+        "secao": "O QUE A EMPRESA FATURA",
+        "trecho": "R$ 9,47 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 9,47 bilhões",
+        "origem_fato": "métrica calculada: receita_principal.valor_atual"
+      },
+      {
+        "secao": "O QUE A EMPRESA FATURA",
+        "trecho": "6,1%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-6,1%",
+        "origem_fato": "métrica calculada: receita_principal.variacao_pct"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "R$ 1,58 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,58 bilhões",
+        "origem_fato": "métrica calculada: lucro_liquido.valor_atual"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "R$ 100",
+        "tipo": "reais",
+        "veredito": "IGNORADO",
+        "fato_mais_proximo": null,
+        "origem_fato": "recurso didático (não conta na taxa)"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "R$ 16,68",
+        "tipo": "reais",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 16,68",
+        "origem_fato": "métrica calculada: lucro_liquido.contexto_por_100_reais"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "3,5%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,5%",
+        "origem_fato": "métrica calculada: lucro_liquido.variacao_pct"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "6,1%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-6,1%",
+        "origem_fato": "métrica calculada: receita_principal.variacao_pct"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "4,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-4,9%",
+        "origem_fato": "métrica calculada: outros_destaques"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 10,57 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 10,57 bilhões",
+        "origem_fato": "métrica calculada: endividamento.liquidez_total"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 4,09 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 4,09 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_bruta"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "-R$ 6,47 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-R$ 6,47 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_liquida"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 774,42 milhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 774,42 milhões",
+        "origem_fato": "métrica calculada: endividamento.passivos_arrendamento"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 4,87 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 4,87 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_bruta_com_arrendamentos"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "10,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-10,9%",
+        "origem_fato": "métrica calculada: endividamento.variacao_divida_pct"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "-R$ 6,47 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-R$ 6,47 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_liquida"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 4,09 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 4,09 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_bruta"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 1,26 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,26 bilhões",
+        "origem_fato": "documento CVM: \"Caixa Líquido Atividades Operacionais\" = 1.262.449 (R$ mil)"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 540,54 milhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 540,54 milhões",
+        "origem_fato": "documento CVM: \"Caixa Líquido Atividades Operacionais\" (anterior) = 540.543 (R$ mil)"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 19,08 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 19,08 bilhões",
+        "origem_fato": "métrica calculada: outros_destaques"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "10,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-10,9%",
+        "origem_fato": "métrica calculada: endividamento.variacao_divida_pct"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "2,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "2,9%",
+        "origem_fato": "métrica calculada: outros_destaques"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "R$ 9,47 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 9,47 bilhões",
+        "origem_fato": "métrica calculada: receita_principal.valor_atual"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "R$ 1,58 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,58 bilhões",
+        "origem_fato": "métrica calculada: lucro_liquido.valor_atual"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "R$ 2,10 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 2,10 bilhões",
+        "origem_fato": "métrica calculada: ebitda.valor_atual"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "R$ 1,85 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,85 bilhões",
+        "origem_fato": "métrica calculada: outros_destaques"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "6,1%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-6,1%",
+        "origem_fato": "métrica calculada: receita_principal.variacao_pct"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "3,5%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,5%",
+        "origem_fato": "métrica calculada: lucro_liquido.variacao_pct"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "3,2%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,2%",
+        "origem_fato": "métrica calculada: ebitda.variacao_pct"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "4,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-4,9%",
+        "origem_fato": "métrica calculada: outros_destaques"
+      }
+    ],
+    "narrativa_completa": "Olá! Vamos entender juntos os resultados da WEG S.A. (WEGE3) para o 1º trimestre de 2026.\n\n### RESUMO\nA WEG S.A. apresentou uma queda tanto na receita quanto no lucro no 1º trimestre de 2026, encerrado em 31/03/2026, em comparação com o mesmo período do ano anterior. A receita de venda de bens e/ou serviços caiu 6,1%, e o lucro líquido diminuiu 3,5%, atingindo R$ 1,58 bilhões. Apesar da queda nos resultados operacionais, a empresa mantém uma posição de caixa muito confortável, com mais dinheiro disponível do que dívidas. A atenção principal deve ser dada à diminuição do faturamento e do lucro.\n\n### O QUE A EMPRESA FATURA\nA WEG S.A. gera sua receita principalmente pela venda de bens e/ou serviços. No 1º trimestre de 2026, a empresa faturou R$ 9,47 bilhões. Esse valor representa o dinheiro que entrou na empresa por suas atividades principais. Em comparação com o 1º trimestre de 2025 (mesmo período do ano anterior), o faturamento da empresa caiu 6,1%.\n\n### LUCRO\nNo 1º trimestre de 2026, a WEG S.A. lucrou R$ 1,58 bilhões. Esse resultado representa uma queda de 3,5% em relação ao 1º trimestre de 2025 (mesmo período do ano anterior). Para contextualizar, a cada R$ 100 que a empresa faturou, sobraram R$ 16,68 de lucro. A queda no lucro pode ser atribuída principalmente à diminuição da receita, que caiu em um percentual maior (6,1%) do que o lucro. O resultado operacional (antes de juros e impostos) também caiu 4,9%, indicando uma menor eficiência na geração de lucro das operações.\n\n### SAÚDE DO CAIXA E DÍVIDAS\nA empresa tem uma situação financeira bastante robusta. O dinheiro disponível, que inclui o caixa e equivalentes mais as aplicações financeiras de curto prazo (liquidez total), somava R$ 10,57 bilhões. Em relação às dívidas, a dívida bruta da empresa era de R$ 4,09 bilhões, o que representa uma redução de 10,9% em comparação com 31/12/2025 (fechamento do exercício anterior). A empresa possui uma dívida líquida negativa de -R$ 6,47 bilhões, o que significa que ela tem mais dinheiro em caixa e aplicações do que dívidas. Além dos empréstimos, a empresa também tem R$ 774,42 milhões em passivos de arrendamento (compromissos de aluguéis contratados), elevando a dívida bruta com arrendamentos para R$ 4,87 bilhões. Na prática, isso significa que a WEG S.A. tem uma posição de caixa muito confortável e está bem capitalizada, com recursos suficientes para cobrir suas obrigações.\n\n### O QUE FOI POSITIVO\n- A empresa mantém uma posição financeira sólida, com mais dinheiro em caixa e aplicações do que dívidas, resultando em uma dívida líquida de -R$ 6,47 bilhões.\n- A dívida bruta da empresa diminuiu 10,9%, para R$ 4,09 bilhões, em comparação com 31/12/2025.\n- O caixa líquido gerado pelas atividades operacionais aumentou significativamente para R$ 1,26 bilhões, comparado a R$ 540,54 milhões no período anterior, mostrando uma melhoria na geração de recursos do negócio.\n- O Patrimônio Líquido (o valor que pertence aos donos da empresa) cresceu 2,9%, atingindo R$ 19,08 bilhões.\n\n### O QUE MERECE ATENÇÃO\n- A receita de venda de bens e/ou serviços caiu 6,1% para R$ 9,47 bilhões em relação ao 1º trimestre de 2025 (mesmo período do ano anterior).\n- O lucro líquido da empresa diminuiu 3,5%, totalizando R$ 1,58 bilhões, em comparação com o 1º trimestre de 2025 (mesmo período do ano anterior).\n- O EBITDA (lucro antes de descontar juros, impostos e depreciação) caiu 3,2%, atingindo R$ 2,10 bilhões, em relação ao 1º trimestre de 2025 (mesmo período do ano anterior).\n- O resultado operacional (antes de juros e impostos) também apresentou queda de 4,9%, para R$ 1,85 bilhões.\n\n### LIMITAÇÕES DESTA ANÁLISE\nNão foram identificados dados ausentes específicos que pudessem limitar esta análise. Esta análise é baseada nos dados estruturados do relatório da CVM e não substitui a leitura do documento completo."
+  },
+  "WEGE3_pro_exec1": {
+    "ticker": "WEGE3",
+    "empresa": "WEG S.A.",
+    "modelo": "pro",
+    "modelo_id": "gemini-2.5-pro",
+    "execucao": 1,
+    "ordem_global": 2,
+    "timestamp": "2026-08-30T20:25:57.088130+00:00",
+    "hashes": {
+      "documento": "3be520b57bb051ae4a77337c2ecaade38fc7d005381412444feaa474a84bf19d",
+      "contexto": "dac77fcd847e51fad23e687fe09a77f54b977c50a82d1d380047688dfcf801dd",
+      "prompt": "d560dbbbd99a12e1c4d52b2ae2d80bbb338bcfa490d126b070ddf547cc2fde3f"
+    },
+    "telemetria": {
+      "modelo_efetivo": "gemini-2.5-pro",
+      "hash_prompt": "d560dbbbd99a12e1c4d52b2ae2d80bbb338bcfa490d126b070ddf547cc2fde3f",
+      "latencia_s": 30.932,
+      "tokens_prompt": 4467,
+      "tokens_saida": 871,
+      "tokens_raciocinio": 3525,
+      "tokens_total": 8863,
+      "finish_reason": "STOP"
+    },
+    "resumo": {
+      "total_numeros": 20,
+      "conferem": 20,
+      "divergentes": 0,
+      "nao_encontrados": 0,
+      "taxa_conformidade": 100.0,
+      "escopo": "Verifica valores monetários, percentuais e razões citados no texto, com sinal e direção. Não verifica afirmações qualitativas nem números por extenso."
+    },
+    "verificacoes": [
+      {
+        "secao": "RESUMO",
+        "trecho": "R$ 1,58 bilhão",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,58 bilhões",
+        "origem_fato": "métrica calculada: lucro_liquido.valor_atual"
+      },
+      {
+        "secao": "RESUMO",
+        "trecho": "3,5%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,5%",
+        "origem_fato": "métrica calculada: lucro_liquido.variacao_pct"
+      },
+      {
+        "secao": "O QUE A EMPRESA FATURA",
+        "trecho": "R$ 9,47 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 9,47 bilhões",
+        "origem_fato": "métrica calculada: receita_principal.valor_atual"
+      },
+      {
+        "secao": "O QUE A EMPRESA FATURA",
+        "trecho": "6,1%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-6,1%",
+        "origem_fato": "métrica calculada: receita_principal.variacao_pct"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "R$ 1,58 bilhão",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,58 bilhões",
+        "origem_fato": "métrica calculada: lucro_liquido.valor_atual"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "R$ 100",
+        "tipo": "reais",
+        "veredito": "IGNORADO",
+        "fato_mais_proximo": null,
+        "origem_fato": "recurso didático (não conta na taxa)"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "R$ 16,68",
+        "tipo": "reais",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 16,68",
+        "origem_fato": "métrica calculada: lucro_liquido.contexto_por_100_reais"
+      },
+      {
+        "secao": "LUCRO",
+        "trecho": "3,5%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,5%",
+        "origem_fato": "métrica calculada: lucro_liquido.variacao_pct"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 10,57 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 10,57 bilhões",
+        "origem_fato": "métrica calculada: endividamento.liquidez_total"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 4,09 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 4,09 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_bruta"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 6,47 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-R$ 6,47 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_liquida"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "R$ 774,42 milhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 774,42 milhões",
+        "origem_fato": "métrica calculada: endividamento.passivos_arrendamento"
+      },
+      {
+        "secao": "SAUDE DO CAIXA E DIVIDAS",
+        "trecho": "10,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-10,9%",
+        "origem_fato": "métrica calculada: endividamento.variacao_divida_pct"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 10,57 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 10,57 bilhões",
+        "origem_fato": "métrica calculada: endividamento.liquidez_total"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 4,09 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 4,09 bilhões",
+        "origem_fato": "métrica calculada: endividamento.divida_bruta"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "R$ 1,26 bilhão",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 1,26 bilhões",
+        "origem_fato": "documento CVM: \"Caixa Líquido Atividades Operacionais\" = 1.262.449 (R$ mil)"
+      },
+      {
+        "secao": "O QUE FOI POSITIVO",
+        "trecho": "10,9%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-10,9%",
+        "origem_fato": "métrica calculada: endividamento.variacao_divida_pct"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "R$ 2,33 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 2,33 bilhões",
+        "origem_fato": "documento CVM: \"Caixa Gerado nas Operações\" = 2.328.690 (R$ mil)"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "R$ 2,71 bilhões",
+        "tipo": "moeda",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "R$ 2,71 bilhões",
+        "origem_fato": "documento CVM: \"Caixa Gerado nas Operações\" (anterior) = 2.707.800 (R$ mil)"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "6,1%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-6,1%",
+        "origem_fato": "métrica calculada: receita_principal.variacao_pct"
+      },
+      {
+        "secao": "O QUE MERECE ATENCAO",
+        "trecho": "3,5%",
+        "tipo": "percentual",
+        "veredito": "CONFERE",
+        "fato_mais_proximo": "-3,5%",
+        "origem_fato": "métrica calculada: lucro_liquido.variacao_pct"
+      }
+    ],
+    "narrativa_completa": "### RESUMO\nA WEG apresentou um resultado mais fraco no 1º trimestre de 2026, com queda tanto no faturamento quanto no lucro em comparação com o mesmo período do ano anterior. O lucro líquido da companhia foi de R$ 1,58 bilhão, uma queda de 3,5%. Apesar da retração nos resultados, a saúde financeira da empresa se fortaleceu, com uma posição de caixa líquido (mais dinheiro guardado do que dívidas) ainda maior. O ponto que mais merece atenção é a queda nas vendas, que impactou todo o resultado.\n\n### O QUE A EMPRESA FATURA\nA WEG atua com a \"Venda de Bens e/ou Serviços\". No 1º trimestre de 2026, a empresa faturou R$ 9,47 bilhões. Esse valor representa uma queda de 6,1% em relação ao faturamento do 1º trimestre de 2025 (mesmo período do ano anterior). O faturamento, ou receita, é o dinheiro total que a empresa gera com suas operações principais antes de descontar qualquer custo ou despesa.\n\n### LUCRO\nA empresa lucrou R$ 1,58 bilhão no período, uma queda de 3,5% em comparação com o 1º trimestre de 2025. Para dar uma ideia do que isso significa, a cada R$ 100 que a WEG faturou, sobraram R$ 16,68 de lucro líquido. A principal razão para a queda no lucro foi a diminuição no faturamento da companhia no trimestre.\n\n### SAÚDE DO CAIXA E DÍVIDAS\nA WEG terminou o trimestre com uma situação financeira bastante confortável. A empresa possui mais dinheiro guardado do que dívidas. Ela tinha R$ 10,57 bilhões em dinheiro disponível (que inclui o caixa e aplicações financeiras de curto prazo) e uma dívida bruta (empréstimos e financiamentos) de R$ 4,09 bilhões. Isso significa que a empresa tem uma posição de \"caixa líquido\" de R$ 6,47 bilhões.\n\nA dívida bruta diminuiu 10,9% em relação ao final de 2025 (31/12/2025). Além disso, a empresa tem R$ 774,42 milhões em compromissos de aluguéis de longo prazo, que são semelhantes a dívidas. Na prática, essa folga financeira dá à empresa segurança para operar e investir, mesmo com a queda nos resultados do trimestre.\n\n### O QUE FOI POSITIVO\n- A empresa tem mais dinheiro em caixa e aplicações (R$ 10,57 bilhões) do que dívidas (R$ 4,09 bilhões), uma posição financeira muito sólida.\n- A dívida bruta da companhia foi reduzida em 10,9% desde o final do ano anterior (31/12/2025).\n- A operação da empresa gerou R$ 1,26 bilhão em caixa no trimestre, mostrando que a atividade principal continua saudável financeiramente.\n\n### O QUE MERECE ATENÇÃO\n- O faturamento caiu 6,1% em relação ao mesmo período do ano anterior, indicando uma retração nas vendas.\n- O lucro líquido diminuiu 3,5%, acompanhando a queda na receita.\n- A geração de caixa vinda das operações foi de R$ 2,33 bilhões, um valor menor que os R$ 2,71 bilhões gerados no mesmo período do ano anterior.\n\n### LIMITAÇÕES DESTA ANÁLISE\nEsta análise foca nos principais números de resultado e na saúde financeira, mas não detalha o desempenho de cada linha de negócio da WEG. Também não explica as causas externas para a queda no faturamento, como condições de mercado ou concorrência, pois essas informações não estão nos dados apresentados. Esta análise é baseada nos dados estruturados do relatório da CVM e não substitui a leitura do documento completo."
+  }
+}

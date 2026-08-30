@@ -1,0 +1,19 @@
+{
+  "criado_em": "2026-08-30T20:24:42.701799+00:00",
+  "dt_refer": "2026-03-31",
+  "categ_doc": "ITR",
+  "documentos": {
+    "WEGE3": {
+      "caminho": "dados\\cache\\WEGE3_ITR_2026-03-31.txt",
+      "hash_documento": "3be520b57bb051ae4a77337c2ecaade38fc7d005381412444feaa474a84bf19d",
+      "empresa": "WEG S.A.",
+      "registrado_em": "2026-08-30T20:24:42.701799+00:00"
+    }
+  },
+  "contextos": {
+    "WEGE3": "dac77fcd847e51fad23e687fe09a77f54b977c50a82d1d380047688dfcf801dd"
+  },
+  "prompts": {
+    "WEGE3": "d560dbbbd99a12e1c4d52b2ae2d80bbb338bcfa490d126b070ddf547cc2fde3f"
+  }
+}
