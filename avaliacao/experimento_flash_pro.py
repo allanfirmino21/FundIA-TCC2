@@ -60,10 +60,11 @@ EMPRESAS = {
 # Rótulo legível → id do modelo. A ordem desta lista define a intercalação.
 MODELOS = [("flash", MODELO_LLM), ("pro", MODELO_LLM_PRO)]
 
-PASTA          = os.path.dirname(os.path.abspath(__file__))
-ARQ_CSV        = os.path.join(PASTA, "experimento_flash_pro.csv")
-ARQ_VERIFIC    = os.path.join(PASTA, "experimento_flash_pro_verificacoes.json")
-ARQ_MANIFESTO  = os.path.join(PASTA, "experimento_flash_pro_manifesto.json")
+PASTA           = os.path.dirname(os.path.abspath(__file__))
+ARQ_CSV         = os.path.join(PASTA, "experimento_flash_pro.csv")
+ARQ_VERIFIC     = os.path.join(PASTA, "experimento_flash_pro_verificacoes.json")
+ARQ_MANIFESTO   = os.path.join(PASTA, "experimento_flash_pro_manifesto.json")
+PASTA_NARRATIVAS = os.path.join(PASTA, "narrativas")
 
 COLUNAS = [
     "ticker", "empresa", "dt_refer", "categ_doc",
@@ -174,6 +175,46 @@ def carregar_verificacoes() -> dict:
 def salvar_verificacoes(todas: dict) -> None:
     with open(ARQ_VERIFIC, "w", encoding="utf-8") as f:
         json.dump(todas, f, ensure_ascii=False, indent=2)
+
+
+def salvar_narrativa(registro: dict) -> str:
+    """
+    Grava o texto integral da narrativa em .md, com um cabeçalho que torna o
+    arquivo autossuficiente: quem lê o texto precisa saber de qual modelo e de
+    qual entrada ele veio sem ter que cruzar com o CSV.
+    """
+    os.makedirs(PASTA_NARRATIVAS, exist_ok=True)
+    nome = f"{registro['ticker']}_{registro['modelo']}_exec{registro['execucao']}.md"
+    caminho = os.path.join(PASTA_NARRATIVAS, nome)
+
+    r   = registro["resumo"]
+    tel = registro["telemetria"]
+    cabecalho = [
+        f"# {registro['ticker']} — {registro['empresa']}",
+        "",
+        f"- **Modelo:** `{registro['modelo_id']}` (braço `{registro['modelo']}`)",
+        f"- **Execução:** {registro['execucao']} | ordem global: {registro['ordem_global']}",
+        f"- **Documento:** {CATEG_DOC} {DT_REFER}",
+        f"- **Gerado em:** {registro['timestamp']}",
+        f"- **Latência:** {tel.get('latencia_s')} s | "
+        f"tokens: {tel.get('tokens_prompt')} entrada, {tel.get('tokens_saida')} saída, "
+        f"{tel.get('tokens_raciocinio')} raciocínio | finish: `{tel.get('finish_reason')}`",
+        f"- **Auditoria:** {r['conferem']}/{r['total_numeros']} conferem "
+        f"({r['taxa_conformidade']}%) | divergentes: {r['divergentes']} | "
+        f"não encontrados: {r['nao_encontrados']}",
+        "- **Hashes:** documento `{}` | contexto `{}` | prompt `{}`".format(
+            registro["hashes"]["documento"][:16],
+            registro["hashes"]["contexto"][:16],
+            (registro["hashes"]["prompt"] or "")[:16]),
+        "",
+        "---",
+        "",
+    ]
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write("\n".join(cabecalho))
+        f.write(registro["narrativa_completa"] or "")
+        f.write("\n")
+    return caminho
 
 
 # ── Preparo por empresa (uma vez, reaproveitado nas 4 execuções) ──────────────
@@ -397,6 +438,7 @@ def main() -> int:
             gravar_linha(linha)
             verificacoes[f"{ticker}_{rotulo}_exec{execucao}"] = registro
             salvar_verificacoes(verificacoes)
+            salvar_narrativa(registro)
             concluidas += 1
 
             print(f"         OK  {linha['conferem']}/{linha['total_numeros']} conferem "
