@@ -344,8 +344,10 @@ def calcular_metricas(secoes: List) -> dict:
     bruto_a, bruto_ant = _primeira(dre_l, "Resultado Bruto")
     ebit_a,  ebit_ant  = _primeira(dre_l, "Resultado Antes do Resultado Financeiro e dos Tributos")
     equiv_a, _         = _primeira(dre_l, "Resultado de Equivalência Patrimonial")
-    ctrl_a,  _         = _primeira(dre_l, "Atribuído a Sócios da Empresa Controladora")
-    minor_a, _         = _primeira(dre_l, "Atribuído a Sócios Não Controladores")
+    ctrl_a,  _         = _primeira(dre_l, "Atribuído a Sócios da Empresa Controladora",
+                                   "Atribuído aos Sócios da Empresa Controladora")  # bancos
+    minor_a, _         = _primeira(dre_l, "Atribuído a Sócios Não Controladores",
+                                   "Atribuído aos Sócios não Controladores")        # bancos
 
     # ── Balanço ──
     caixa_a, caixa_ant = _primeira(ativo_l, "Caixa e Equivalentes de Caixa")

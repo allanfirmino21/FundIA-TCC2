@@ -13,19 +13,22 @@ from modulos.prompt2     import executar_prompt_narrativa
 from config              import CAMINHO_CACHE
 
 def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
-             on_progress: callable = None) -> dict:
+             on_progress: callable = None, periodo: str = "",
+             versao: str = "") -> dict:
     """
     Executa as oito etapas do pipeline para um ticker da B3 e devolve a análise.
 
     Do código de negociação ao selo de auditoria: valida o ticker, baixa o
-    documento mais recente da CVM, calcula as métricas em Python, gera a
-    narrativa com o LLM e audita cada número citado contra a fonte.
+    documento da CVM, calcula as métricas em Python, gera a narrativa com o
+    LLM e audita cada número citado contra a fonte.
 
     Args:
         ticker: código de negociação (ex.: "WEGE3").
         tipo_doc: "ITR" (trimestral) ou "DFP" (anual).
         forcar: ignora o cache local e baixa novamente da CVM.
         on_progress: callback (etapa, mensagem) chamado a cada etapa.
+        periodo: DT_REFER exato ("AAAA-MM-DD"); vazio = mais recente.
+        versao: VERSAO exata do documento; vazio = maior versão da referência.
 
     Returns:
         dict com ticker, nome_empresa, documento, etapas, analise e erro.
@@ -54,11 +57,21 @@ def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
     except Exception as e:
         return _erro(resultado, f"Erro ao validar o ticker '{ticker}': {e}", on_progress)
 
-    # ── 2. Busca do documento mais recente ─────────────────────────────────────
+    # ── 2. Busca do documento (mais recente ou período/versão fixados) ─────────
     try:
-        _log("2/8", f"Buscando {tipo_doc} mais recente na CVM...", on_progress)
-        meta = buscar_documento_mais_recente(codigo_cvm, tipo_doc)
+        alvo = f"{periodo or 'mais recente'}" + (f" versao {versao}" if versao else "")
+        _log("2/8", f"Buscando {tipo_doc} ({alvo}) na CVM...", on_progress)
+        meta = buscar_documento_mais_recente(codigo_cvm, tipo_doc,
+                                             periodo=periodo or None,
+                                             versao=versao or None)
         if not meta:
+            if periodo or versao:
+                return _erro(
+                    resultado,
+                    f"Documento {tipo_doc} {alvo} nao existe na CVM para '{ticker}'. "
+                    "Nenhum outro periodo ou versao foi usado no lugar.",
+                    on_progress
+                )
             return _erro(
                 resultado,
                 f"Nenhum documento {tipo_doc} encontrado para '{ticker}'. "
@@ -67,9 +80,14 @@ def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
                 on_progress
             )
         resultado["etapas"]["busca_cvm"] = "ok"
-        resultado["documento"] = {"periodo": meta["periodo"], "link": meta.get("link", "")}
-        _log("2/8", f"OK: Periodo {meta['periodo']} encontrado "
+        resultado["documento"] = {"periodo": meta["periodo"], "versao": meta["versao"],
+                                  "link": meta.get("link", "")}
+        _log("2/8", f"OK: Periodo {meta['periodo']} versao {meta['versao']} encontrado "
                     f"(entregue em {meta.get('data_entrega', '—')})", on_progress)
+    except ValueError as e:
+        # Seleção inválida ou documento inexistente para o período/versão pedidos
+        return _erro(resultado, f"{e} Nenhum outro periodo ou versao foi usado no lugar.",
+                     on_progress)
     except Exception as e:
         return _erro(
             resultado,
@@ -83,12 +101,17 @@ def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
         _log("3/8", "Baixando dados estruturados...", on_progress)
         os.makedirs(CAMINHO_CACHE, exist_ok=True)
         periodo_fmt = meta["periodo"].replace("/", "-")
+        # O nome do arquivo (ticker + tipo + período) é o que api.py e os
+        # scripts de avaliação esperam; a versão fica no cabeçalho, e o
+        # cabeçalho inteiro é conferido antes de qualquer reuso.
         caminho = os.path.join(CAMINHO_CACHE,
                                f"{ticker.upper()}_{tipo_doc}_{periodo_fmt}.txt")
         usar_cache = os.path.exists(caminho) and not forcar
-        if usar_cache and not _cache_pertence_a_empresa(caminho, codigo_cvm):
-            _log("3/8", f"Cache {os.path.basename(caminho)} pertence a outra empresa "
-                        f"(esperado CVM {codigo_cvm}) — descartando e baixando novamente.",
+        if usar_cache and not _cache_confere(caminho, codigo_cvm, tipo_doc,
+                                             meta["periodo"], meta["versao"]):
+            _log("3/8", f"Cache {os.path.basename(caminho)} nao corresponde a "
+                        f"CVM {codigo_cvm} / {tipo_doc} {meta['periodo']} versao "
+                        f"{meta['versao']} — descartando e baixando novamente.",
                  on_progress)
             os.remove(caminho)
             usar_cache = False
@@ -99,7 +122,7 @@ def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
                 codigo_cvm = codigo_cvm,
                 tipo       = tipo_doc,
                 periodo    = meta["periodo"],
-                ano        = meta.get("ano", 0)
+                versao     = meta["versao"],
             )
             kb = os.path.getsize(caminho) // 1024
             _log("3/8", f"OK: {os.path.basename(caminho)} baixado ({kb} KB)", on_progress)
@@ -149,7 +172,10 @@ def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
     try:
         _log("5/8", "Indexando chunks...", on_progress)
         chunks     = criar_chunks(secoes)
-        collection = indexar_documento(ticker, chunks, tipo_doc, meta["periodo"], forcar=forcar)
+        # Documento recém-baixado: recria a collection, para não recuperar
+        # chunks de uma versão anterior indexada com o mesmo ticker/período.
+        collection = indexar_documento(ticker, chunks, tipo_doc, meta["periodo"],
+                                       forcar=forcar or not usar_cache)
         resultado["etapas"]["indexacao"] = {"status": "ok", "chunks": len(chunks)}
         _log("5/8", f"OK: {len(chunks)} chunks indexados", on_progress)
     except Exception as e:
@@ -229,23 +255,31 @@ def analisar(ticker: str, tipo_doc: str = "ITR", forcar: bool = False,
     return resultado
 
 
-def _cache_pertence_a_empresa(caminho: str, codigo_cvm: str) -> bool:
+def _cache_confere(caminho: str, codigo_cvm: str, tipo: str,
+                   periodo: str, versao: str) -> bool:
     """
-    Confere se o cabeçalho "EMPRESA CVM:" do cache corresponde ao código CVM
-    resolvido para o ticker. Um cache gerado por um mapeamento antigo errado
-    pode conter dados de outra empresa sob o mesmo nome de arquivo; nesse caso
-    (ou se o cabeçalho estiver ausente/ilegível) o arquivo deve ser descartado.
+    Confere se o cabeçalho do cache ("DOCUMENTO: <tipo> — <período>",
+    "EMPRESA CVM:", "VERSAO:") corresponde exatamente ao documento pedido.
+    Um cache de outra empresa (mapeamento antigo errado), de outro período ou
+    de outra versão pode estar sob o mesmo nome de arquivo; nesse caso — ou se
+    faltar qualquer campo, como nos caches anteriores à versão no cabeçalho —
+    o arquivo deve ser descartado.
     """
+    campos = {}
     try:
         with open(caminho, "r", encoding="utf-8") as f:
             for linha in [f.readline() for _ in range(5)]:
-                if linha.upper().startswith("EMPRESA CVM:"):
-                    codigo_arquivo = linha.split(":", 1)[1].strip()
-                    return (codigo_arquivo.lstrip("0") ==
-                            str(codigo_cvm).strip().lstrip("0"))
+                if ":" in linha:
+                    chave, valor = linha.split(":", 1)
+                    campos[chave.strip().upper()] = valor.strip()
     except Exception:
-        pass
-    return False
+        return False
+
+    return (
+        campos.get("DOCUMENTO") == f"{tipo} — {periodo}"
+        and campos.get("EMPRESA CVM", "").lstrip("0") == str(codigo_cvm).strip().lstrip("0")
+        and campos.get("VERSAO") == str(versao).strip()
+    )
 
 
 def _log(etapa, msg, on_progress=None):

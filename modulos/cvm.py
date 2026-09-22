@@ -111,61 +111,73 @@ def _carregar_indice_ano(tipo: str, ano: int) -> pd.DataFrame | None:
 
 # ── Busca do documento mais recente ──────────────────────────────────────────
 
-def buscar_documento_mais_recente(codigo_cvm: str, tipo: str = "ITR") -> dict | None:
-    """
-    Encontra o documento mais recente para a empresa.
-    Tenta o ano atual e, se necessário, o anterior.
-    Retorna dict com periodo, link, ano, etc.; ou None se não encontrar.
-    """
-    ano_atual = datetime.now().year
-    codigo_norm = str(codigo_cvm).lstrip("0")
+def _validar_selecao(tipo, periodo=None, versao=None):
+    tipo = tipo.strip().upper()
+    if tipo not in ("ITR", "DFP"):
+        raise ValueError("Tipo deve ser ITR ou DFP.")
+    if periodo is not None:
+        if datetime.strptime(periodo, "%Y-%m-%d").strftime("%Y-%m-%d") != periodo:
+            raise ValueError("Período deve usar AAAA-MM-DD.")
+    if versao is not None:
+        if not str(versao).isdigit() or int(versao) < 1:
+            raise ValueError("Versão deve ser um inteiro positivo.")
+        versao = int(versao)
+    return tipo, periodo, versao
 
-    for ano in (ano_atual, ano_atual - 1):
+
+def _filtrar_identidade(df, codigo_cvm, periodo=None, versao=None):
+    obrigatorias = {"CD_CVM", "DT_REFER", "VERSAO"}
+    if not obrigatorias.issubset(df.columns):
+        raise ValueError(f"Colunas obrigatórias ausentes: {obrigatorias - set(df.columns)}")
+    selecionado = df[df["CD_CVM"].astype(str).str.strip().str.lstrip("0")
+                     == str(codigo_cvm).strip().lstrip("0")].copy()
+    if periodo is not None:
+        selecionado = selecionado[selecionado["DT_REFER"] == periodo]
+    selecionado["VERSAO"] = pd.to_numeric(selecionado["VERSAO"], errors="raise")
+    if versao is not None:
+        selecionado = selecionado[selecionado["VERSAO"] == versao]
+    return selecionado
+
+
+def buscar_documento_mais_recente(codigo_cvm: str, tipo: str = "ITR",
+                                  periodo: str | None = None,
+                                  versao: int | None = None) -> dict | None:
+    """Busca referência exata ou a mais recente; sem versão, escolhe a maior.
+
+    Seleção explícita inexistente gera erro, nunca substituição por outra data.
+    """
+    tipo, periodo, versao = _validar_selecao(tipo, periodo, versao)
+    anos = (int(periodo[:4]),) if periodo else (datetime.now().year, datetime.now().year - 1)
+    for ano in anos:
         df = _carregar_indice_ano(tipo, ano)
         if df is None:
             continue
-
-        # Localiza colunas por nome (insensível a case)
-        cols = {c.upper(): c for c in df.columns}
-        col_cvm  = cols.get("CD_CVM")
-        col_ref  = cols.get("DT_REFER")
-        col_rec  = cols.get("DT_RECEB")
-        col_nome = cols.get("DENOM_CIA")
-        col_link = cols.get("LINK_DOC")
-        col_id   = cols.get("ID_DOC")
-        col_cat  = cols.get("CATEG_DOC")
-
-        if not col_cvm or not col_ref:
-            print(f"[cvm] Colunas CD_CVM/DT_REFER ausentes no índice {tipo}/{ano}. "
-                  f"Colunas encontradas: {list(df.columns)}")
-            continue
-
-        empresa = df[df[col_cvm].astype(str).str.lstrip("0") == codigo_norm]
-
-        # Filtra por categoria de documento quando disponível
-        if col_cat:
-            empresa = empresa[empresa[col_cat].astype(str).str.upper() == tipo.upper()]
-
+        if "CATEG_DOC" not in df.columns:
+            raise ValueError("Índice sem CATEG_DOC; tipo não verificável.")
+        empresa = _filtrar_identidade(df, codigo_cvm, periodo)
+        empresa = empresa[empresa["CATEG_DOC"].str.strip().str.upper() == tipo]
         if empresa.empty:
             continue
-
-        empresa = empresa.sort_values(col_ref, ascending=False)
-        doc     = empresa.iloc[0]
-        periodo = str(doc[col_ref]).strip()
-
+        referencia = periodo or empresa["DT_REFER"].max()
+        empresa = empresa[empresa["DT_REFER"] == referencia]
+        escolhida = versao if versao is not None else int(empresa["VERSAO"].max())
+        empresa = empresa[empresa["VERSAO"] == escolhida].drop_duplicates()
+        if empresa.empty:
+            raise ValueError(f"Documento inexistente: CVM {codigo_cvm}, {tipo}, {referencia}, versão {escolhida}.")
+        if len(empresa) != 1:
+            raise ValueError("Documento ambíguo para empresa/tipo/período/versão.")
+        doc = empresa.iloc[0]
         return {
-            "empresa":      str(doc[col_nome]).strip() if col_nome else "—",
-            "periodo":      periodo,
-            "data_entrega": str(doc[col_rec]).strip()  if col_rec  else "—",
-            # O índice da CVM traz o link em http://, mas o servidor RAD só
-            # responde em https:// — normaliza para o download funcionar.
-            "link":         str(doc[col_link]).strip().replace("http://", "https://", 1)
-                            if col_link else "—",
-            "id_doc":       str(doc[col_id]).strip()   if col_id   else "",
-            "versao":       "1",
-            "ano":          int(periodo[:4]) if len(periodo) >= 4 else ano_atual,
+            "empresa": str(doc.get("DENOM_CIA", "—")),
+            "periodo": referencia,
+            "data_entrega": str(doc.get("DT_RECEB", "—")),
+            "link": str(doc.get("LINK_DOC", "")).replace("http://", "https://", 1),
+            "id_doc": str(doc.get("ID_DOC", "")),
+            "versao": escolhida,
+            "ano": int(referencia[:4]),
         }
-
+    if periodo is not None or versao is not None:
+        raise ValueError(f"Documento inexistente ou índice indisponível: CVM {codigo_cvm}, {tipo}, {periodo}, versão {versao}.")
     return None
 
 
@@ -185,60 +197,48 @@ SECOES_RELEVANTES = {
     "composicao_capital": "Composição do Capital Social",
 }
 
+# Seções sem as quais o documento não pode ser gravado. Empresa que publica
+# DRE consolidada precisa ter também balanço e DFC consolidados no mesmo
+# período/versão; empresa sem consolidado só tem a DRE individual aqui
+# (BPA/BPP/DFC individuais não são extraídos). composicao_capital não entra.
+SECOES_ESSENCIAIS_CONSOLIDADO = (
+    SECOES_RELEVANTES["DRE_con"],
+    SECOES_RELEVANTES["BPA_con"],
+    SECOES_RELEVANTES["BPP_con"],
+    SECOES_RELEVANTES["DFC_MI_con"],   # MI ou MD: mesmo título
+)
+
 
 # ── Download e formatação dos dados financeiros ───────────────────────────────
 
 def baixar_documento(link: str, destino: str,
                      codigo_cvm: str = "", tipo: str = "ITR",
-                     periodo: str = "", ano: int = 0) -> str:
+                     periodo: str = "", versao: str = "") -> str:
     """
     Baixa os demonstrativos financeiros estruturados do ZIP de dados da CVM
     e grava um arquivo .txt formatado para o pipeline de RAG.
 
-    Tenta o ano do documento e, em caso de 404, o ano anterior.
-    Lança RuntimeError se nenhuma fonte produzir dados para a empresa.
+    Só aceita linhas com DT_REFER == periodo e VERSAO == versao, lidas do ZIP
+    do próprio ano do período. Não há fallback para outro ano nem para outra
+    referência: se a empresa tem dados na seção, mas não daquele período e
+    versão, lança RuntimeError em vez de gravar valores de outra data.
     """
-    if not codigo_cvm:
-        raise ValueError("codigo_cvm é obrigatório para baixar_documento")
-    if not ano:
-        ano = int(periodo[:4]) if periodo else datetime.now().year
-
-    codigo_norm   = str(codigo_cvm).lstrip("0")
-    periodo_curto = periodo[:7] if periodo else ""   # ex: "2026-03"
-
-    # Tenta baixar o ZIP do ano do documento, depois o anterior
-    conteudo_zip: bytes | None = None
-    ano_usado: int | None = None
-
-    for a in (ano, ano - 1):
-        url = _url_dados_zip(tipo, a)
-        print(f"[cvm] Baixando dados estruturados {tipo} {a}...")
-        try:
-            resp = requests.get(url, timeout=120)
-            if resp.status_code == 404:
-                print(f"[cvm] ZIP {a} não disponível (404) — tentando {a - 1}...")
-                continue
-            resp.raise_for_status()
-            conteudo_zip = resp.content
-            ano_usado    = a
-            print(f"[cvm] OK:ZIP {tipo}/{a} baixado ({len(conteudo_zip) / 1024:.0f} KB)")
-            break
-        except requests.HTTPError as e:
-            print(f"[cvm] HTTP {e.response.status_code} para {tipo}/{a}")
-        except Exception as e:
-            print(f"[cvm] Erro ao baixar ZIP {tipo}/{a}: {e}")
-
-    if conteudo_zip is None or ano_usado is None:
-        raise RuntimeError(
-            f"Dados estruturados {tipo} indisponíveis para {ano} e {ano - 1}. "
-            "Verifique a conectividade ou tente novamente mais tarde."
-        )
+    tipo, periodo, versao = _validar_selecao(tipo, periodo, versao)
+    if not codigo_cvm or not periodo or versao is None:
+        raise ValueError("Código CVM, período e versão são obrigatórios.")
+    ano_referencia = int(periodo[:4])
+    ano_usado = ano_referencia
+    resp = requests.get(_url_dados_zip(tipo, ano_usado), timeout=120)
+    resp.raise_for_status()  # Sem fallback para outro ano.
+    conteudo_zip = resp.content
 
     secoes_texto = [
         f"DOCUMENTO: {tipo} — {periodo}",
         f"EMPRESA CVM: {codigo_cvm}",
+        f"VERSAO: {versao}",
         "",
     ]
+    tamanho_cabecalho = len(secoes_texto)
 
     secoes_gravadas: set[str] = set()
 
@@ -250,38 +250,16 @@ def baixar_documento(link: str, destino: str,
             # Nome canônico do CSV dentro do ZIP
             nome_csv = f"{tipo.lower()}_cia_aberta_{sufixo}_{ano_usado}.csv"
             if nome_csv not in arquivos_zip:
-                # Busca por correspondência parcial do sufixo
-                candidatos = sorted(
-                    n for n in arquivos_zip
-                    if sufixo.lower() in n.lower() and n.endswith(".csv")
-                )
-                if not candidatos:
-                    continue
-                nome_csv = candidatos[0]
-
-            try:
-                with z.open(nome_csv) as f:
-                    df = pd.read_csv(f, sep=";", encoding="latin-1", dtype=str)
-            except Exception as e:
-                print(f"[cvm] Erro ao ler {nome_csv}: {e}")
                 continue
-
-            col_cvm_df = next((c for c in df.columns if "CD_CVM" in c.upper()), None)
-            if not col_cvm_df:
+            with z.open(nome_csv) as f:
+                df = pd.read_csv(f, sep=";", encoding="latin-1", dtype=str)
+            if "CD_CVM" not in df.columns:
+                # composicao_capital identifica a empresa só por CNPJ; sempre
+                # foi ignorada aqui (não entra no documento).
                 continue
-
-            empresa_df = df[df[col_cvm_df].astype(str).str.lstrip("0") == codigo_norm]
+            empresa_df = _filtrar_identidade(df, codigo_cvm, periodo, versao)
             if empresa_df.empty:
-                continue
-
-            # Restringe ao período do documento quando possível
-            col_ref = next((c for c in df.columns if "DT_REFER" in c.upper()), None)
-            if col_ref and periodo_curto:
-                filtrado = empresa_df[
-                    empresa_df[col_ref].astype(str).str.startswith(periodo_curto)
-                ]
-                if not filtrado.empty:
-                    empresa_df = filtrado
+                continue  # Seção ausente; nunca aproveitar outra referência/versão.
 
             secoes_texto.append(f"\n{'='*50}")
             secoes_texto.append(nome_secao)
@@ -289,11 +267,24 @@ def baixar_documento(link: str, destino: str,
             secoes_texto.append(_formatar_df_financeiro(empresa_df))
             secoes_gravadas.add(nome_secao)
 
-    if len(secoes_texto) <= 3:
+    if len(secoes_texto) <= tamanho_cabecalho:
         raise RuntimeError(
             f"Nenhum dado estruturado encontrado para CVM {codigo_cvm} "
-            f"no período '{periodo}'. "
+            f"no período '{periodo}' versão {versao}. "
             "Verifique se o código CVM está correto e se a empresa entregou ITR nesse período."
+        )
+
+    if SECOES_RELEVANTES["DRE_con"] in secoes_gravadas:
+        ausentes = [s for s in SECOES_ESSENCIAIS_CONSOLIDADO if s not in secoes_gravadas]
+    elif SECOES_RELEVANTES["DRE_ind"] in secoes_gravadas:
+        ausentes = []
+    else:
+        ausentes = ["Demonstração de Resultado (Consolidado ou Individual)"]
+    if ausentes:
+        raise RuntimeError(
+            f"Documento incompleto para CVM {codigo_cvm}, {tipo} {periodo} "
+            f"versão {versao}: seção(ões) essencial(is) ausente(s): "
+            f"{'; '.join(ausentes)}. Nenhum documento foi gravado."
         )
 
     # Garante extensão .txt (o destino pode vir como .pdf em fluxos legados)
