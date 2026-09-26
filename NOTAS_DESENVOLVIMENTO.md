@@ -253,11 +253,46 @@ Limitações registradas, **não tratadas**:
   "Depósitos de clientes" (BMG, 2.03.01). A métrica procura o nome exato
   "Depósitos" e fica `nao_disponivel` para os dois.
 
+### Valor certo atribuído ao conceito errado (auditor 2.0)
+
+Achado da validação manual do TCC 2 (ZAMP3, narrativa pós-Prompt 2): "O
+Resultado Antes do Resultado Financeiro e dos Tributos (EBITDA aproximado, ...)
+foi de R$ 289,21 milhões". R$ 289,21 milhões é o EBITDA; o EBIT é R$ 26,76
+milhões. O auditor 1.0 deu CONFERE porque só verificava a existência do valor
+na fonte — a origem do fato (`ebitda.valor_atual`) era registrada, mas não
+comparada com o rótulo do texto. A frase ainda cita "EBITDA" no parêntese
+explicativo, então uma checagem ingênua de "nome compatível perto do número"
+também passaria.
+
+Correção (versão 2.0, só valores monetários): léxico fechado e ordenado de
+conceitos em `modulos/auditoria.py`, aplicado igualmente à narrativa e à fonte
+(nome da conta no documento; campo das métricas; rótulo junto ao valor em
+`outros_destaques`). O conceito reivindicado é o rótulo logo depois do valor
+("R$ X em liquidez total") ou, senão, o mais próximo antes dele na mesma frase,
+com correspondência mais longa e sem os parênteses explicativos. Se a fonte tem
+fatos desse conceito e nenhum corresponde ao valor, o CONFERE vira DIVERGENTE,
+com os dois conceitos no motivo. Conceito não identificado, ou sem fato na
+fonte, mantém exatamente o veredito da versão 1.0. `auditar_narrativa(...,
+verificar_conceito=False)` reproduz a 1.0; o resumo registra a versão, a
+metodologia e a cobertura conceitual.
+
+Medição: nas 6 narrativas da validação (3 originais, 3 pós-Prompt 2), a 1.0
+reproduz exatamente as auditorias congeladas e a 2.0 muda um único veredito — o
+R$ 289,21 milhões da ZAMP3 (taxa 100% → 97,7%). O teste de falso positivo do
+TCC 1 usa frase sem rótulo ("O montante registrado foi de ...") e continua em
+30,8% por construção; na variante com os mesmos valores atribuídos a conceitos,
+o CONFERE indevido cai de 27,8% para 0%, e valores legítimos atribuídos ao
+conceito errado passam de 90/90 aceitos para 0/90.
+
+Rastreabilidade: `tests/test_auditoria_conceito.py`.
+
 ## Limitações conhecidas do auditor
 
 Declaradas no TCC 1, em quatro planos. Nenhuma foi corrigida: são delimitações
 de escopo, não defeitos, e omiti-las comprometeria a honestidade metodológica do
-trabalho.
+trabalho. A exceção parcial é a associação entre número e conceito, verificada
+a partir da versão 2.0 só para valores monetários com conceito identificável
+(ver "Valor certo atribuído ao conceito errado").
 
 ### Escopo do instrumento
 
@@ -276,6 +311,21 @@ trabalho.
 - A base de fatos inclui as bases individual e consolidada, o que amplia a
   coincidência acidental. Restringi-la à consolidada exigiria refazer as
   medições de falso-positivo já reportadas.
+- Mesmo na versão 2.0, dois desvios de associação continuam aceitos, e há
+  testes que fixam esse comportamento:
+  - **período**: valor do período anterior apresentado como atual ("no 1º
+    semestre de 2026, o EBITDA foi de R$ 4,43 bilhões", que é o de 2025) dá
+    CONFERE — o conceito está certo e os dois períodos são fatos do mesmo
+    conceito;
+  - **base contábil**: valor da demonstração individual apresentado como
+    consolidado (achado 2 da WEGE3: resultado financeiro de R$ 10,55 milhões
+    contra R$ 65,82 milhões consolidados) dá CONFERE.
+- A verificação conceitual cobre só valores monetários; percentuais e razões
+  seguem a verificação de existência. Valores sem rótulo identificável — o
+  conceito só dentro de um parêntese explicativo ("O dinheiro disponível
+  (caixa e equivalentes) aumentou 9,0%, chegando a R$ X") ou fora do léxico
+  ("resultado com juros") — também ficam na regra da 1.0; a cobertura é
+  informada no resumo de cada auditoria.
 
 ### Cobertura setorial e casos de borda
 
