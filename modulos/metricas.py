@@ -503,9 +503,13 @@ def calcular_metricas(secoes: List) -> dict:
     # Financiamentos" nem circulante/não circulante no passivo — o funding vem
     # de Depósitos e Captação no Mercado Aberto. Para eles, dívida líquida não
     # é um indicador aplicável (captar recursos É o negócio bancário).
+    # A identificação vem só da receita de intermediação financeira, típica do
+    # plano bancário da CVM. "Depósitos" não identifica banco: empresas do
+    # plano comercial têm subcontas com esse nome dentro de Outras Obrigações
+    # (CSU Digital e Rodobens, 2.01.05.02.04, no ITR 2026-06-30).
     dep_a,  dep_ant  = _primeira(passivo_l, "Depósitos")
     capt_a, capt_ant = _primeira_por_padrao(passivo_l, _RE_CAPTACAO_MERCADO_ABERTO)
-    eh_banco = ("Intermediação Financeira" in desc_receita) or bool(dep_a)
+    eh_banco = "Intermediação Financeira" in desc_receita
 
     # ── EBITDA aproximado = EBIT (DRE) + depreciação e amortização (DFC) ──
     # A CVM não publica EBITDA como conta; a aproximação clássica recompõe o

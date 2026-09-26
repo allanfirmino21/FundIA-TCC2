@@ -84,8 +84,8 @@ fica sem saber qual foi usado.
 
 - **Instituições financeiras** usam plano de contas próprio: não existe
   "Empréstimos e Financiamentos" nem circulante/não circulante no passivo.
-  A detecção é feita pela receita de intermediação financeira ou pela linha
-  "Depósitos". Para elas, dívida líquida e EBITDA são marcados como
+  A detecção é feita só pela receita de intermediação financeira ("Receitas
+  de/da Intermediação Financeira" na DRE). Para elas, dívida líquida e EBITDA são marcados como
   `nao_aplicavel` — distinto de `nao_disponivel` — e substituídos por depósitos
   de clientes e captação no mercado aberto.
 - **Holdings** frequentemente têm receita zerada na linha padrão; o sistema
@@ -216,6 +216,42 @@ documento, podem ser revistas uma a uma:
 - `_emprestimos_por_bloco`: identifica circulante/não circulante pela ordem das
   linhas "Passivo Circulante"/"Passivo Não Circulante" e toma a primeira
   "Empréstimos e Financiamentos" de cada bloco, sem conferir o nível da conta.
+
+### Empresa comercial classificada como banco
+
+Achado lateral da validação manual do TCC 2 (ITR de 30/06/2026). A detecção
+de instituição financeira aceitava a receita de intermediação financeira **ou**
+qualquer linha "Depósitos" do passivo, em qualquer nível. Duas empresas do
+plano comercial — CSU Digital e Rodobens — têm "Depósitos" em 2.01.05.02.04,
+dentro de Outras Obrigações, e eram tratadas como banco: EBITDA e dívida
+líquida saíam `nao_aplicavel`. Nos bancos reais, "Depósitos" fica no 2º nível
+(2.02.01, 2.03.01, 2.03.02), e o critério não acrescentava nenhum banco que a
+receita já não identificasse: das 24 companhias classificadas, 22 têm
+"Receitas de/da Intermediação Financeira", e as 2 restantes eram os falsos
+positivos. No ITR 2025 o mesmo padrão aparece também em Oliveira Trust e B100.
+
+Correção: a identificação passou a depender só da receita de intermediação
+financeira. "Depósitos" continua sendo lido para a métrica bancária. Como a
+regra é textual, vale igualmente para documentos sem `CD_CONTA`. Nas 629
+companhias do ITR de 30/06/2026, 627 ficam idênticas; só CSU Digital e
+Rodobens mudam (EBITDA, endividamento e destaques).
+
+Rastreabilidade: `tests/test_deteccao_banco.py`.
+
+Limitações registradas, **não tratadas**:
+
+- **Conglomerado com braço financeiro (Rodobens).** O grupo inclui o Banco
+  Rodobens, e os R$ 574,81 milhões em "Depósitos" (2.01.05.02.04) são
+  provavelmente captação dessa controlada. Agora a empresa segue o plano
+  comercial: a dívida bruta soma só "Empréstimos e Financiamentos", e esses
+  depósitos não entram na dívida nem aparecem como destaque. É o tratamento
+  do plano de contas declarado pela companhia, mas subestima o funding do
+  conglomerado.
+- **Nomenclatura de depósitos (Inter & Co e BMG).** São bancos e continuam
+  classificados como tal, mas a conta se chama "Depósitos com Clientes"
+  (Inter, 2.03.01, ao lado de "Depósitos com instituições financeiras") e
+  "Depósitos de clientes" (BMG, 2.03.01). A métrica procura o nome exato
+  "Depósitos" e fica `nao_disponivel` para os dois.
 
 ## Limitações conhecidas do auditor
 
