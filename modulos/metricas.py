@@ -309,6 +309,88 @@ def _somar_depreciacao_amortizacao(linhas: list) -> tuple:
     return (total_a, total_ant) if achou else (None, None)
 
 
+def _pct_sem_sinal(valor: float) -> str:
+    return f"{abs(valor):.1f}%".replace(".", ",")
+
+
+def interpretar_variacao_factual(atual: float, anterior: float) -> str:
+    """
+    Descreve em palavras a mudança de uma conta entre os dois períodos, para
+    que o LLM não precise deduzir o sentido a partir do sinal de variacao_pct
+    — que, em contas negativas, é positivo quando o valor fica MENOS negativo
+    (ex.: despesa que caiu) e perde o significado quando o sinal inverte.
+
+    É deliberadamente factual: não diz se a mudança é boa ou ruim, porque isso
+    depende da natureza da conta (custo menor é bom; receita menor, não).
+    Contas negativas são descritas pelo valor absoluto ("ficou mais negativo,
+    em valor absoluto 17,9% maior").
+    """
+    if atual == anterior:
+        return "não variou"
+    if anterior == 0:
+        sinal = "positivo" if atual > 0 else "negativo"
+        return f"passou de zero para um valor {sinal} (sem base para variação percentual)"
+    if atual == 0:
+        sinal = "positivo" if anterior > 0 else "negativo"
+        return f"passou de {sinal} para zero"
+    if (atual > 0) != (anterior > 0):
+        de, para = ("positivo", "negativo") if anterior > 0 else ("negativo", "positivo")
+        return (f"passou de {de} para {para} (inversão de sinal: a variação "
+                "percentual não é comparável)")
+    mudanca = (abs(atual) - abs(anterior)) / abs(anterior) * 100
+    if anterior > 0:
+        return f"{'aumentou' if mudanca > 0 else 'diminuiu'} {_pct_sem_sinal(mudanca)}"
+    if mudanca > 0:
+        return f"ficou mais negativo (em valor absoluto, {_pct_sem_sinal(mudanca)} maior)"
+    return f"ficou menos negativo (em valor absoluto, {_pct_sem_sinal(mudanca)} menor)"
+
+
+def _resumir_demonstracao(secao, comparacao: str, abrir_resultado_financeiro: bool) -> list:
+    """
+    Linhas de primeiro nível de uma demonstração (CD_CONTA "3.xx", "6.xx"),
+    na ordem do documento, com valores já formatados — o resumo estruturado
+    que o Prompt 2 recebe no lugar de tabelas inteiras.
+
+    Com `abrir_resultado_financeiro`, inclui também as filhas diretas da conta
+    "Resultado Financeiro" (receitas e despesas financeiras), qualquer que seja
+    o código dela no plano da empresa. Ficam de fora: "3.99" (lucro por ação,
+    em R$ por ação e não em R$ mil), linhas zeradas nos dois períodos e todo
+    nível mais profundo — em especial os ajustes de conciliação da DFC
+    (6.01.01.xx), que somam de volta despesas sem efeito caixa e se prestam a
+    leituras erradas (achado 4 da validação manual, ZAMP3).
+
+    Documentos sem CD_CONTA (anteriores a FORMATO: CD_CONTA) não permitem
+    identificar o nível das contas: devolve lista vazia.
+    """
+    if secao is None:
+        return []
+    linhas = _parsear_linhas_com_codigo(secao.conteudo)
+    if not any(codigo for codigo, _, _, _ in linhas):
+        return []
+
+    cod_rf = next((codigo for codigo, nome, _, _ in linhas
+                   if nome == "Resultado Financeiro"), None) if abrir_resultado_financeiro else None
+
+    resumo = []
+    for codigo, nome, atual, anterior in linhas:
+        if not codigo:
+            continue
+        primeiro_nivel = codigo.count(".") == 1 and codigo.split(".")[1] != "99"
+        filha_rf = (cod_rf is not None and codigo.startswith(cod_rf + ".")
+                    and codigo.count(".") == cod_rf.count(".") + 1)
+        if not (primeiro_nivel or filha_rf) or (atual == 0 and anterior == 0):
+            continue
+        resumo.append({
+            "conta":          nome,
+            "valor_atual":    formatar_moeda(atual),
+            "valor_anterior": formatar_moeda(anterior),
+            "variacao_pct":   formatar_pct(variacao_pct(atual, anterior)),
+            "interpretacao_variacao": interpretar_variacao_factual(atual, anterior),
+            "comparacao":     comparacao,
+        })
+    return resumo
+
+
 # ── Cálculo principal ─────────────────────────────────────────────────────────
 
 def calcular_metricas(secoes: List) -> dict:
@@ -672,4 +754,13 @@ def calcular_metricas(secoes: List) -> dict:
         "outros_destaques": destaques,
         "dados_ausentes":   dados_ausentes,
         "advertencias":     advertencias,
+        # Resultado e caixa em primeiro nível, na base de base_dados. Os fluxos
+        # da DFC são do período, então comparam como o resultado.
+        "demonstracoes_resumidas": {
+            "base":           base_dados,
+            "resultado":      _resumir_demonstracao(
+                dre, periodos["comparacao_resultado"], abrir_resultado_financeiro=True),
+            "fluxo_de_caixa": _resumir_demonstracao(
+                dfc, periodos["comparacao_resultado"], abrir_resultado_financeiro=False),
+        },
     }

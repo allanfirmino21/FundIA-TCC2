@@ -72,8 +72,15 @@ def _where_tabela(base: Optional[str]) -> dict:
 def _recuperar_canal(collection, modelo, query, tipo_prio, n, base: Optional[str] = None) -> str:
     """
     Recupera até n chunks priorizando `tipo_prio` e completa com o outro tipo.
-    Toda busca por tabelas — a principal do canal numérico e o complemento do
-    narrativo — fica restrita à `base` principal quando ela é conhecida.
+    Toda busca por tabelas fica restrita à `base` principal quando ela é
+    conhecida.
+
+    Exceção: com base conhecida (documento estruturado da CVM), o canal
+    narrativo NÃO é completado com tabelas. Esses documentos não têm texto
+    narrativo além do cabeçalho, e o complemento entregava ao Prompt 2 uma
+    tabela inteira escolhida por semelhança (a DFC em 389 de 412 empresas
+    consolidadas), cujas linhas eram lidas fora de contexto. O resultado e o
+    caixa chegam ao Prompt 2 pelas métricas (demonstracoes_resumidas).
     """
     emb = modelo.encode(query).tolist()
     try:
@@ -94,7 +101,8 @@ def _recuperar_canal(collection, modelo, query, tipo_prio, n, base: Optional[str
         ids = set(res["ids"][0])
     except Exception:
         chunks, ids = [], set()
-    if len(chunks) < n:
+    completar = not (tipo_prio == "narrativo" and base is not None)
+    if completar and len(chunks) < n:
         tipo_sec = "narrativo" if tipo_prio == "tabela" else "tabela"
         where_sec = _where_tabela(base) if tipo_sec == "tabela" else {"tipo": tipo_sec}
         try:

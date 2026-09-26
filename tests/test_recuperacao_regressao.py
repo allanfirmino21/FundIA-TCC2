@@ -2,7 +2,7 @@
 #
 # Regressão da base contábil única na recuperação, com o modelo de embeddings
 # real e os documentos do ITR 2026-06-30 v1 (tests/fixtures/). Os contextos de
-# referência em tests/fixtures/contextos/ foram gravados ANTES da correção, a
+# referência em tests/fixtures/contextos/ foram gravados ANTES das correções, a
 # partir do índice usado na validação manual (mesmos tamanhos do log:
 # WEGE3 10.620/2.059, BBAS3 8.807/4.177, ZAMP3 8.541/4.241 caracteres).
 #
@@ -88,42 +88,37 @@ class TestRegressaoRecuperacao(unittest.TestCase):
             cls.ctx[t]  = cls.rec._contextos(col, cls.modelo)
             cls.base[t] = calcular_metricas(secoes)["base_dados"]
 
-    def test_wege3_narrativo_sem_tabela_individual(self):
-        _, nar = self.ctx["WEGE3"]
-        self.assertNotIn("(Individual)", nar)
-
-    def test_wege3_narrativo_troca_so_a_dre_individual_pela_dfc_consolidada(self):
-        _, nar = self.ctx["WEGE3"]
-        antes_nar = _trechos(_referencia("WEGE3", "nar"))
-        antes_num = _trechos(_referencia("WEGE3", "num"))
-        self.assertEqual(_secao(antes_nar[1]), "[TABELA | Demonstração de Resultado (Individual)]")
-        dfc = next(t for t in antes_num
-                   if _secao(t) == "[TABELA | Demonstração de Fluxo de Caixa (Consolidado)]")
-        # Mesmo Cabeçalho; o segundo trecho passa a ser a DFC consolidada
-        esperado = self.rec._formatar_contexto([antes_nar[0], dfc], "narrativo")
-        self.assertEqual(nar, esperado)
-
-    def test_wege3_numerico_identico(self):
-        num, _ = self.ctx["WEGE3"]
-        self.assertEqual(num, _referencia("WEGE3", "num"))
-
-    def test_bbas3_e_zamp3_identicos_nos_dois_canais(self):
-        for t in ("BBAS3", "ZAMP3"):
-            num, nar = self.ctx[t]
-            with self.subTest(ticker=t, canal="num"):
-                self.assertEqual(num, _referencia(t, "num"))
-            with self.subTest(ticker=t, canal="nar"):
-                self.assertEqual(nar, _referencia(t, "nar"))
-
-    def test_toda_tabela_do_contexto_tem_a_base_das_metricas(self):
+    def test_narrativo_sem_nenhuma_tabela(self):
         for t in TICKERS:
-            for canal, ctx in zip(("num", "nar"), self.ctx[t]):
-                with self.subTest(ticker=t, canal=canal):
-                    tabelas = [_secao(x) for x in _trechos(ctx) if x.startswith("[TABELA")]
-                    self.assertTrue(tabelas)
-                    for s in tabelas:
-                        self.assertIn(f"({self.base[t]})", s)
+            _, nar = self.ctx[t]
+            with self.subTest(ticker=t):
+                self.assertNotIn("[TABELA", nar)
 
+    def test_numerico_identico_nas_tres(self):
+        for t in TICKERS:
+            num, _ = self.ctx[t]
+            with self.subTest(ticker=t):
+                self.assertEqual(num, _referencia(t, "num"))
+
+    def test_narrativo_e_so_o_cabecalho_de_antes(self):
+        # Documento estruturado: o canal narrativo fica só com o Cabeçalho que
+        # já existia; nenhuma tabela (antes: DRE Individual na WEGE3, DFC na
+        # BBAS3 e na ZAMP3)
+        for t in TICKERS:
+            _, nar = self.ctx[t]
+            with self.subTest(ticker=t):
+                antes = _trechos(_referencia(t, "nar"))
+                self.assertTrue(antes[1].startswith("[TABELA"))
+                self.assertEqual(nar, self.rec._formatar_contexto([antes[0]], "narrativo"))
+
+    def test_toda_tabela_do_numerico_tem_a_base_das_metricas(self):
+        for t in TICKERS:
+            num, _ = self.ctx[t]
+            with self.subTest(ticker=t):
+                tabelas = [_secao(x) for x in _trechos(num) if x.startswith("[TABELA")]
+                self.assertTrue(tabelas)
+                for s in tabelas:
+                    self.assertIn(f"({self.base[t]})", s)
 
 if __name__ == "__main__":
     unittest.main()

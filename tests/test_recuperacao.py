@@ -3,7 +3,8 @@
 # Base contábil única na recuperação (recuperacao._base_principal). Achado 2
 # da validação manual do TCC 2: o complemento do canal narrativo aceitava
 # tabelas de qualquer base e entregou ao Prompt 2 a DRE Individual da WEGE3,
-# empresa consolidada.
+# empresa consolidada. Desde o achado 4 (ZAMP3), documentos estruturados não
+# recebem mais nenhuma tabela no canal narrativo; PDFs mantêm o complemento.
 #
 # Unitário e rápido: ChromaDB em memória com vetores escolhidos à mão para
 # forçar o ranking; sem modelo de embeddings.
@@ -124,9 +125,9 @@ class TestEmpresaConsolidada(unittest.TestCase):
     def test_narrativo_nao_recebe_individual_mesmo_sendo_a_mais_proxima(self):
         self.assertNotIn("Demonstração de Resultado (Individual)", _secoes(self.ctx_nar))
 
-    def test_narrativo_recebe_cabecalho_e_a_consolidada_mais_proxima(self):
-        self.assertEqual(_secoes(self.ctx_nar),
-                         ["Cabeçalho", "Demonstração de Fluxo de Caixa (Consolidado)"])
+    def test_narrativo_so_com_o_cabecalho(self):
+        # Documento estruturado: nenhuma tabela completa o canal narrativo
+        self.assertEqual(_secoes(self.ctx_nar), ["Cabeçalho"])
 
     def test_numerico_igual_a_regra_anterior(self):
         # A regra anterior já filtrava Consolidado: as 3 consolidadas mais próximas
@@ -139,7 +140,7 @@ class TestEmpresaConsolidada(unittest.TestCase):
     def test_formato_e_tamanho_dos_canais_preservados(self):
         self.assertTrue(self.ctx_nar.startswith("=== CONTEXTO NARRATIVO ==="))
         self.assertTrue(self.ctx_num.startswith("=== CONTEXTO TABELA ==="))
-        self.assertEqual(self.ctx_nar.count("[Trecho "), 2)
+        self.assertEqual(self.ctx_nar.count("[Trecho "), 1)
         self.assertEqual(self.ctx_num.count("[Trecho "), 3)
 
 
@@ -149,9 +150,10 @@ class TestEmpresaSoIndividual(unittest.TestCase):
         so_ind = [c for c in CHUNKS_CONSOLIDADO if c[3] != "Consolidado"]
         self.ctx_num, self.ctx_nar = _canais(_collection(so_ind, "ind"))
 
-    def test_narrativo_recebe_a_dre_individual(self):
-        self.assertEqual(_secoes(self.ctx_nar),
-                         ["Cabeçalho", "Demonstração de Resultado (Individual)"])
+    def test_narrativo_so_com_o_cabecalho(self):
+        # A DRE Individual chega ao Prompt 2 pelas métricas
+        # (demonstracoes_resumidas), não mais como tabela no canal narrativo
+        self.assertEqual(_secoes(self.ctx_nar), ["Cabeçalho"])
 
     def test_numerico_recebe_a_dre_individual_e_completa_com_o_cabecalho(self):
         # Mesmo resultado do antigo fallback "sem filtro de base"
@@ -167,7 +169,7 @@ class TestBaseDesconhecida(unittest.TestCase):
            ("t2",  "Tabela B — tabela", "tabela",    "desconhecido", [0.9, 0.1, 0.0]),
            ("t3",  "Tabela C — tabela", "tabela",    "desconhecido", [0.0, 1.0, 0.0])]
 
-    def test_sem_filtro_de_base(self):
+    def test_sem_filtro_de_base_e_narrativo_completado_com_tabela(self):
         ctx_num, ctx_nar = _canais(_collection(self.PDF, "pdf"))
         self.assertEqual(_secoes(ctx_num), ["Tabela A — tabela", "Tabela B — tabela",
                                             "Tabela C — tabela"])

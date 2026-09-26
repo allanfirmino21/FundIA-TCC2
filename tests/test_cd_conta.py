@@ -71,6 +71,14 @@ def _json(obj):
     return json.loads(json.dumps(obj, ensure_ascii=False, default=str))
 
 
+def _preexistentes(metricas_calculadas):
+    """Métricas sem o bloco acrescentado depois da validação
+    (demonstracoes_resumidas), para comparar com os artefatos congelados."""
+    d = _json(metricas_calculadas)
+    d.pop("demonstracoes_resumidas", None)
+    return d
+
+
 # ── Documento sintético ───────────────────────────────────────────────────────
 
 def _linha(cod, nome, atual, anterior, com_codigo=True):
@@ -213,12 +221,12 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
     def test_bbas3_e_zamp3_metricas_identicas_as_da_validacao(self):
         for t in ("BBAS3", "ZAMP3"):
             with self.subTest(ticker=t):
-                novo = _json(calcular_metricas(extrair_documento(_fixture(t))))
+                novo = _preexistentes(calcular_metricas(extrair_documento(_fixture(t))))
                 self.assertEqual(novo, _dados_congelados(t)["dados_extraidos"])
 
     def test_wege3_muda_so_a_liquidez_e_derivados(self):
         antes = _dados_congelados("WEGE3")["dados_extraidos"]
-        depois = _json(calcular_metricas(extrair_documento(_fixture("WEGE3"))))
+        depois = _preexistentes(calcular_metricas(extrair_documento(_fixture("WEGE3"))))
 
         e_antes, e_depois = antes.pop("endividamento"), depois.pop("endividamento")
         self.assertEqual(depois, antes, "métricas fora do endividamento mudaram")
@@ -236,7 +244,7 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
         # O .txt da validação (sem CD_CONTA) reproduz as métricas avaliadas
         for t in TICKERS:
             with self.subTest(ticker=t):
-                antigo = _json(calcular_metricas(extrair_documento(_congelado(t))))
+                antigo = _preexistentes(calcular_metricas(extrair_documento(_congelado(t))))
                 self.assertEqual(antigo, _dados_congelados(t)["dados_extraidos"])
         self.assertEqual(_dados_congelados("WEGE3")["dados_extraidos"]
                          ["endividamento"]["liquidez_total"], "R$ 13,23 bilhões")
