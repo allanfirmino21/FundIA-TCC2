@@ -15,11 +15,13 @@
 import re
 from typing import List, Optional
 
-# Linha das tabelas da CVM: "Nome da conta   VALOR  (anterior: VALOR)".
+# Linha das tabelas da CVM: "[CD_CONTA] Nome da conta   VALOR  (anterior: VALOR)".
+# O prefixo [CD_CONTA] é opcional: documentos gerados antes de
+# FORMATO: CD_CONTA (e os artefatos congelados da validação) não o têm.
 # Separador com \s+ (não \s{2,}): nomes de conta com mais de 55 caracteres
 # estouram o padding do cvm.py e sobra um único espaço antes do valor.
 _RE_LINHA = re.compile(
-    r"^(.*?)\s+(-?\d+(?:\.\d+)?)\s+\(anterior:\s*(-?\d+(?:\.\d+)?)\)\s*$"
+    r"^(?:\[(\d+(?:\.\d+)*)\]\s+)?(.*?)\s+(-?\d+(?:\.\d+)?)\s+\(anterior:\s*(-?\d+(?:\.\d+)?)\)\s*$"
 )
 
 _RE_PERIODO = re.compile(r"(\d{4}-\d{2}-\d{2})")
@@ -149,15 +151,25 @@ def rotular_periodos(periodo: str, tipo_doc: str) -> dict:
 
 # ── Parsing das seções ────────────────────────────────────────────────────────
 
-def _parsear_linhas(conteudo: str) -> list:
-    """Extrai [(nome, atual, anterior)] das linhas de uma seção, na ordem."""
+def _parsear_linhas_com_codigo(conteudo: str) -> list:
+    """
+    Extrai [(codigo, nome, atual, anterior)] das linhas de uma seção, na ordem.
+    `codigo` é o CD_CONTA ("1.01.02") ou None em documentos sem o prefixo.
+    """
     linhas = []
     for linha in conteudo.split("\n"):
         m = _RE_LINHA.match(linha.strip())
         if m:
-            nome = m.group(1).strip()
-            linhas.append((nome, float(m.group(2)), float(m.group(3))))
+            linhas.append((m.group(1), m.group(2).strip(),
+                           float(m.group(3)), float(m.group(4))))
     return linhas
+
+
+def _parsear_linhas(conteudo: str) -> list:
+    """Extrai [(nome, atual, anterior)] das linhas de uma seção, na ordem —
+    sem o CD_CONTA, com ou sem prefixo no documento."""
+    return [(nome, atual, anterior)
+            for _, nome, atual, anterior in _parsear_linhas_com_codigo(conteudo)]
 
 
 def _primeira(linhas: list, *nomes: str):
@@ -223,11 +235,34 @@ def _somar_arrendamentos(linhas: list) -> tuple:
 
 def _aplicacoes_circulante(linhas: list) -> tuple:
     """
-    Primeira linha "Aplicações Financeiras" dentro do Ativo Circulante —
-    investimentos de curto prazo que funcionam como quase-caixa.
+    "Aplicações Financeiras" do Ativo Circulante — investimentos de curto
+    prazo que funcionam como quase-caixa. Recebe [(codigo, nome, atual, anterior)].
+
+    Com CD_CONTA, só vale a conta FILHA DIRETA de "Ativo Circulante" (hoje
+    1.01.02). Empresas que abrem o caixa em subcontas têm também uma
+    "Aplicações Financeiras" em 1.01.01.xx, que já está dentro de "Caixa e
+    Equivalentes de Caixa" — somá-la seria dupla contagem. Bancos não têm
+    "Ativo Circulante" e ficam de fora, como antes.
+
+    Sem CD_CONTA (documentos anteriores a FORMATO: CD_CONTA), mantém a regra
+    original — primeira linha com esse nome no bloco circulante — para que os
+    artefatos já congelados continuem reproduzíveis.
     """
+    if any(codigo for codigo, _, _, _ in linhas):
+        cod_circ = next((codigo for codigo, nome, _, _ in linhas
+                         if nome == "Ativo Circulante"), None)
+        if not cod_circ:
+            return None, None
+        prefixo = cod_circ + "."
+        for codigo, nome, atual, anterior in linhas:
+            if (nome == "Aplicações Financeiras" and codigo
+                    and codigo.startswith(prefixo)
+                    and "." not in codigo[len(prefixo):]):
+                return atual, anterior
+        return None, None
+
     bloco = None
-    for nome, atual, anterior in linhas:
+    for _, nome, atual, anterior in linhas:
         if nome == "Ativo Circulante":
             bloco = "circ"
         elif nome == "Ativo Não Circulante":
@@ -357,7 +392,8 @@ def calcular_metricas(secoes: List) -> dict:
     (ec_a, ec_ant), (enc_a, enc_ant) = _emprestimos_por_bloco(passivo_l)
 
     arr_a,   arr_ant   = _somar_arrendamentos(passivo_l)
-    aplic_a, aplic_ant = _aplicacoes_circulante(ativo_l)
+    aplic_a, aplic_ant = _aplicacoes_circulante(
+        _parsear_linhas_com_codigo(ativo.conteudo) if ativo else [])
 
     # ── Detecção de instituição financeira ──
     # Bancos usam plano de contas próprio na CVM: não existe "Empréstimos e

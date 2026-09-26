@@ -323,10 +323,13 @@ class TestLucroAtribuivel(unittest.TestCase):
 
 # ── Cache do orquestrador ────────────────────────────────────────────────────
 
-def _cabecalho(tipo="ITR", periodo="2026-06-30", cvm_=CVM_WEG, versao="1"):
+def _cabecalho(tipo="ITR", periodo="2026-06-30", cvm_=CVM_WEG, versao="1",
+               formato=cvm.FORMATO_DOCUMENTO):
     linhas = [f"DOCUMENTO: {tipo} — {periodo}", f"EMPRESA CVM: {cvm_}"]
     if versao is not None:
         linhas.append(f"VERSAO: {versao}")
+    if formato is not None:
+        linhas.append(f"FORMATO: {formato}")
     return "\n".join(linhas + ["", "conteudo"])
 
 
@@ -359,6 +362,13 @@ class TestCacheConfere(unittest.TestCase):
 
     def test_cache_antigo_sem_versao_rejeitado(self):
         self.assertFalse(self._confere(versao=None))
+
+    def test_cache_sem_formato_cd_conta_rejeitado(self):
+        # Caches da validação (183e69f) têm VERSAO, mas não CD_CONTA nas linhas
+        self.assertFalse(self._confere(formato=None))
+
+    def test_cache_de_outro_formato_rejeitado(self):
+        self.assertFalse(self._confere(formato="OUTRO"))
 
 
 class TestAnalisarCache(unittest.TestCase):

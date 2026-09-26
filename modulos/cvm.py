@@ -23,6 +23,11 @@ BASE_DADOS  = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC"
 CACHE_DIR   = "dados"
 CACHE_HORAS = 24
 
+# Formato do .txt gerado por baixar_documento, gravado no cabeçalho. Caches
+# sem este marcador não trazem CD_CONTA nas linhas e são descartados pelo
+# orquestrador.
+FORMATO_DOCUMENTO = "CD_CONTA"
+
 # ── Cache em memória (por tipo + ano) ────────────────────────────────────────
 # Armazena o índice já extraído para evitar re-download no mesmo processo
 _indice_cache: dict[str, pd.DataFrame] = {}
@@ -236,6 +241,7 @@ def baixar_documento(link: str, destino: str,
         f"DOCUMENTO: {tipo} — {periodo}",
         f"EMPRESA CVM: {codigo_cvm}",
         f"VERSAO: {versao}",
+        f"FORMATO: {FORMATO_DOCUMENTO}",
         "",
     ]
     tamanho_cabecalho = len(secoes_texto)
@@ -354,13 +360,19 @@ def _formatar_df_financeiro(df: pd.DataFrame) -> str:
         for _, row in anterior.iterrows():
             map_anterior[str(row[col_chave])] = str(row[col_valor])
 
+    # Cada linha leva o CD_CONTA como prefixo "[1.01.02] ". Sem ele, contas
+    # homônimas em níveis diferentes do plano (ex.: "Aplicações Financeiras"
+    # 1.01.01.02, filha do caixa, e 1.01.02) ficam indistinguíveis adiante.
+    # O prefixo fica FORA do alinhamento de 55 colunas: sem ele, a linha é
+    # idêntica à do formato anterior (o chunking depende disso).
     linhas = []
     for _, row in atual.iterrows():
-        conta = str(row[col_conta])
-        valor = str(row[col_valor])
-        var   = map_anterior.get(str(row[col_chave]), "")
+        conta   = str(row[col_conta])
+        prefixo = f"[{str(row[col_codigo]).strip()}] " if col_codigo else ""
+        valor   = str(row[col_valor])
+        var     = map_anterior.get(str(row[col_chave]), "")
         linhas.append(
-            f"{conta:<55} {valor:>20}  (anterior: {var})" if var
-            else f"{conta:<55} {valor:>20}"
+            f"{prefixo}{conta:<55} {valor:>20}  (anterior: {var})" if var
+            else f"{prefixo}{conta:<55} {valor:>20}"
         )
     return "\n".join(linhas)

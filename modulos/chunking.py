@@ -32,11 +32,16 @@ def criar_chunks(secoes: List[SecaoDocumento]) -> List[dict]:
                 "metadata": {"tipo": "tabela", "secao": secao.titulo, "pagina": secao.pagina, "base": secao.base}
             })
             continue
-        palavras = secao.conteudo.split()
+        conteudo = secao.conteudo
+        if secao.titulo == "Cabeçalho":
+            # "FORMATO:" é controle de cache (cvm.py), não conteúdo para o LLM
+            conteudo = "\n".join(l for l in conteudo.split("\n")
+                                 if not l.startswith("FORMATO:"))
+        palavras = conteudo.split()
         if len(palavras) <= MAX_PALAVRAS_CHUNK:
             chunks.append({
                 "id":       f"p{secao.pagina}_nar_{len(chunks)}",
-                "texto":    f"[SEÇÃO: {secao.titulo}]\n{secao.conteudo}",
+                "texto":    f"[SEÇÃO: {secao.titulo}]\n{conteudo}",
                 "metadata": {"tipo": "narrativo", "secao": secao.titulo, "pagina": secao.pagina}
             })
         else:
@@ -55,6 +60,10 @@ _RE_LINHA_TABELA = re.compile(
     r"(?:\s+\(anterior:\s*(?P<anterior>-?\d+(?:\.\d+)?)\))?\s*$"
 )
 
+# Prefixo "[CD_CONTA] " gravado por cvm.py (FORMATO: CD_CONTA). Serve às
+# métricas; é removido aqui para que o contexto do LLM não mude.
+_RE_PREFIXO_CODIGO = re.compile(r"^\[\d+(?:\.\d+)*\]\s+")
+
 def _formatar_valor(bruto: str) -> str:
     """9468313.0000000000 → 9.468.313 | 0.3472900000 → 0,3473 (até 4 decimais)."""
     texto = f"{float(bruto):,.4f}"
@@ -64,12 +73,14 @@ def _formatar_valor(bruto: str) -> str:
 def _limpar_tabela(conteudo: str) -> str:
     """
     Limpa o texto tabular antes da indexação:
+    - remove o prefixo [CD_CONTA] das linhas;
     - remove linhas sem informação (valor atual E anterior iguais a zero);
     - normaliza os números (sem decimais excedentes, milhar com ponto).
     Linhas fora do padrão CVM passam inalteradas.
     """
     linhas = []
     for linha in conteudo.split("\n"):
+        linha = _RE_PREFIXO_CODIGO.sub("", linha)
         m = _RE_LINHA_TABELA.match(linha)
         if not m:
             linhas.append(linha)

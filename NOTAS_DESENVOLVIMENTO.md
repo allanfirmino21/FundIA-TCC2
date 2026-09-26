@@ -183,6 +183,40 @@ O validador exigia quatro letras seguidas de dígitos, o que rejeitava B3SA3 —
 própria B3. Corrigido para aceitar dígito a partir do segundo caractere do
 radical.
 
+### Aplicação financeira do caixa somada à liquidez total
+
+Achado da validação manual do TCC 2 (WEGE3, ITR de 30/06/2026, versão 1). A
+mesma homonímia do pareamento atual/anterior reapareceu na métrica:
+`_aplicacoes_circulante()` tomava a primeira "Aplicações Financeiras" após
+"Ativo Circulante" e pegava 1.01.01.02 — componente de "Caixa e Equivalentes
+de Caixa" (1.01.01) — em vez de 1.01.02. A liquidez total contava 5.477.045
+duas vezes: **R$ 13,23 bi** contra **R$ 8,80 bi** corretos, e a dívida
+líquida saía −R$ 8,16 bi em vez de −R$ 3,73 bi. No ITR de 30/06/2026, 13 das
+400 empresas não financeiras têm "Aplicações Financeiras" em 1.01.01.xx.
+
+Correção: o `.txt` passou a gravar o `CD_CONTA` como prefixo de cada linha
+(`[1.01.02] Aplicações Financeiras ...`, cabeçalho `FORMATO: CD_CONTA`), e a
+métrica usa só a aplicação filha direta de "Ativo Circulante". O chunking
+remove o prefixo, então o contexto do LLM não muda; caches sem o marcador são
+descartados. Documentos sem código (artefatos congelados, PDFs) mantêm a
+regra antiga, para que a versão avaliada continue reproduzível.
+
+Rastreabilidade: `avaliacao/validacao_manual/RELATORIO_validacao_manual.md`
+(achado 1) e `tests/test_cd_conta.py`.
+
+Fragilidades da mesma classe, **ainda não corrigidas** (selecionam contas pelo
+nome e pela ordem, sem hierarquia); com o `CD_CONTA` agora disponível no
+documento, podem ser revistas uma a uma:
+
+- `_somar_arrendamentos`: soma toda linha com o radical "arrendament" — uma
+  conta-pai e suas filhas seriam somadas juntas; a única proteção é excluir
+  "Financiamento por Arrendamento" pelo nome.
+- `_somar_depreciacao_amortizacao`: soma por radical no bloco operacional da
+  DFC, com o mesmo risco pai + filha e dependência da ordem das linhas.
+- `_emprestimos_por_bloco`: identifica circulante/não circulante pela ordem das
+  linhas "Passivo Circulante"/"Passivo Não Circulante" e toma a primeira
+  "Empréstimos e Financiamentos" de cada bloco, sem conferir o nível da conta.
+
 ## Limitações conhecidas do auditor
 
 Declaradas no TCC 1, em quatro planos. Nenhuma foi corrigida: são delimitações

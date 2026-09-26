@@ -2,7 +2,8 @@
 import os
 
 from modulos.ticker      import validar_ticker, buscar_nome_empresa
-from modulos.cvm         import buscar_documento_mais_recente, baixar_documento
+from modulos.cvm         import (buscar_documento_mais_recente, baixar_documento,
+                                 FORMATO_DOCUMENTO)
 from modulos.extracao    import extrair_documento, verificar_qualidade_extracao
 from modulos.chunking    import criar_chunks, indexar_documento
 from modulos.recuperacao import recuperar_contexto
@@ -259,11 +260,12 @@ def _cache_confere(caminho: str, codigo_cvm: str, tipo: str,
                    periodo: str, versao: str) -> bool:
     """
     Confere se o cabeçalho do cache ("DOCUMENTO: <tipo> — <período>",
-    "EMPRESA CVM:", "VERSAO:") corresponde exatamente ao documento pedido.
-    Um cache de outra empresa (mapeamento antigo errado), de outro período ou
-    de outra versão pode estar sob o mesmo nome de arquivo; nesse caso — ou se
-    faltar qualquer campo, como nos caches anteriores à versão no cabeçalho —
-    o arquivo deve ser descartado.
+    "EMPRESA CVM:", "VERSAO:", "FORMATO:") corresponde exatamente ao documento
+    pedido e ao formato atual de cvm.py. Um cache de outra empresa (mapeamento
+    antigo errado), de outro período ou de outra versão pode estar sob o mesmo
+    nome de arquivo; nesse caso — ou se faltar qualquer campo, como nos caches
+    anteriores à versão ou ao CD_CONTA nas linhas — o arquivo deve ser
+    descartado.
     """
     campos = {}
     try:
@@ -279,6 +281,7 @@ def _cache_confere(caminho: str, codigo_cvm: str, tipo: str,
         campos.get("DOCUMENTO") == f"{tipo} — {periodo}"
         and campos.get("EMPRESA CVM", "").lstrip("0") == str(codigo_cvm).strip().lstrip("0")
         and campos.get("VERSAO") == str(versao).strip()
+        and campos.get("FORMATO") == FORMATO_DOCUMENTO
     )
 
 
