@@ -1,0 +1,7 @@
+# Fixtures de teste e artefatos congelados da validação manual são guardados
+# byte a byte, sem conversão de fim de linha: os testes comparam o conteúdo
+# exato (tests/fixtures/contextos) e os .sha256 da validação conferem os
+# documentos como foram gravados (CRLF, no Windows). Sem isto, um checkout
+# com core.autocrlf=false ou fora do Windows alterava esses arquivos.
+tests/fixtures/**             -text
+avaliacao/validacao_manual/** -text
