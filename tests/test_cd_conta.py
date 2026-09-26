@@ -79,6 +79,24 @@ def _preexistentes(metricas_calculadas):
     return d
 
 
+# Correção posterior à validação que também vale para documentos sem CD_CONTA
+# (busca por nome): a captação no mercado aberto do BBAS3 deixou de ser
+# nao_disponivel ("Captações", plural, na CVM). Ver tests/test_captacao.py.
+CAPTACAO_BBAS3 = "R$ 845,41 bilhões"
+DESTAQUE_CAPTACAO_BBAS3 = "Captação no mercado aberto: R$ 845,41 bilhões (variação +16,3%)"
+
+
+def _sem_correcao_de_captacao(ticker, d):
+    """Desfaz, para comparação, só o efeito da correção de captação no BBAS3."""
+    if ticker != "BBAS3":
+        return d
+    assert d["endividamento"]["captacao_mercado_aberto"] == CAPTACAO_BBAS3
+    assert DESTAQUE_CAPTACAO_BBAS3 in d["outros_destaques"]
+    d["endividamento"]["captacao_mercado_aberto"] = "nao_disponivel"
+    d["outros_destaques"].remove(DESTAQUE_CAPTACAO_BBAS3)
+    return d
+
+
 # ── Documento sintético ───────────────────────────────────────────────────────
 
 def _linha(cod, nome, atual, anterior, com_codigo=True):
@@ -222,7 +240,8 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
         for t in ("BBAS3", "ZAMP3"):
             with self.subTest(ticker=t):
                 novo = _preexistentes(calcular_metricas(extrair_documento(_fixture(t))))
-                self.assertEqual(novo, _dados_congelados(t)["dados_extraidos"])
+                self.assertEqual(_sem_correcao_de_captacao(t, novo),
+                                 _dados_congelados(t)["dados_extraidos"])
 
     def test_wege3_muda_so_a_liquidez_e_derivados(self):
         antes = _dados_congelados("WEGE3")["dados_extraidos"]
@@ -241,11 +260,13 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
         self.assertEqual(e_depois["divida_liquida_com_arrendamentos"], "-R$ 2,97 bilhões")
 
     def test_artefatos_congelados_continuam_reproduziveis(self):
-        # O .txt da validação (sem CD_CONTA) reproduz as métricas avaliadas
+        # O .txt da validação (sem CD_CONTA) reproduz as métricas avaliadas,
+        # exceto a correção de captação do BBAS3, que também vale para ele
         for t in TICKERS:
             with self.subTest(ticker=t):
                 antigo = _preexistentes(calcular_metricas(extrair_documento(_congelado(t))))
-                self.assertEqual(antigo, _dados_congelados(t)["dados_extraidos"])
+                self.assertEqual(_sem_correcao_de_captacao(t, antigo),
+                                 _dados_congelados(t)["dados_extraidos"])
         self.assertEqual(_dados_congelados("WEGE3")["dados_extraidos"]
                          ["endividamento"]["liquidez_total"], "R$ 13,23 bilhões")
 

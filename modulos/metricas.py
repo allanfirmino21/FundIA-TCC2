@@ -181,6 +181,27 @@ def _primeira(linhas: list, *nomes: str):
     return None, None
 
 
+# A conta de captação no mercado aberto tem três grafias nos dados da CVM: a
+# conta fixa do plano de bancos "Captações no Mercado Aberto" (2.02.02; BB,
+# Bradesco, Banrisul...), "Captações no mercado aberto" (BTG) e "Captação no
+# Mercado Aberto" (Itaú). O código também varia (2.02.02, 2.03.01, 2.03.02),
+# por isso a busca é pelo nome normalizado, não pelo CD_CONTA.
+_RE_CAPTACAO_MERCADO_ABERTO = re.compile(r"^capta[çc](ão|ao|ões|oes) no mercado aberto$",
+                                          re.IGNORECASE)
+
+
+def _primeira_por_padrao(linhas: list, padrao) -> tuple:
+    """
+    Primeira ocorrência (atual, anterior) cujo nome casa com `padrao`. Na
+    ordem do documento a conta-pai vem antes das filhas, então uma subconta
+    homônima (ex.: 2.02.02.01 dentro de 2.02.02) nunca é a escolhida.
+    """
+    for nome, atual, anterior in linhas:
+        if padrao.match(nome):
+            return atual, anterior
+    return None, None
+
+
 def _achar_secao(secoes: List, prefixo: str, base: str):
     for s in secoes:
         if s.titulo.startswith(prefixo) and s.base == base:
@@ -483,7 +504,7 @@ def calcular_metricas(secoes: List) -> dict:
     # de Depósitos e Captação no Mercado Aberto. Para eles, dívida líquida não
     # é um indicador aplicável (captar recursos É o negócio bancário).
     dep_a,  dep_ant  = _primeira(passivo_l, "Depósitos")
-    capt_a, capt_ant = _primeira(passivo_l, "Captação no Mercado Aberto")
+    capt_a, capt_ant = _primeira_por_padrao(passivo_l, _RE_CAPTACAO_MERCADO_ABERTO)
     eh_banco = ("Intermediação Financeira" in desc_receita) or bool(dep_a)
 
     # ── EBITDA aproximado = EBIT (DRE) + depreciação e amortização (DFC) ──
