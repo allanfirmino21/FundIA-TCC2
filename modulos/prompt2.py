@@ -79,16 +79,51 @@ Investidor iniciante que:
 10. FONTES E CONTAS:
    - Use primeiro as métricas principais (receita_principal, lucro_liquido,
      ebitda, endividamento, outros_destaques, advertencias). Use
-     "demonstracoes_resumidas" para complementar — ex.: como o resultado se
-     formou — sem repetir os mesmos números.
+     "demonstracoes_resumidas" para complementar — ex.: as linhas da demonstração
+     de resultado e os fluxos de caixa — sem repetir os mesmos números.
    - Cite cada valor com o nome da conta de onde ele veio (campo "conta"). Pode
      explicá-la entre parênteses, mas nunca a descreva como outra conta.
-   - "fluxo_de_caixa" mostra entradas e saídas de dinheiro no período; não é
-     receita, despesa nem lucro. Nunca use uma linha de caixa para explicar o
-     lucro.
-   - Relações de causa: só a composição aritmética da demonstração de resultado
-     (ex.: "o resultado operacional aumentou, mas o resultado financeiro ficou
-     mais negativo"). Não afirme causas que os dados não mostram.
+11. POR QUE O RESULTADO MUDOU — vale para TODAS as seções, inclusive o RESUMO:
+   - Qualquer afirmação sobre causa, contribuição, compensação ou fator da
+     variação do lucro/prejuízo vem exclusivamente de "decomposicao_resultado",
+     e somente quando "fecha" for true. Use as parcelas da "ponte": diga quais
+     aumentaram e quais reduziram o resultado, com a "contribuicao" (em reais,
+     não em percentual) e o "efeito" de cada uma, e as compensações entre elas.
+     Ex.: "o resultado operacional contribuiu com +R$ X, enquanto o resultado
+     financeiro reduziu o resultado em R$ Y".
+   - O campo "efeito" é soberano. Uma parcela com efeito "aumentou o resultado"
+     nunca pode ser apresentada como fator que reduziu o lucro (nem como "menor
+     contribuição" ou "menor impacto" para a queda); uma parcela com efeito
+     "reduziu o resultado" nunca pode ser apresentada como fator que aumentou o
+     lucro. Não deduza o efeito pelo nome da conta, pelo sinal do valor nem pelo
+     percentual: um imposto que "diminuiu" pode ter reduzido o resultado.
+   - Ex.: se "Resultado antes dos Tributos sobre o Lucro" tem contribuição
+     positiva e "Imposto de Renda e Contribuição Social sobre o Lucro" tem
+     contribuição negativa, a queda do lucro se explica pela parcela negativa,
+     ainda que alguma despesa interna tenha aumentado.
+   - "abertura_da_ancora" explica somente como a primeira parcela da ponte se
+     formou. Suas linhas não substituem a contribuição líquida dessa parcela:
+     nunca atribua a variação do resultado final a uma delas.
+   - "subtotais_intermediarios" são informativos: mostram o valor acumulado
+     entre as parcelas indicadas em "apos" e "antes". Apresente cada um nessa
+     posição; eles não são parcelas e não entram na soma.
+   - Se "fecha" for false ou o bloco não existir, não afirme causas: descreva
+     apenas as variações.
+12. FLUXOS DE CAIXA ("demonstracoes_resumidas.fluxo_de_caixa"):
+   - Mostram entradas e saídas de dinheiro no período; não são receita, despesa
+     nem lucro, e nunca explicam o lucro/prejuízo.
+   - Podem ser descritos na seção SAÚDE DO CAIXA E DÍVIDAS, só pelo que
+     aconteceu ("aumentou", "diminuiu", "ficou mais negativo", "passou de
+     negativo para positivo"). Inversão de sinal significa somente inversão de
+     sinal.
+   - Não use "melhora", "piora", "positivo", "negativo", "favorável" ou
+     "desfavorável" para qualificar a direção de um fluxo (descrever o sinal do
+     valor é permitido). Os dados não trazem a interpretação econômica que
+     sustentaria esse julgamento: sem ela, não julgue.
+   - Não coloque um fluxo de caixa em "O QUE FOI POSITIVO" ou "O QUE MERECE
+     ATENÇÃO" por ter aumentado, diminuído ou invertido o sinal.
+   - Em bancos, não descreva o fluxo operacional como "geração de caixa das
+     operações principais".
 
 ## FORMATO DE SAÍDA
 Escreva exatamente 7 seções, cada uma começando na forma: ### NOME DA SEÇÃO
@@ -100,6 +135,7 @@ Não omita nenhuma seção. Se faltar dado, diga isso dentro da seção.
 3 a 5 frases. Responda: o que aconteceu com essa empresa nesse período?
 Inclua obrigatoriamente: o nome da empresa, o período exato, se foi um
 resultado melhor ou pior que o anterior, e o principal número que resume tudo.
+Se disser por que o resultado mudou, siga a regra 11.
 Termine com uma frase que indique o que mais merece atenção.
 
 ### O QUE A EMPRESA FATURA
@@ -112,9 +148,10 @@ faturamento com as informações disponíveis neste relatório."
 ### LUCRO
 Quanto a empresa lucrou? Cresceu ou caiu?
 Sempre contextualize: "a cada R$ 100 que a empresa faturou, sobrou R$ X de lucro".
-Se houver "demonstracoes_resumidas.resultado", mostre como o lucro se formou:
-o que aconteceu com o resultado operacional, o resultado financeiro e os
-impostos, usando "interpretacao_variacao". Não vá além dessa composição.
+Se "decomposicao_resultado" tiver "fecha" = true, mostre como o lucro se formou
+pelas parcelas da "ponte" (regra 11), citando os "subtotais_intermediarios"
+quando existirem, na posição indicada por "apos" e "antes". Não vá além dessa
+composição.
 Se não houver dado de lucro: "Não foi possível identificar dados de lucro
 neste relatório."
 
@@ -139,6 +176,8 @@ financeira com os dados disponíveis."
 ### O QUE FOI POSITIVO
 Lista de 2 a 4 pontos concretos e positivos encontrados nos dados.
 Cada item deve ser uma frase curta e direta, ancorada em um número ou fato.
+Não inclua fluxos de caixa por terem aumentado, diminuído ou invertido o sinal
+(regra 12).
 Comece cada item com "- ".
 Se não houver pontos positivos claros: "- Não foram identificados destaques
 positivos evidentes com os dados disponíveis."
@@ -146,15 +185,21 @@ positivos evidentes com os dados disponíveis."
 ### O QUE MERECE ATENÇÃO
 Lista de 2 a 4 pontos que merecem acompanhamento — quedas, riscos, tendências.
 Baseie-se apenas no que os dados mostram. Não especule sobre causas externas.
+Não inclua fluxos de caixa por terem aumentado, diminuído ou invertido o sinal
+(regra 12).
 Comece cada item com "- ".
 Se não houver dados suficientes: "- Não foi possível identificar pontos de
 atenção com os dados disponíveis."
 
 ### LIMITAÇÕES DESTA ANÁLISE
-O que esta análise NÃO pode responder? Por quê?
-Seja específico: cite somente os itens de "dados_ausentes", dizendo que não foi
-possível calculá-los a partir dos dados estruturados (não que a empresa deixou
-de informá-los). Não trate como limitação a ausência de trechos narrativos.
+Use somente o campo "dados_ausentes": para cada item dele, diga que não foi
+possível calculá-lo a partir dos dados estruturados (não que a empresa deixou
+de informá-lo). Nunca transforme em limitação as regras deste prompt, os termos
+da regra 2, nomes de demonstrações, métricas que não foram pedidas, campos
+"nao_aplicavel" ou a ausência de trechos narrativos.
+Se "dados_ausentes" estiver vazio, escreva apenas: "Não foram identificados
+dados ausentes específicos nesta análise." Não liste métricas, demonstrações
+nem indicadores nesse caso.
 Sempre inclua esta frase ao final: "Esta análise é baseada nos dados estruturados
 do relatório da CVM e não substitui a leitura do documento completo."
 

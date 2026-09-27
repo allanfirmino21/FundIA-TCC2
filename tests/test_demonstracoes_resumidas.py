@@ -190,6 +190,10 @@ class TestSelecaoSintetica(unittest.TestCase):
         self.assertEqual(sem["demonstracoes_resumidas"],
                          {"base": "Consolidado", "resultado": [], "fluxo_de_caixa": []})
         com.pop("demonstracoes_resumidas"); sem.pop("demonstracoes_resumidas")
+        # A decomposição do resultado também depende do CD_CONTA
+        # (tests/test_decomposicao_resultado.py); fora dela, nada muda.
+        self.assertFalse(sem.pop("decomposicao_resultado")["fecha"])
+        self.assertTrue(com.pop("decomposicao_resultado")["fecha"])
         self.assertEqual(com, sem)
 
 

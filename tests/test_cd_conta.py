@@ -72,10 +72,12 @@ def _json(obj):
 
 
 def _preexistentes(metricas_calculadas):
-    """Métricas sem o bloco acrescentado depois da validação
-    (demonstracoes_resumidas), para comparar com os artefatos congelados."""
+    """Métricas sem os blocos acrescentados depois da validação
+    (demonstracoes_resumidas, decomposicao_resultado), para comparar com os
+    artefatos congelados."""
     d = _json(metricas_calculadas)
     d.pop("demonstracoes_resumidas", None)
+    d.pop("decomposicao_resultado", None)
     return d
 
 

@@ -412,6 +412,179 @@ def _resumir_demonstracao(secao, comparacao: str, abrir_resultado_financeiro: bo
     return resumo
 
 
+# ── Decomposição da variação do resultado ─────────────────────────────────────
+#
+# Explica aritmeticamente a variação do resultado final da DRE entre os dois
+# períodos: a contribuição de cada parcela é valor atual − valor anterior, e a
+# soma das parcelas da ponte é igual à variação do resultado. Não usa
+# percentual e não elege uma "causa principal": entrega as parcelas.
+#
+# A estrutura vem da aritmética da própria DRE, sem mapa por empresa: nas
+# linhas de primeiro nível (3.xx), uma linha é subtotal quando é igual à soma
+# acumulada das linhas anteriores nos dois períodos. A ponte parte do
+# subtotal-âncora do plano de contas da CVM — o resultado antes do resultado
+# financeiro (plano comercial e seguradoras) ou, no plano bancário, que não tem
+# resultado financeiro separado, o resultado antes dos tributos — e soma as
+# parcelas seguintes até o resultado final. Validação manual do TCC 2: sem
+# ela, o Prompt 2 atribuía a variação a linhas internas que se compensam
+# (ZAMP3: despesas operacionais, com o resultado operacional em alta) ou lia
+# ao contrário o efeito de um IR/CS positivo (BBAS3).
+
+_TOLERANCIA_DRE = 1.0   # R$ mil: arredondamento dos subtotais publicados pela CVM
+_ANCORAS_DRE = ("resultado antes do resultado financeiro e dos tributos",   # comercial, seguradoras
+                "resultado antes dos tributos sobre o lucro")               # bancos
+
+
+def _normalizar_nome(nome: str) -> str:
+    return re.sub(r"\s+", " ", nome.strip().casefold())
+
+
+def _cadeia_dre(linhas: list) -> list:
+    """
+    Linhas de primeiro nível da DRE (exceto 3.99, lucro por ação), na ordem do
+    documento, como [nome, atual, anterior, eh_subtotal]. Linha zerada nos dois
+    períodos nunca é subtotal (não distingue nada).
+    """
+    cadeia, acum = [], None
+    for codigo, nome, atual, anterior in linhas:
+        if not codigo or codigo.count(".") != 1 or codigo.split(".")[1] == "99":
+            continue
+        subtotal = (acum is not None and not (atual == 0 and anterior == 0)
+                    and abs(atual - acum[0]) <= _TOLERANCIA_DRE
+                    and abs(anterior - acum[1]) <= _TOLERANCIA_DRE)
+        cadeia.append([nome, atual, anterior, subtotal])
+        if not subtotal:
+            acum = [atual, anterior] if acum is None else [acum[0] + atual, acum[1] + anterior]
+    return cadeia
+
+
+def _decompor_resultado(secao, lucro_atual, lucro_anterior) -> dict:
+    """
+    Decomposição em R$ mil: {"fecha": True, "resultado", "ponte",
+    "subtotais", "abertura"} ou {"fecha": False, "motivo"}. Só fecha quando a
+    soma das contribuições da ponte é igual à variação do resultado final e
+    esse resultado é o mesmo de lucro_liquido — sem parcela residual.
+    """
+    def falha(motivo):
+        return {"fecha": False, "motivo": motivo}
+
+    if secao is None:
+        return falha("documento sem demonstração de resultado")
+    linhas = _parsear_linhas_com_codigo(secao.conteudo)
+    if not any(codigo for codigo, _, _, _ in linhas):
+        return falha("documento sem CD_CONTA: as linhas de primeiro nível da DRE "
+                     "não podem ser identificadas")
+    cadeia = _cadeia_dre(linhas)
+    subtotais = [i for i, (_, _, _, sub) in enumerate(cadeia) if sub]
+    if not subtotais:
+        return falha("a DRE não tem subtotais identificáveis (valores zerados)")
+    fim = subtotais[-1]
+    if any(atual or anterior for _, atual, anterior, _ in cadeia[fim + 1:]):
+        return falha("há linhas com valor depois do último subtotal da DRE")
+    ancora = next((i for alvo in _ANCORAS_DRE for i in subtotais[:-1]
+                   if _normalizar_nome(cadeia[i][0]) == alvo), None)
+    if ancora is None:
+        return falha("a DRE não tem o subtotal-âncora do plano de contas da CVM "
+                     "(resultado antes do resultado financeiro ou antes dos tributos)")
+    _, final_a, final_ant, _ = cadeia[fim]
+    if (lucro_atual is None or lucro_anterior is None
+            or abs(final_a - lucro_atual) > _TOLERANCIA_DRE
+            or abs(final_ant - lucro_anterior) > _TOLERANCIA_DRE):
+        return falha("o resultado final da DRE difere de lucro_liquido")
+
+    def variacao(i):
+        return cadeia[i][1] - cadeia[i][2]
+
+    def com_valor(i):
+        return not cadeia[i][3] and (cadeia[i][1] != 0 or cadeia[i][2] != 0)
+
+    ponte = [ancora] + [i for i in range(ancora + 1, fim) if com_valor(i)]
+    if abs(sum(variacao(i) for i in ponte) - variacao(fim)) > _TOLERANCIA_DRE:
+        return falha("a soma das contribuições não é igual à variação do resultado")
+
+    # Subtotais entre a âncora e o resultado final (ex.: resultado antes dos
+    # tributos), sem repetir valores iguais aos do subtotal anterior nem os do
+    # próprio resultado final (ex.: 3.07 = 3.09 no plano bancário).
+    intermediarios, ultimo = [], (cadeia[ancora][1], cadeia[ancora][2])
+    for i in subtotais:
+        valores = (cadeia[i][1], cadeia[i][2])
+        if ancora < i < fim and valores != ultimo and valores != (final_a, final_ant):
+            intermediarios.append(i)
+        if i > ancora:
+            ultimo = valores
+
+    # Abertura da âncora: o subtotal anterior a ela (ex.: resultado bruto) e as
+    # parcelas até ela; mostra como a âncora se formou.
+    anteriores = [i for i in subtotais if i < ancora]
+    inicio = anteriores[-1] if anteriores else None
+    abertura = ([inicio] if inicio is not None else []) + [
+        i for i in range((inicio + 1) if inicio is not None else 0, ancora) if com_valor(i)]
+    if abs(sum(variacao(i) for i in abertura) - variacao(ancora)) > _TOLERANCIA_DRE:
+        abertura = []
+
+    # Posição de cada subtotal intermediário na ponte: entre a última parcela
+    # antes dele e a primeira depois (ou o resultado final).
+    def posicao(i):
+        apos = max(j for j in ponte if j < i)
+        antes = min((j for j in ponte if j > i), default=fim)
+        return cadeia[apos][0], cadeia[antes][0]
+
+    linha = lambda i: (cadeia[i][0], cadeia[i][1], cadeia[i][2])
+    return {"fecha": True, "resultado": linha(fim), "ponte": [linha(i) for i in ponte],
+            "subtotais": [linha(i) + posicao(i) for i in intermediarios],
+            "ancora": cadeia[ancora][0], "abertura": [linha(i) for i in abertura]}
+
+
+def _formatar_contribuicao(valor: float) -> str:
+    """Diferença com sinal explícito: "+R$ 4,23 milhões", "-R$ 24,68 milhões"."""
+    return ("+" if valor > 0 else "") + formatar_moeda(valor)
+
+
+def efeito_no_resultado(contribuicao: float, alvo: str = "resultado") -> str:
+    """Efeito aritmético de uma parcela sobre o resultado (ou sobre o subtotal
+    que ela compõe, na abertura da âncora) — sem julgamento."""
+    if contribuicao > 0:
+        return f"aumentou o {alvo}"
+    if contribuicao < 0:
+        return f"reduziu o {alvo}"
+    return f"não alterou o {alvo}"
+
+
+def _decomposicao_json(bruto: dict, base: str, comparacao: str) -> dict:
+    saida = {"base": base, "comparacao": comparacao, "fecha": bruto["fecha"]}
+    if not bruto["fecha"]:
+        saida["motivo"] = bruto["motivo"] + "; não use esta estrutura para explicar a variação"
+        return saida
+
+    def parcela(nome, atual, anterior, alvo="resultado"):
+        return {"conta": nome, "valor_anterior": formatar_moeda(anterior),
+                "valor_atual": formatar_moeda(atual),
+                "contribuicao": _formatar_contribuicao(atual - anterior),
+                "efeito": efeito_no_resultado(atual - anterior, alvo)}
+
+    nome, atual, anterior = bruto["resultado"]
+    saida["criterio"] = ("contribuição = valor atual − valor anterior de cada parcela; a "
+                         "soma das contribuições da ponte é igual à variação do resultado. "
+                         "Subtotais intermediários são informativos: mostram o valor "
+                         "acumulado entre as parcelas 'apos' e 'antes' e não entram na soma")
+    saida["resultado"] = {"conta": nome, "valor_anterior": formatar_moeda(anterior),
+                          "valor_atual": formatar_moeda(atual),
+                          "variacao_absoluta": _formatar_contribuicao(atual - anterior)}
+    saida["ponte"] = [parcela(*p) for p in bruto["ponte"]]
+    if bruto["subtotais"]:
+        saida["subtotais_intermediarios"] = [
+            {"conta": n, "valor_anterior": formatar_moeda(b), "valor_atual": formatar_moeda(a),
+             "variacao_absoluta": _formatar_contribuicao(a - b), "apos": apos, "antes": antes}
+            for n, a, b, apos, antes in bruto["subtotais"]]
+    # Na abertura, o efeito é sobre o subtotal-âncora, não sobre o resultado:
+    # a linha interna só chega ao resultado pela contribuição da âncora.
+    if bruto["abertura"]:
+        saida["abertura_da_ancora"] = {"conta": bruto["ancora"],
+                                       "itens": [parcela(*p, alvo="subtotal")
+                                                 for p in bruto["abertura"]]}
+    return saida
+
+
 # ── Cálculo principal ─────────────────────────────────────────────────────────
 
 def calcular_metricas(secoes: List) -> dict:
@@ -468,10 +641,16 @@ def calcular_metricas(secoes: List) -> dict:
     if rec_a == 0 and rec_ant == 0:
         rec_a = rec_ant = None
 
+    # Resultado final da DRE, pela conta fixa de cada plano da CVM. As linhas
+    # "Operações Continuadas" são só o último recurso: no plano bancário vêm
+    # antes das participações estatutárias (3.10), e usá-las quando a conta
+    # final existe superestimava o lucro (Banco ABC, individual: R$ 624,44 mi
+    # em vez de R$ 487,53 mi).
     luc_a, luc_ant = _primeira(
         dre_l,
         "Lucro/Prejuízo Consolidado do Período",
         "Lucro ou Prejuízo Líquido Consolidado do Período",   # bancos
+        "Lucro ou Prejuízo Líquido do Período",               # bancos, só individual
         "Lucro/Prejuízo do Período",
         "Resultado Líquido das Operações Continuadas",
         "Lucro ou Prejuízo das Operações Continuadas",        # bancos
@@ -788,4 +967,9 @@ def calcular_metricas(secoes: List) -> dict:
             "fluxo_de_caixa": _resumir_demonstracao(
                 dfc, periodos["comparacao_resultado"], abrir_resultado_financeiro=False),
         },
+        # Como a variação do resultado se formou (base de base_dados); única
+        # fonte de afirmações causais do Prompt 2, e só quando fecha = true.
+        "decomposicao_resultado": _decomposicao_json(
+            _decompor_resultado(dre, luc_a, luc_ant), base_dados,
+            periodos["comparacao_resultado"]),
     }
