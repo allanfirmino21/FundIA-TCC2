@@ -214,11 +214,15 @@ def _emprestimos_por_bloco(linhas: list) -> tuple:
     No balanço passivo, "Empréstimos e Financiamentos" aparece dentro do
     Passivo Circulante e do Não Circulante. Percorre as linhas rastreando o
     bloco atual e captura a primeira ocorrência em cada um.
-    Retorna ((circ_atual, circ_ant), (ncirc_atual, ncirc_ant)).
+    Recebe [(codigo, nome, atual, anterior)]. Retorna
+    ((circ_atual, circ_ant), (ncirc_atual, ncirc_ant), codigos) — `codigos`
+    são os CD_CONTA das contas escolhidas (vazio sem CD_CONTA), usados para
+    não recontar como arrendamento o que já está na dívida bruta.
     """
     bloco = None
     circ = ncirc = (None, None)
-    for nome, atual, anterior in linhas:
+    codigos = []
+    for codigo, nome, atual, anterior in linhas:
         if nome == "Passivo Circulante":
             bloco = "circ"
         elif nome == "Passivo Não Circulante":
@@ -228,30 +232,57 @@ def _emprestimos_por_bloco(linhas: list) -> tuple:
                 circ = (atual, anterior)
             elif bloco == "ncirc" and ncirc == (None, None):
                 ncirc = (atual, anterior)
-    return circ, ncirc
+            else:
+                continue
+            if codigo:
+                codigos.append(codigo)
+    return circ, ncirc, codigos
+
+
+def _eh_descendente(codigo: str, ancestral: str) -> bool:
+    """CD_CONTA `codigo` está abaixo de `ancestral` na hierarquia, comparando
+    componente a componente ("2.01.040" não descende de "2.01.04")."""
+    filho, pai = codigo.split("."), ancestral.split(".")
+    return len(filho) > len(pai) and filho[:len(pai)] == pai
 
 
 _RE_ARRENDAMENTO = re.compile(r"arrendament", re.IGNORECASE)
 
 
-def _somar_arrendamentos(linhas: list) -> tuple:
+def _somar_arrendamentos(linhas: list, contas_divida: list = ()) -> tuple:
     """
     Soma os passivos de arrendamento (IFRS 16) do balanço passivo — circulante
-    e não circulante. Os nomes variam por empresa ("Obrigações com
-    arrendamento", "Passivos de arrendamento(s)"...), por isso a busca é por
-    radical. A linha padrão "Financiamento por Arrendamento" é EXCLUÍDA: ela é
-    filha de "Empréstimos e Financiamentos" e, quando não zerada, já está
-    contida na dívida bruta (somá-la seria dupla contagem).
+    e não circulante — que ainda NÃO estão na dívida bruta. Os nomes variam
+    por empresa ("Obrigações com arrendamento", "Passivos de arrendamento(s)",
+    "Financiamento por Arrendamento"...), por isso a busca é por radical.
+    Recebe [(codigo, nome, atual, anterior)] e os CD_CONTA de `contas_divida`.
+
+    Com CD_CONTA, quem decide a sobreposição é a hierarquia: conta descendente
+    de uma conta da dívida bruta já está nela (LWSA3: "Passivo de arrendamento"
+    2.01.04.03.01 dentro de 2.01.04), e conta descendente de outro arrendamento
+    somado já está nele. Fora da dívida, mesmo "Financiamento por Arrendamento"
+    é arrendamento adicional (C&A lança nesse nome em Outras Obrigações).
+
+    Sem CD_CONTA (documentos anteriores a FORMATO: CD_CONTA), a hierarquia não
+    é recuperável com segurança: mantém a regra original, que só exclui a linha
+    padrão "Financiamento por Arrendamento", para que os artefatos já
+    congelados continuem reproduzíveis — inclusive a recontagem das subcontas
+    dessa linha, que só a hierarquia permite evitar.
     """
-    total_a = total_ant = 0.0
-    achou = False
-    for nome, atual, anterior in linhas:
-        if _RE_ARRENDAMENTO.search(nome) and nome != "Financiamento por Arrendamento":
-            total_a   += atual
-            total_ant += anterior
-            if atual != 0 or anterior != 0:
-                achou = True
-    return (total_a, total_ant) if achou else (None, None)
+    if any(codigo for codigo, _, _, _ in linhas):
+        candidatas = [(c, a, b) for c, nome, a, b in linhas
+                      if c and _RE_ARRENDAMENTO.search(nome)
+                      and not any(_eh_descendente(c, d) for d in contas_divida)]
+        cods = [c for c, _, _ in candidatas]
+        selecionadas = [(a, b) for c, a, b in candidatas
+                        if not any(_eh_descendente(c, o) for o in cods)]
+    else:
+        selecionadas = [(a, b) for _, nome, a, b in linhas
+                        if _RE_ARRENDAMENTO.search(nome)
+                        and nome != "Financiamento por Arrendamento"]
+    if not any(a != 0 or b != 0 for a, b in selecionadas):
+        return None, None
+    return sum(a for a, _ in selecionadas), sum(b for _, b in selecionadas)
 
 
 def _aplicacoes_circulante(linhas: list) -> tuple:
@@ -671,9 +702,10 @@ def calcular_metricas(secoes: List) -> dict:
     atv_a,   atv_ant   = _primeira(ativo_l, "Ativo Total")
     pl_a,    pl_ant    = _primeira(passivo_l, "Patrimônio Líquido Consolidado",
                                    "Patrimônio Líquido")
-    (ec_a, ec_ant), (enc_a, enc_ant) = _emprestimos_por_bloco(passivo_l)
+    passivo_lc = _parsear_linhas_com_codigo(passivo.conteudo) if passivo else []
+    (ec_a, ec_ant), (enc_a, enc_ant), contas_divida = _emprestimos_por_bloco(passivo_lc)
 
-    arr_a,   arr_ant   = _somar_arrendamentos(passivo_l)
+    arr_a,   arr_ant   = _somar_arrendamentos(passivo_lc, contas_divida)
     aplic_a, aplic_ant = _aplicacoes_circulante(
         _parsear_linhas_com_codigo(ativo.conteudo) if ativo else [])
 
