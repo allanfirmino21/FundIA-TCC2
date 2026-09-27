@@ -5,3 +5,6 @@
 # com core.autocrlf=false ou fora do Windows alterava esses arquivos.
 tests/fixtures/**             -text
 avaliacao/validacao_manual/** -text
+# Artefatos do experimento RAGAS do TCC 2 (dataset, protocolo, rubrica,
+# gabaritos e scripts): os SHA-256 registrados valem para os bytes exatos.
+avaliacao/ragas/**           -text

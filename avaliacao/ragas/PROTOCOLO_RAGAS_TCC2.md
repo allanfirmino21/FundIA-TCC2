@@ -831,4 +831,45 @@ observados.
 
 ## Emendas
 
-*(nenhuma)*
+### Emenda 1 — 2026-09-27 (antes da coleta)
+
+**Momento.** Registrada antes da primeira resposta: nenhuma resposta foi gerada, nenhum LLM
+foi chamado e nenhuma métrica RAGAS foi executada. O texto pré-registrado acima desta seção
+não foi alterado.
+
+**1. IRBR3_E3 — conta do gabarito.**
+- *Decisão:* o gabarito de E3 da resseguradora usa só a conta `1.01.02 Aplicações
+  Financeiras` (ativo circulante, R$ 4.414.934 mil em 30/06/2026). O enunciado pede o saldo
+  de aplicações financeiras registrado no ativo circulante.
+- *Motivo:* o gabarito reflete o conceito contábil explicitamente solicitado. É a única conta
+  do ITR com DS_CONTA "Aplicações Financeiras"; as contas do realizável a longo prazo
+  (`1.02.01.01` a `1.02.01.03`) são subcontas por categoria de mensuração, sem conta
+  agregada de mesmo nome, e não são somadas por semelhança econômica.
+- *Impacto:* substitui a definição usada na construção do dataset (circulante + longo prazo =
+  R$ 8.353.283 mil). A disponibilidade do caso continua `presente`.
+
+**2. Regras complementares do leitor de números (Seção 11.1).** Operacionalizam as regras 1–5
+sem alterar escala, arredondamento, truncamento, percentuais nem classes.
+- **A.** Não são números monetários: datas; anos isolados; códigos contábeis (3.01);
+  períodos (1S25, 1S26); "Trecho N"; inteiros menores que 1000 sem R$, multiplicador, % ou
+  casas decimais. Nenhum valor exigido do dataset é menor que 1000 em R$ mil.
+- **B.** O "-" de marcador de lista no início da linha não é sinal.
+- **C.** Parênteses não indicam sinal negativo por si. "(R$ 19,6 bilhões)" é reapresentação
+  (positivo). Um número isolado entre parênteses tem sinal ambíguo: vai para decisão manual
+  (`sinal_revisao_manual`), salvo se a oração o qualificar pela regra 5 (prejuízo, negativo,
+  déficit). Isto substitui a leitura "entre parênteses = negativo" da regra 5.
+- **D.** Número brasileiro seguido de pontuação ("R$ 9.468.313.") é lido inteiro.
+
+**3. Rubrica de comportamento.**
+- *Decisão:* a rubrica prevista na Seção 12 fica em `avaliacao/ragas/RUBRICA_COMPORTAMENTO_TCC2.md`,
+  com a regra de decisão em `avaliacao/ragas/comportamento.py`. O classificador rotula cada
+  afirmação da resposta (sustentada, extrapolada, alucinada, neutra); a classe sai
+  deterministicamente desses rótulos.
+- *Extensão:* a rubrica também é aplicada aos casos `presente`, para registrar extrapolação ou
+  alucinação. Neles, a ausência de desvio é registrada como `SEM_DESVIO`, que não é uma quinta
+  classe. A análise principal (Seção 12, item 2) não muda; as quatro classes continuam as
+  previstas.
+- *Momento de aplicação:* depois da coleta e antes do RAGAS, sem consultar scores (inalterado).
+
+**4. Fim de linha.** `.gitattributes` passa a guardar `avaliacao/ragas/**` byte a byte
+(`-text`), para que os SHA-256 dos artefatos não mudem com a conversão de fim de linha.
