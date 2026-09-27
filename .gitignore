@@ -25,3 +25,7 @@ __pycache__/
 # Ambiente virtual
 venv/
 .env
+
+# Coleta do RAGAS do TCC 2: documentos e índices ChromaDB recriados a cada
+# execução (a saída versionável fica em avaliacao/ragas/coleta_tcc2/)
+avaliacao/ragas/runtime/
