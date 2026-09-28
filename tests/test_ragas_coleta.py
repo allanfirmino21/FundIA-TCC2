@@ -628,12 +628,25 @@ class SeparacaoEIntegridade(Base):
 
     def test_dataset_congelado_nao_e_modificado(self):
         antes = hashes_congelados()
+        coleta_oficial = os.path.join(PASTA, "coleta_tcc2")    # existe desde o início da coleta real
+
+        def conteudo_coleta():
+            if not os.path.isdir(coleta_oficial):
+                return {}
+            out = {}
+            for raiz, _, arqs in os.walk(coleta_oficial):
+                for a in arqs:
+                    with open(os.path.join(raiz, a), "rb") as f:
+                        out[os.path.relpath(os.path.join(raiz, a), coleta_oficial)] = sha(f.read())
+            return out
+
+        coleta_antes = conteudo_coleta()
         self.coletar()
         with self.assertRaises(C.Bloqueio):          # contexto falso ≠ congelado: bloqueia na leitura
             C.dry_run(recuperador=RecuperadorFalso(self.ctxs), dataset_path=C.DATASET, log=lambda *a: None)
         C.carregar_dataset(C.DATASET)
         self.assertEqual(hashes_congelados(), antes)
-        self.assertFalse(os.path.exists(os.path.join(PASTA, "coleta_tcc2")))
+        self.assertEqual(conteudo_coleta(), coleta_antes)       # os testes não escrevem na coleta oficial
 
     def test_ponta_a_ponta_falsa_sem_rede(self):
         with self.assertRaises(RedeProibida):
