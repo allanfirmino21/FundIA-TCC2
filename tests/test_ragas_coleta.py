@@ -45,8 +45,32 @@ _patches = [mock.patch.object(socket.socket, "connect", _sem_rede),
             mock.patch.object(socket, "create_connection", _sem_rede),
             mock.patch.object(socket, "getaddrinfo", _sem_rede)]
 
+# Depois da coleta, o protocolo recebeu a Emenda 2 (operacional, commit a83a78c). O executor
+# congelado (fb13ba8) continua exigindo, byte a byte, a versão com que a coleta foi feita
+# (SHA256_PROTOCOLO_CONGELADO, o hash registrado no dataset). Como o protocolo só recebe
+# acréscimos, essa versão é exatamente o trecho do arquivo atual antes da Emenda 2: os testes
+# do executor usam esse trecho, conferido pelo hash. Que o executor recusa o protocolo
+# emendado está em ProtocoloEmendado.
+PROTOCOLO_EMENDADO = C.PROTOCOLO
+_dir_protocolo = None
+
+
+def protocolo_da_coleta() -> bytes:
+    with open(PROTOCOLO_EMENDADO, "rb") as f:
+        b = f.read()
+    return b[:b.index(b"\n### Emenda 2")]
+
 
 def setUpModule():
+    global _dir_protocolo
+    congelado = protocolo_da_coleta()
+    if sha(congelado) != C.SHA256_PROTOCOLO_CONGELADO:
+        raise AssertionError("o protocolo antes da Emenda 2 não é a versão congelada da coleta")
+    _dir_protocolo = tempfile.TemporaryDirectory()
+    caminho = os.path.join(_dir_protocolo.name, "PROTOCOLO_RAGAS_TCC2.md")
+    with open(caminho, "wb") as f:
+        f.write(congelado)
+    _patches.append(mock.patch.object(C, "PROTOCOLO", caminho))
     for p in _patches:
         p.start()
 
@@ -54,6 +78,7 @@ def setUpModule():
 def tearDownModule():
     for p in _patches:
         p.stop()
+    _dir_protocolo.cleanup()
 
 
 def sha(b: bytes) -> str:
@@ -377,6 +402,18 @@ class Payload(Base):
         self.assertEqual(citado, modelo)
 
 
+class ProtocoloEmendado(unittest.TestCase):
+    """Com o protocolo emendado após a coleta, o executor congelado não valida nem gera nada."""
+
+    def test_executor_recusa_o_protocolo_emendado(self):
+        ds, _ = C.carregar_dataset(C.DATASET)
+        C.verificar_protocolo(ds)                                   # versão da coleta: aceita
+        self.assertEqual(sha(protocolo_da_coleta()), ds["metadados"]["sha256_protocolo"])
+        with mock.patch.object(C, "PROTOCOLO", PROTOCOLO_EMENDADO), \
+                self.assertRaisesRegex(C.Bloqueio, "difere do congelado"):
+            C.verificar_protocolo(ds)                               # arquivo emendado: recusado
+
+
 # 8–12 ─────────────────────────────────────────────────────────────────────────
 class ArquivosERetomada(Base):
     CAMPOS = ("case_id", "empresa", "categoria", "pergunta", "disponibilidade_congelada", "documento", "contexto",
@@ -628,12 +665,25 @@ class SeparacaoEIntegridade(Base):
 
     def test_dataset_congelado_nao_e_modificado(self):
         antes = hashes_congelados()
+        coleta_oficial = os.path.join(PASTA, "coleta_tcc2")    # existe desde o início da coleta real
+
+        def conteudo_coleta():
+            if not os.path.isdir(coleta_oficial):
+                return {}
+            out = {}
+            for raiz, _, arqs in os.walk(coleta_oficial):
+                for a in arqs:
+                    with open(os.path.join(raiz, a), "rb") as f:
+                        out[os.path.relpath(os.path.join(raiz, a), coleta_oficial)] = sha(f.read())
+            return out
+
+        coleta_antes = conteudo_coleta()
         self.coletar()
         with self.assertRaises(C.Bloqueio):          # contexto falso ≠ congelado: bloqueia na leitura
             C.dry_run(recuperador=RecuperadorFalso(self.ctxs), dataset_path=C.DATASET, log=lambda *a: None)
         C.carregar_dataset(C.DATASET)
         self.assertEqual(hashes_congelados(), antes)
-        self.assertFalse(os.path.exists(os.path.join(PASTA, "coleta_tcc2")))
+        self.assertEqual(conteudo_coleta(), coleta_antes)       # os testes não escrevem na coleta oficial
 
     def test_ponta_a_ponta_falsa_sem_rede(self):
         with self.assertRaises(RedeProibida):

@@ -873,3 +873,98 @@ sem alterar escala, arredondamento, truncamento, percentuais nem classes.
 
 **4. Fim de linha.** `.gitattributes` passa a guardar `avaliacao/ragas/**` byte a byte
 (`-text`), para que os SHA-256 dos artefatos não mudem com a conversão de fim de linha.
+
+### Emenda 2 — 2026-09-28 (durante a coleta, antes das respostas 49–96)
+
+**Momento.** Registrada depois de 48 das 96 respostas e antes de qualquer geração dos casos
+restantes. Nenhuma resposta foi avaliada: não foram executados RAGAS, exatidão determinística
+nem rubrica de comportamento. O texto pré-registrado e a Emenda 1 não foram alterados.
+
+**1. Evento observado.**
+- A coleta oficial começou com o executor congelado no commit `fb13ba8`
+  (`avaliacao/ragas/coletar_respostas_tcc2.py`).
+- Execução 1 (2026-09-28, 00:14–00:17 UTC): WEGE3 e BBAS3 concluídas (16 respostas). Antes de
+  `ZAMP3_N1`, o executor detectou divergência entre o contexto recuperado e o contexto congelado
+  (Seção 9, regra 8) e parou antes da chamada ao Gemini.
+- Execução 2, retomada sem alteração (01:37–01:42 UTC): ZAMP3, LWSA3, VALE3 e ITUB4 concluídas
+  (32 respostas). Antes de `LAVV3_N1`, nova divergência de contexto; novamente a parada ocorreu
+  antes da chamada ao Gemini.
+- Estado resultante: 48/96 casos concluídos, 48/96 pendentes, 0 erros, 0 respostas geradas com
+  contexto divergente. Nenhuma resposta concluída será regenerada.
+
+**2. Diagnóstico técnico** (testes sem chamadas ao Gemini, em índices descartáveis, com as
+funções reais do executor congelado).
+- *Fatos:*
+  - A falha foi reproduzida nos testes diagnósticos. A exceção observada no Chroma 1.5.9 foi
+    `InternalError: Error executing plan: Internal error: Error creating hnsw segment reader:
+    Nothing found on disk`.
+  - `modulos/recuperacao.py` captura essa exceção em silêncio; nessas ocorrências a recuperação
+    resultou em contexto vazio (nenhum trecho). O executor detecta que esse contexto diverge do
+    congelado e interrompe antes da geração.
+  - Os arquivos HNSW da coleção afetada estavam presentes em disco. Abrir o mesmo índice num
+    processo novo voltou a funcionar.
+  - A falha foi intermitente em execuções com várias coleções (10 a 12) manipuladas no mesmo
+    processo: ocorreu em 4 de 8 execuções longas, em empresas diferentes. Nos testes com 1 a 5
+    coleções por processo não houve falha.
+  - Nas recuperações bem-sucedidas, embeddings, ranking e distâncias permaneceram estáveis e o
+    contexto foi idêntico ao congelado.
+  - Não foi encontrado mecanismo técnico ligado ao número 16 (as paradas ocorreram após 2 e 4
+    empresas completas de 8 casos). O OneDrive não foi demonstrado como causa necessária: a
+    falha ocorreu também fora da pasta sincronizada.
+- *Inferência:* a evidência é compatível com uma falha de estado interno do Chroma quando
+  múltiplas coleções são manipuladas no mesmo processo. A causa raiz permanece **não
+  determinada**.
+- *Limitação:* o executor não armazenou o hash do contexto divergente nas duas paradas
+  oficiais. A associação entre essas paradas e a exceção reproduzida é fortemente sustentada
+  pelo padrão observado (pré-voo aprovado, falha na consulta posterior; reprodução no mesmo
+  ponto, `LAVV3_N1` após os 32 casos), mas não é demonstrada diretamente pelo hash daquelas
+  ocorrências.
+
+**3. Decisão operacional** (tomada antes da geração dos casos 49–96).
+- As seis empresas restantes serão executadas em processos independentes, na ordem congelada:
+  1. LAVV3;
+  2. POMO4;
+  3. ITSA4;
+  4. IRBR3;
+  5. CEAB3;
+  6. AURE3.
+- Cada processo seleciona somente os oito `case_id` daquela empresa com a opção `--case-id`, já
+  existente no executor congelado. A seleção de casos não entra no hash da configuração
+  experimental.
+- Cada execução mantém:
+  - o mesmo executor (`fb13ba8`), o mesmo dataset congelado e o mesmo ZIP local
+    (SHA-256 `4f89a998…`) e documentos;
+  - a mesma geração: `gemini-2.5-flash`, temperatura 0,1, `max_output_tokens` 1024 e o mesmo
+    prompt;
+  - a mesma recuperação: `QUERY_NUMERICO`, top-k = 3 e a mesma conferência SHA-256 do contexto;
+  - a mesma pasta oficial da coleta e a regra de uma única geração por caso.
+- Como o executor exige o protocolo byte a byte congelado durante a coleta, esta emenda é
+  registrada em commit próprio antes da continuação. A coleta prossegue a partir de `fb13ba8`,
+  e a emenda é integrada ao ramo principal depois dos 96 casos.
+- **Esta emenda altera somente a organização operacional dos processos. Não altera nenhum
+  parâmetro científico do experimento nem o conteúdo do sistema avaliado.**
+
+**4. Preservação das 48 respostas.** As 48 respostas existentes permanecem válidas e não serão
+descartadas nem regeneradas:
+- todas têm contexto com SHA-256 igual ao congelado;
+- quando houve contexto divergente, o executor parou antes da geração;
+- não há evidência de resposta gerada sobre contexto incorreto.
+
+Nenhuma avaliação de conteúdo foi feita.
+
+**5. Regra de parada** (vale para cada processo):
+- se o contexto divergir do congelado, a execução para imediatamente;
+- o caso não é repetido automaticamente;
+- recuperação, Chroma, executor e dataset não são modificados durante a coleta;
+- o evento é registrado antes de qualquer nova intervenção.
+
+**6. Justificativa.**
+- Reiniciar a coleta descartaria 48 respostas válidas e violaria sem necessidade a regra de
+  geração única (Seção 15.8).
+- Alterar `recuperacao.py`, o Chroma ou o executor agora modificaria o sistema avaliado ou o
+  instrumento já congelado.
+- Separar as empresas em processos independentes preserva todos os parâmetros experimentais e
+  reduz o estado compartilhado do Chroma observado no diagnóstico.
+
+Isso não significa que o problema foi resolvido: a trava de contexto permanece ativa e qualquer
+nova divergência interrompe a coleta.

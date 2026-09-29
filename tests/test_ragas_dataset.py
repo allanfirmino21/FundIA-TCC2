@@ -133,7 +133,22 @@ class DatasetRagas(unittest.TestCase):
             self.assertEqual(sha, self.pe[tk]["sha256_documento"], tk)
 
     def test_protocolo_nao_mudou(self):
-        self.assertEqual(self.ds["metadados"]["sha256_protocolo"], self.prot["sha256_protocolo"])
+        """O protocolo só recebe acréscimos. A versão com que o dataset foi congelado e a coleta
+        feita (texto pré-registrado + Emenda 1) é tudo antes da Emenda 2, e o seu hash é o
+        registrado no dataset. Depois dela só podem vir, na ordem e byte a byte, as emendas
+        pós-congelamento autorizadas; qualquer outro acréscimo ou alteração falha."""
+        with open(os.path.join(PASTA, "PROTOCOLO_RAGAS_TCC2.md"), "rb") as f:
+            b = f.read()
+        i = b.index(b"\n### Emenda 2")
+        self.assertEqual(hashlib.sha256(b[:i]).hexdigest(), self.ds["metadados"]["sha256_protocolo"])
+        self.assertEqual(hashlib.sha256(b[:i]).hexdigest(),
+                         "e0b374608a1e4f5b4cae530931e4626f6f67c145d215212ea7ecd55b08da2490")
+        blocos = [b"\n### Emenda " + x for x in b[i:].split(b"\n### Emenda ")[1:]]
+        self.assertEqual(b"".join(blocos), b[i:])
+        self.assertEqual([hashlib.sha256(x).hexdigest() for x in blocos], [
+            # Emenda 2 (2026-09-28, operacional: uma empresa por processo; commit a83a78c)
+            "71ec8fe82394fdd12a7f92870b05df4860df6ae959cdf8c9af2d7f967d3f6597",
+        ])
 
     def test_texto_pre_registrado_intacto(self):
         """Tudo antes de '## Emendas' é o texto do commit b17ea73; emendas só são acrescentadas."""
