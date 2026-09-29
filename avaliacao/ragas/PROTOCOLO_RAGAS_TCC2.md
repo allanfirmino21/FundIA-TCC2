@@ -968,3 +968,104 @@ Nenhuma avaliação de conteúdo foi feita.
 
 Isso não significa que o problema foi resolvido: a trava de contexto permanece ativa e qualquer
 nova divergência interrompe a coleta.
+
+### Emenda 3 — 2026-09-29 (depois da coleta, antes de qualquer avaliação)
+
+**Momento.** Registrada depois do congelamento da coleta (commit `10eee31`) e da integração da
+Emenda 2 (commit `203cbd8`), e antes de qualquer execução sobre as 96 respostas de:
+- exatidão;
+- rubrica de comportamento;
+- Faithfulness;
+- Answer Relevancy.
+
+Nenhuma resposta foi avaliada nem lida semanticamente para esta emenda. O texto pré-registrado e
+as Emendas 1 e 2 não foram alterados. Os fatos abaixo vêm da leitura do código-fonte das
+bibliotecas nas versões indicadas.
+
+**1. Temperatura efetiva do avaliador (Seções 11 e 17).**
+- *Fato:* no `ragas==0.4.3`, o `LangchainLLMWrapper` substitui a temperatura do modelo a cada
+  chamada em que o prompt não a informa (`get_temperature`): 0,01 com `n = 1` e 0,3 com
+  `n > 1`. Isso só não acontece com `bypass_temperature=True`.
+- Os prompts de Faithfulness usam `n = 1`. O Answer Relevancy gera `strictness = 3` perguntas
+  (`n = 3`), pedidas numa única chamada porque o `ChatGoogleGenerativeAI` expõe `n`
+  (`candidate_count`).
+- Consequência: no código do TCC 1 (`ChatGoogleGenerativeAI(temperature=0.0)` com o wrapper
+  sem `bypass_temperature`), as temperaturas efetivamente enviadas são:
+  - 0,01 em Faithfulness;
+  - 0,3 na geração das perguntas do Answer Relevancy.
+
+  O valor 0 configurado não chega à API.
+- *Decisão:* manter a implementação literal do TCC 1 (Seção 11):
+  - `ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.0)`;
+  - `LangchainLLMWrapper` com os parâmetros padrão, sem `bypass_temperature` nem `bypass_n`.
+
+  "Temperatura 0" (Seção 17) passa a ser lida como a temperatura configurada no cliente. As
+  temperaturas efetivas são 0,01 e 0,3, definidas pela biblioteca, e são registradas nos
+  resultados.
+- *Motivo:*
+  - preserva as métricas como implementadas e usadas no TCC 1 (comparação descritiva, Seção 14);
+  - forçar temperatura 0 real alteraria o Answer Relevancy, porque as três perguntas geradas
+    tenderiam a ser idênticas.
+
+**2. Ambiente de avaliação (Seção 11; Seção 16, item 13).**
+- A avaliação roda num ambiente virtual isolado. O ambiente da coleta (`google-genai==2.2.0`)
+  não é alterado, porque `langchain-google-genai==4.4.0` exige `google-genai>=2.20`.
+- Versões fixadas:
+  - `ragas==0.4.3`;
+  - `langchain-community==0.4.2`, a versão atual compatível com o `~=0.4.0` do
+    `requirements.txt`;
+  - `langchain-google-genai==4.4.0`.
+- As demais dependências são resolvidas pelo `pip` na instalação e registradas integralmente
+  (`pip freeze`) num arquivo versionado, antes de qualquer avaliação real.
+- O ambiente reutiliza o `torch` e o `sentence-transformers` do ambiente da coleta.
+- Os embeddings `paraphrase-multilingual-mpnet-base-v2` vêm do cache local, na revisão
+  `4328cf26390c98c5e3c738b4460a05b95f4911f5` (a mesma da coleta), sem acesso à rede.
+- Se o `ragas` 0.4.3 não for importável ou executável com essas versões, a avaliação não começa.
+  Trocar versões exige nova emenda.
+
+**3. Uma métrica por chamada (Seção 11, "Execução"; Seção 15.8).**
+- Cada métrica é calculada numa chamada própria de `ragas.evaluate`:
+  - sobre um `EvaluationDataset` de 1 amostra;
+  - com `RunConfig(timeout=120, max_retries=3, max_workers=1)`;
+  - com pausa de 10 s entre casos.
+- O cálculo não muda, porque as duas métricas são independentes.
+- *Motivo:* com as duas métricas na mesma chamada, a reavaliação de um NaN em uma delas
+  recalcularia também a outra, já válida, violando a avaliação única (Seção 15.8).
+- A reavaliação passa a ser feita por métrica e por caso:
+  - no máximo uma, em passada separada e registrada;
+  - a primeira tentativa é preservada.
+
+**4. Detalhes operacionais que não alteram as métricas.**
+- *Entradas de cada amostra:*
+  - `user_input`: a `pergunta` do dataset;
+  - `response`: o campo `resposta` do registro congelado, sem correção. As 36 respostas
+    truncadas por `MAX_TOKENS` entram como estão, com marca para a análise;
+  - `retrieved_contexts`: os textos dos três trechos do registro, iguais aos de `extrair_chunks`
+    e conferidos por SHA-256;
+  - `reference`: o campo `gabarito` do dataset, como no TCC 1. Nenhuma das duas métricas o usa.
+- *Telemetria:* `RAGAS_DO_NOT_TRACK=true`, porque o `ragas` envia dados de uso a um servidor
+  externo.
+- *Compatibilidade:* substituto de `langchain_community.chat_models.vertexai`, como no TCC 1.
+- *Erros:*
+  - `evaluate` mantém `raise_exceptions=False` (padrão, como no TCC 1), o que transforma erro
+    em NaN;
+  - o executor registra as exceções capturadas e os identificadores de modelo devolvidos pela API.
+- *Integridade:* os registros da coleta são validados por `SHA256_COLETA.txt` e pela
+  configuração histórica do manifesto (`sha256_configuracao` `b9565446…`), e não pelo hash do
+  protocolo emendado.
+- *Ordem* (Seções 11.1 e 12; rubrica, Seção 1):
+  1. exatidão;
+  2. decisões manuais de sinal e rubrica de comportamento;
+  3. congelamento (commit) desses registros;
+  4. só então, RAGAS.
+
+  O executor recusa o RAGAS antes do congelamento.
+
+**5. O que não muda:**
+- as métricas e os prompts do `ragas`;
+- `strictness = 3`;
+- o modelo avaliador e os embeddings;
+- os instrumentos de exatidão e de comportamento;
+- o dataset;
+- a coleta;
+- a política de NaN (sem imputação; no máximo uma reavaliação; persistindo, o caso é inválido).
