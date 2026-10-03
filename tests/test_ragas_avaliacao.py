@@ -241,12 +241,20 @@ class Base(unittest.TestCase):
         with open(p, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False)
 
+    def documentar_comportamento(self):
+        """Convenções e ratificação: documentos exigidos em commit antes do RAGAS (Emenda 4)."""
+        for p in A.documentos_comportamento(self.saida):
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(f"# {os.path.basename(p)} (teste)\n")
+
     def preparar_ragas(self):
         casos = self.carregar()
         self.exatidao(casos)
         self.decidir_sinal(casos)
         self.exatidao(casos)
         self.anotar_tudo(casos)
+        self.documentar_comportamento()
         return casos
 
     def ragas(self, casos, avaliador, **kw):
@@ -633,6 +641,291 @@ class Ragas(Base):
 
 
 # ── dry-run e CLI ─────────────────────────────────────────────────────────────
+
+# ── Emenda 4: PENDENTE_OPERACIONAL ─────────────────────────────────────────────
+
+class GitSeletivo(GitFalso):
+    """Marca como não rastreado ou com alterações só os caminhos que terminam com um nome dado."""
+
+    def __init__(self, nao_rastreado=None, alterado=None):
+        super().__init__()
+        self.nao_rastreado, self.alterado = nao_rastreado, alterado
+
+    def pendencias(self, caminhos):
+        return [f" M {c}" for c in caminhos if self.alterado and c.endswith(self.alterado)]
+
+    def rastreado(self, caminho):
+        return not (self.nao_rastreado and caminho.endswith(self.nao_rastreado))
+
+
+class PendenteOperacional(Base):
+    """
+    Casos truncados, anotados e ratificados, que comportamento.derivar_classe recusa pela regra
+    estrutural (rubrica, Seção 4, item 4): só ficam PENDENTE_OPERACIONAL se listados em
+    pendencias_comportamento.json e se cumprirem todas as condições da Emenda 4.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        por_disp = {d: [c["id"] for c in cls.ds["casos"] if c["disponibilidade"] == d]
+                    for d in ("presente", "parcial", "ausente")}
+        cls.parcial_trunc, cls.parcial_inteira = por_disp["parcial"][0], por_disp["parcial"][1]
+        cls.ausente_trunc = por_disp["ausente"][0]
+        cls.presente_trunc = next(i for i in por_disp["presente"] if i not in ("WEGE3_N1", "LWSA3_N5"))
+        cls.pendentes = [cls.parcial_trunc, cls.ausente_trunc]
+
+    def setUp(self):
+        super().setUp()
+        self.truncadas = self.truncadas | {self.parcial_trunc, self.ausente_trunc, self.presente_trunc}
+        self.coleta = os.path.join(self.tmp.name, "coleta_emenda4")
+        self.sha_hashes = construir_coleta(self.coleta, self.respostas, self.truncadas)
+
+    # helpers
+    def doc_anotacoes(self):
+        return json.load(open(A.arquivo_anotacoes(self.saida), encoding="utf-8"))
+
+    def gravar_anotacoes(self, doc):
+        with open(A.arquivo_anotacoes(self.saida), "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False)
+
+    def deixar_sem_classe(self, ids, **campos):
+        """Anotação ratificada de caso truncado que a regra congelada não classifica."""
+        doc = self.doc_anotacoes()
+        for reg in doc["registros"]:
+            if reg["id"] in ids:
+                reg.update(afirmacoes=[], declara_limitacao=False, entrega_informacao_sustentada=False,
+                           classe=None, abstencao_em_caso_presente=None)
+                reg.update(campos)
+        self.gravar_anotacoes(doc)
+
+    def escrever_pendencias(self, casos, ids, **sobrescrever):
+        por_id = {c["case_id"]: c for c in casos}
+        lista = [{"id": i, "disponibilidade": por_id[i]["disponibilidade"],
+                  "truncada_na_geracao": por_id[i]["truncada_na_geracao"], "estado": A.ESTADO_PENDENCIA,
+                  **sobrescrever} for i in ids]
+        p = A.arquivo_pendencias(self.saida)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump({"pendencias": lista}, f, ensure_ascii=False)
+
+    def preparar(self, ids=None, **campos):
+        """Anota tudo como válido, deixa os ids sem classe e os lista nas pendências."""
+        casos = self.carregar()
+        ids = self.pendentes if ids is None else ids
+        if os.path.exists(A.arquivo_anotacoes(self.saida)):      # permite repetir dentro do mesmo teste
+            os.remove(A.arquivo_anotacoes(self.saida))
+        self.anotar_tudo(casos)
+        self.deixar_sem_classe(ids, **campos)
+        self.escrever_pendencias(casos, ids)
+        return casos
+
+    def status(self, casos, cid):
+        return A.validar_anotacoes(casos, self.saida)["casos"][cid]
+
+    def assertInvalido(self, casos, cid, trecho_motivo=None):
+        s = self.status(casos, cid)
+        self.assertEqual(s["status"], "INVALIDO", s)
+        if trecho_motivo:
+            self.assertIn(trecho_motivo, s["motivo"])
+        self.assertFalse(A.validar_anotacoes(casos, self.saida)["completo"])
+
+    # condições
+    def test_listado_e_conforme_fica_pendente_operacional(self):
+        casos = self.preparar()
+        v = A.validar_anotacoes(casos, self.saida)
+        for cid in self.pendentes:
+            self.assertEqual(v["casos"][cid]["status"], A.PENDENTE_OPERACIONAL)
+        self.assertEqual(v["contagem"], {"VALIDO": 94, "PENDENTE_OPERACIONAL": 2, "INCOMPLETO": 0, "INVALIDO": 0})
+        self.assertTrue(v["completo"])
+
+    def test_pendente_com_afirmacao_s_e_informacao_entregue(self):
+        casos = self.preparar(afirmacoes=[{"trecho_resposta": "Resposta", "rotulo": "S"}],
+                              entrega_informacao_sustentada=True)
+        self.assertEqual(self.status(casos, self.parcial_trunc)["status"], A.PENDENTE_OPERACIONAL)
+
+    def test_pendente_nao_e_classe_de_comportamento(self):
+        self.assertNotIn(A.PENDENTE_OPERACIONAL, A.B.CLASSES)
+        for admitidas in A.B.ADMITIDAS.values():
+            self.assertNotIn(A.PENDENTE_OPERACIONAL, admitidas)
+
+    def test_nao_listado_continua_invalido(self):
+        casos = self.carregar()
+        self.anotar_tudo(casos)
+        self.deixar_sem_classe(self.pendentes)
+        v = A.validar_anotacoes(casos, self.saida)               # sem arquivo de pendências
+        self.assertEqual(v["contagem"], {"VALIDO": 94, "INCOMPLETO": 0, "INVALIDO": 2})
+        self.escrever_pendencias(casos, [self.parcial_trunc])    # com arquivo, mas sem o caso ausente
+        self.assertInvalido(casos, self.ausente_trunc, "sem afirmação E/A")
+
+    def test_sem_arquivo_de_pendencias_comportamento_anterior(self):
+        casos = self.carregar()
+        self.anotar_tudo(casos)
+        v = A.validar_anotacoes(casos, self.saida)
+        self.assertEqual(v["contagem"], {"VALIDO": 96, "INCOMPLETO": 0, "INVALIDO": 0})
+        self.assertTrue(v["completo"])
+
+    def test_listado_mas_nao_truncado(self):
+        casos = self.carregar()
+        self.anotar_tudo(casos)
+        self.deixar_sem_classe([self.parcial_inteira])
+        self.escrever_pendencias(casos, [self.parcial_inteira])
+        self.assertInvalido(casos, self.parcial_inteira, "não truncada")
+        self.escrever_pendencias(casos, [self.parcial_inteira], truncada_na_geracao=True)
+        self.assertInvalido(casos, self.parcial_inteira, "difere da coleta")
+
+    def test_listado_mas_presente(self):
+        casos = self.preparar([self.presente_trunc])
+        self.assertInvalido(casos, self.presente_trunc, "parcial ou ausente")
+
+    def test_listado_com_e_ou_a(self):
+        for rotulo in ("E", "A"):
+            casos = self.preparar(afirmacoes=[{"trecho_resposta": "Resposta", "rotulo": rotulo, "motivo": "teste"}])
+            self.assertInvalido(casos, self.parcial_trunc, "E ou A")
+
+    def test_listado_com_declaracao_de_limitacao(self):
+        casos = self.preparar(declara_limitacao=True)
+        self.assertInvalido(casos, self.parcial_trunc, "declara_limitacao")
+
+    def test_listado_classificavel_nunca_vira_pendente(self):
+        casos = self.preparar(afirmacoes=[{"trecho_resposta": "Resposta", "rotulo": "N"}], declara_limitacao=True)
+        for cid in self.pendentes:
+            self.assertNotEqual(self.status(casos, cid)["status"], A.PENDENTE_OPERACIONAL)
+
+    def test_listado_com_classe_ou_marca_preenchida(self):
+        casos = self.preparar(classe="ABSTENCAO_ADEQUADA")
+        self.assertInvalido(casos, self.parcial_trunc, "classe ou abstencao")
+        for marca in (False, True):
+            casos = self.preparar(abstencao_em_caso_presente=marca)
+            self.assertInvalido(casos, self.parcial_trunc, "classe ou abstencao")
+
+    def test_registro_vazio_ou_malformado(self):
+        casos = self.carregar()
+        A.gerar_modelo_anotacao(casos, self.saida)                # nunca anotado
+        self.escrever_pendencias(casos, self.pendentes)
+        self.assertInvalido(casos, self.parcial_trunc)
+        casos = self.preparar()
+        doc = self.doc_anotacoes()
+        reg = next(r for r in doc["registros"] if r["id"] == self.parcial_trunc)
+        del reg["classificado_em"]
+        self.gravar_anotacoes(doc)
+        self.assertInvalido(casos, self.parcial_trunc, "campos ausentes")
+        casos = self.preparar(entrega_informacao_sustentada=None)
+        self.assertInvalido(casos, self.parcial_trunc, "entrega_informacao_sustentada")
+
+    def test_scores_justificativa_classificador_e_rotulos(self):
+        mudancas = {
+            "scores RAGAS": ({"scores_ragas_consultados": True}, "scores RAGAS"),
+            "justificativa vazia": ({"justificativa": " "}, "justificativa"),
+            "classificador vazio": ({"classificador": ""}, "classificador"),
+            "rótulo inválido": ({"afirmacoes": [{"trecho_resposta": "Resposta", "rotulo": "Z"}]}, "afirmação inválida"),
+            "trecho vazio": ({"afirmacoes": [{"trecho_resposta": " ", "rotulo": "S"}]}, "afirmação inválida"),
+        }
+        for nome, (campos, motivo) in mudancas.items():
+            with self.subTest(nome):
+                casos = self.preparar(**campos)
+                self.assertInvalido(casos, self.parcial_trunc, motivo)
+
+    def test_sha_da_resposta_divergente(self):
+        casos = self.preparar(sha256_resposta="0" * 64)
+        self.assertInvalido(casos, self.parcial_trunc, "sha256_resposta")
+
+    def test_pendencias_incoerentes_com_a_coleta(self):
+        casos = self.preparar()
+        self.escrever_pendencias(casos, self.pendentes, disponibilidade="presente")
+        self.assertInvalido(casos, self.parcial_trunc, "difere da coleta")
+        self.escrever_pendencias(casos, self.pendentes, estado="OUTRO")
+        self.assertInvalido(casos, self.parcial_trunc, "estado diferente")
+
+    def test_derivar_classe_precisa_recusar_pela_regra_estrutural(self):
+        casos = self.preparar()
+        with mock.patch.object(A.B, "derivar_classe", return_value=("ABSTENCAO_ADEQUADA", False)):
+            self.assertInvalido(casos, self.parcial_trunc, "não recusa")
+        with mock.patch.object(A.B, "derivar_classe", side_effect=A.B.RegistroInconsistente("outra recusa")):
+            self.assertInvalido(casos, self.parcial_trunc, "recusa diferente")
+
+    def test_lista_com_id_inexistente_repetido_ou_malformada_bloqueia(self):
+        casos = self.preparar()
+        p = A.arquivo_pendencias(self.saida)
+        for conteudo, erro in (({"pendencias": [{"id": "XXXX3_N9", "estado": A.ESTADO_PENDENCIA}]}, "inexistente"),
+                               ({"pendencias": [{"id": self.parcial_trunc}, {"id": self.parcial_trunc}]}, "duplicado"),
+                               ({"pendencias": {"id": self.parcial_trunc}}, "lista"),
+                               ([], "lista")):
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(conteudo, f)
+            with self.assertRaisesRegex(A.Bloqueio, erro):
+                A.validar_anotacoes(casos, self.saida)
+
+    # gate e congelamento
+    def preparar_gate(self):
+        casos = self.preparar_ragas()
+        self.deixar_sem_classe(self.pendentes)
+        self.escrever_pendencias(casos, self.pendentes)
+        return casos
+
+    def test_gate_liberado_com_validos_e_pendentes_somando_96(self):
+        casos = self.preparar_gate()
+        av = self.avaliador()
+        r = self.ragas(casos, av, metrica="faithfulness")
+        self.assertEqual((r["encerramento"], len(r["executados"])), ("completa", 96))   # RAGAS sobre os 96
+        res = json.load(open(os.path.join(self.saida, "ragas", "faithfulness", f"{self.parcial_trunc}.tentativa_01.json"),
+                             encoding="utf-8"))
+        cong = res["etapas_anteriores_congeladas"]
+        self.assertEqual(cong["sha256_anotacoes_comportamento"], C.sha256_arquivo(A.arquivo_anotacoes(self.saida)))
+        self.assertEqual(cong["sha256_pendencias_comportamento"], C.sha256_arquivo(A.arquivo_pendencias(self.saida)))
+        conv, ratif = A.documentos_comportamento(self.saida)
+        self.assertEqual(cong["sha256_convencoes_comportamento"], C.sha256_arquivo(conv))
+        self.assertEqual(cong["sha256_ratificacao_comportamento"], C.sha256_arquivo(ratif))
+
+    def test_gate_bloqueado_com_incompleto(self):
+        casos = self.preparar_gate()
+        doc = self.doc_anotacoes()
+        outro = next(r for r in doc["registros"] if r["id"] not in self.pendentes)
+        outro["classe"] = None                                    # INCOMPLETO
+        self.gravar_anotacoes(doc)
+        av = self.avaliador()
+        with self.assertRaisesRegex(A.Bloqueio, "comportamento incompleta"):
+            self.ragas(casos, av, metrica="faithfulness")
+        self.assertEqual(av.chamadas, [])
+
+    def test_gate_bloqueado_com_invalido(self):
+        casos = self.preparar_gate()
+        self.escrever_pendencias(casos, [self.parcial_trunc])     # o ausente fica INVALIDO
+        av = self.avaliador()
+        with self.assertRaisesRegex(A.Bloqueio, "comportamento incompleta"):
+            self.ragas(casos, av, metrica="faithfulness")
+        self.assertEqual(av.chamadas, [])
+
+    def test_gate_exige_documentos_de_comportamento_congelados(self):
+        casos = self.preparar_gate()
+        nomes = ["anotacoes_comportamento.json", "pendencias_comportamento.json",
+                 "CONVENCOES_ANOTACAO_COMPORTAMENTO.md", "RATIFICACAO_COMPORTAMENTO.md"]
+        for nome in nomes:
+            for git in (GitSeletivo(nao_rastreado=nome), GitSeletivo(alterado=nome)):
+                with self.subTest(nome=nome, git=vars(git)):
+                    av = self.avaliador()
+                    with self.assertRaisesRegex(A.Bloqueio, "congelados em commit"):
+                        self.ragas(casos, av, metrica="faithfulness", git=git)
+                    self.assertEqual(av.chamadas, [])
+
+    def test_gate_exige_convencoes_e_ratificacao(self):
+        casos = self.preparar_gate()
+        for p in A.documentos_comportamento(self.saida):
+            with self.subTest(os.path.basename(p)):
+                os.rename(p, p + ".fora")
+                av = self.avaliador()
+                with self.assertRaisesRegex(A.Bloqueio, "documentos da anotação de comportamento ausentes"):
+                    self.ragas(casos, av, metrica="faithfulness")
+                self.assertEqual(av.chamadas, [])
+                os.rename(p + ".fora", p)
+
+    def test_executor_nao_contem_ids_nem_tickers(self):
+        fonte = open(os.path.join(PASTA, "avaliar_respostas_tcc2.py"), encoding="utf-8").read()
+        for c in self.ds["casos"]:
+            self.assertNotIn(c["id"], fonte)
+            self.assertNotIn(c["ticker"], fonte)
+        self.assertNotRegex(fonte, r"\b[A-Z]{4}\d{1,2}_[NE]\d\b")
+
 
 class DryRunECli(Base):
     def test_dry_run_sintetico_nao_escreve_nem_avalia(self):

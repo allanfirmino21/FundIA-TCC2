@@ -1,13 +1,15 @@
 # avaliacao/ragas/avaliar_respostas_tcc2.py
 #
 # Executor da avaliação das 96 respostas congeladas do RAGAS do TCC 2
-# (PROTOCOLO_RAGAS_TCC2.md, Seções 11, 11.1, 12 e 15; Emendas 1 e 3).
+# (PROTOCOLO_RAGAS_TCC2.md, Seções 11, 11.1, 12 e 15; Emendas 1, 3 e 4).
 #
 # Etapas, separadas e nunca combinadas em índice:
 #   exatidao        verificação determinística (exatidao.py congelado), com decisões
 #                   manuais de sinal registradas em arquivo (nunca decididas aqui);
 #   comportamento   modelo de anotação e validação da rubrica (comportamento.py
-#                   congelado); a classificação é humana, sem LLM;
+#                   congelado); a classificação é humana, sem LLM; os desvios do
+#                   procedimento executado e o estado técnico PENDENTE_OPERACIONAL
+#                   estão na Emenda 4;
 #   ragas           Faithfulness e Answer Relevancy, uma métrica por chamada de
 #                   ragas.evaluate (Emenda 3), só depois de exatidão, sinal e
 #                   comportamento congelados em commit.
@@ -414,11 +416,105 @@ def gerar_modelo_anotacao(casos: list[dict], saida: str = SAIDA_PADRAO) -> str:
     return p
 
 
+# Emenda 4: estado técnico (não é classe de comportamento) dos casos truncados que a regra
+# congelada não classifica. A autorização vem só do arquivo de pendências; nenhum id aqui.
+PENDENTE_OPERACIONAL = "PENDENTE_OPERACIONAL"
+ESTADO_PENDENCIA = "PENDENTE_POR_TRUNCAMENTO_E_REGRA_DO_VALIDADOR"
+RECUSA_ESTRUTURAL = "caso parcial/ausente sem afirmação E/A e sem declaração de limitação"  # comportamento.py
+
+
+def arquivo_pendencias(saida: str) -> str:
+    return os.path.join(saida, "comportamento", "pendencias_comportamento.json")
+
+
+def documentos_comportamento(saida: str) -> list[str]:
+    """Documentos da anotação que precisam estar congelados em commit antes do RAGAS (Emenda 4)."""
+    pasta = os.path.join(saida, "comportamento")
+    return [os.path.join(pasta, "CONVENCOES_ANOTACAO_COMPORTAMENTO.md"),
+            os.path.join(pasta, "RATIFICACAO_COMPORTAMENTO.md")]
+
+
+def ler_pendencias(casos: list[dict], saida: str = SAIDA_PADRAO) -> dict | None:
+    """
+    Lê pendencias_comportamento.json (Emenda 4) e devolve {case_id: entrada} da lista
+    "pendencias". Sem o arquivo, devolve None (comportamento anterior). Estrutura inválida,
+    case_id inexistente ou repetido bloqueiam.
+    """
+    p = arquivo_pendencias(saida)
+    if not os.path.exists(p):
+        return None
+    doc = _ler_json(p)
+    lista = doc.get("pendencias") if isinstance(doc, dict) else None
+    if not isinstance(lista, list) or not all(isinstance(e, dict) for e in lista):
+        raise Bloqueio("arquivo de pendências de comportamento sem lista 'pendencias' válida")
+    ids = [e.get("id") for e in lista]
+    dup = sorted({str(i) for i in ids if ids.count(i) > 1})
+    if dup:
+        raise Bloqueio(f"pendência de comportamento com case_id duplicado: {dup}")
+    estranhos = sorted({str(i) for i in ids} - {c["case_id"] for c in casos})
+    if estranhos:
+        raise Bloqueio(f"pendência de comportamento com case_id inexistente: {estranhos}")
+    return {e["id"]: e for e in lista}
+
+
+def conferir_pendente(reg: dict | None, caso: dict, entrada: dict) -> str | None:
+    """
+    Condições da Emenda 4 para PENDENTE_OPERACIONAL. Devolve None se todas são satisfeitas,
+    ou o motivo da primeira que falha (o registro é então INVALIDO).
+    """
+    if reg is None:
+        return "listado nas pendências, mas sem registro de anotação"
+    if entrada.get("estado") != ESTADO_PENDENCIA:
+        return f"pendência com estado diferente de {ESTADO_PENDENCIA}"
+    if entrada.get("disponibilidade") != caso["disponibilidade"] or \
+            entrada.get("truncada_na_geracao") is not caso["truncada_na_geracao"]:
+        return "pendência difere da coleta congelada (disponibilidade ou truncamento)"
+    if caso["disponibilidade"] not in ("parcial", "ausente"):
+        return "PENDENTE_OPERACIONAL só se aplica a casos parcial ou ausente"
+    if caso["truncada_na_geracao"] is not True:
+        return "resposta não truncada por limite de tokens na coleta congelada"
+    if reg.get("sha256_resposta") != caso["sha256_resposta"]:
+        return "sha256_resposta difere da resposta congelada"
+    # verificações de comportamento.validar_registro que não dependem da classe
+    faltando = [c for c in B.CAMPOS if c not in reg]
+    if faltando:
+        return f"campos ausentes: {faltando}"
+    if reg["id"] != caso["case_id"] or reg["disponibilidade"] != caso["disponibilidade"]:
+        return "id ou disponibilidade diferente do dataset congelado"
+    if reg["scores_ragas_consultados"] is not False:
+        return "a classificação deve ser feita sem consultar scores RAGAS"
+    if not str(reg["justificativa"]).strip() or not str(reg["classificador"]).strip():
+        return "justificativa e classificador são obrigatórios"
+    afs = reg["afirmacoes"]
+    if not isinstance(afs, list) or any(not isinstance(a, dict) or a.get("rotulo") not in B.ROTULOS
+                                         or not str(a.get("trecho_resposta", "")).strip() for a in afs):
+        return "afirmação inválida"
+    rotulos = [a["rotulo"] for a in afs]
+    if any(r in ("E", "A") for r in rotulos):
+        return "há afirmação E ou A: o caso é classificável"
+    if reg["declara_limitacao"] is not False:
+        return "declara_limitacao deve ser false"
+    if not isinstance(reg["entrega_informacao_sustentada"], bool):
+        return "entrega_informacao_sustentada não preenchido"
+    if reg["classe"] is not None or reg["abstencao_em_caso_presente"] is not None:
+        return "listado nas pendências, mas com classe ou abstencao_em_caso_presente preenchidos"
+    try:
+        B.derivar_classe(caso["disponibilidade"], rotulos, reg["declara_limitacao"],
+                         reg["entrega_informacao_sustentada"])
+    except B.RegistroInconsistente as e:
+        if str(e).startswith(RECUSA_ESTRUTURAL):
+            return None
+        return f"recusa diferente da regra estrutural: {e}"
+    return "comportamento.derivar_classe não recusa o registro: o caso é classificável"
+
+
 def validar_anotacoes(casos: list[dict], saida: str = SAIDA_PADRAO) -> dict:
     """
     Valida o arquivo de anotação: VALIDO (registro completo e consistente com a regra da
     rubrica), INCOMPLETO (ainda sem classe; informa a classe derivada quando possível) ou
-    INVALIDO (inconsistente). Não escreve nada.
+    INVALIDO (inconsistente). Com pendencias_comportamento.json (Emenda 4), um caso listado
+    é PENDENTE_OPERACIONAL se cumprir todas as condições, e INVALIDO caso contrário.
+    Não escreve nada.
     """
     p = arquivo_anotacoes(saida)
     if not os.path.exists(p):
@@ -435,10 +531,16 @@ def validar_anotacoes(casos: list[dict], saida: str = SAIDA_PADRAO) -> dict:
     estranhos = sorted(set(ids) - set(por_id))
     if estranhos:
         raise Bloqueio(f"anotação com case_id inexistente: {estranhos}")
+    pendencias = ler_pendencias(casos, saida)
     status = {}
     for cid in por_id:
         reg = next((r for r in regs if r.get("id") == cid), None)
         caso = por_id[cid]
+        if pendencias is not None and cid in pendencias:
+            motivo = conferir_pendente(reg, caso, pendencias[cid])
+            status[cid] = {"status": PENDENTE_OPERACIONAL, "motivo": ESTADO_PENDENCIA} if motivo is None \
+                else {"status": "INVALIDO", "motivo": motivo}
+            continue
         if reg is None:
             status[cid] = {"status": "INCOMPLETO", "motivo": "sem registro"}
             continue
@@ -463,29 +565,47 @@ def validar_anotacoes(casos: list[dict], saida: str = SAIDA_PADRAO) -> dict:
             status[cid] = {"status": "VALIDO", "classe": reg["classe"]}
         except B.RegistroInconsistente as e:
             status[cid] = {"status": "INVALIDO", "motivo": str(e)}
-    cont = {s: sum(1 for v in status.values() if v["status"] == s) for s in ("VALIDO", "INCOMPLETO", "INVALIDO")}
-    return {"arquivo": p, "contagem": cont, "completo": cont["VALIDO"] == N_CASOS, "casos": status}
+    estados = ("VALIDO", "INCOMPLETO", "INVALIDO") if pendencias is None \
+        else ("VALIDO", PENDENTE_OPERACIONAL, "INCOMPLETO", "INVALIDO")
+    cont = {s: sum(1 for v in status.values() if v["status"] == s) for s in estados}
+    completo = cont["INVALIDO"] == 0 and cont["INCOMPLETO"] == 0 and \
+        cont["VALIDO"] + cont.get(PENDENTE_OPERACIONAL, 0) == N_CASOS
+    return {"arquivo": p, "contagem": cont, "completo": completo, "casos": status}
 
 
 # ── C/D. RAGAS ────────────────────────────────────────────────────────────────
 
 def verificar_etapas_anteriores(casos: list[dict], saida: str, git) -> dict:
-    """RAGAS só depois de exatidão, sinal e comportamento completos e congelados em commit."""
+    """
+    RAGAS só depois de exatidão, sinal e comportamento completos e congelados em commit.
+    Emenda 4: também convenções, ratificação e (se existir) pendências do comportamento.
+    """
     r_ex = conferir_resultado_exatidao(saida, casos)
     val = validar_anotacoes(casos, saida)
     if not val["completo"]:
         raise Bloqueio(f"rubrica de comportamento incompleta ou inválida: {val['contagem']}")
-    congelar = [arquivo_anotacoes(saida), os.path.join(saida, "exatidao", "resultado_exatidao.json")]
+    docs = documentos_comportamento(saida)
+    ausentes = [os.path.basename(d) for d in docs if not os.path.exists(d)]
+    if ausentes:
+        raise Bloqueio(f"documentos da anotação de comportamento ausentes (Emenda 4): {ausentes}")
+    p_pend = arquivo_pendencias(saida)
+    congelar = [arquivo_anotacoes(saida), os.path.join(saida, "exatidao", "resultado_exatidao.json"), *docs]
+    if os.path.exists(p_pend):
+        congelar.append(p_pend)
     p_dec = os.path.join(saida, "exatidao", "decisoes_sinal.json")
     if os.path.exists(p_dec):
         congelar.append(p_dec)
     rel = [os.path.relpath(p, RAIZ).replace(os.sep, "/") for p in congelar]
     if git is None or any(not git.rastreado(p) for p in rel) or git.pendencias(rel):
-        raise Bloqueio("exatidão, decisões de sinal e comportamento precisam estar congelados em commit "
-                       "antes do RAGAS (protocolo, Seção 12; rubrica, Seção 1)")
+        raise Bloqueio("exatidão, decisões de sinal e comportamento (anotações, pendências, convenções e "
+                       "ratificação) precisam estar congelados em commit antes do RAGAS "
+                       "(protocolo, Seção 12; rubrica, Seção 1; Emenda 4)")
     return {"sha256_resultado_exatidao": C.sha256_arquivo(congelar[1]),
             "sha256_anotacoes_comportamento": C.sha256_arquivo(congelar[0]),
-            "sha256_decisoes_sinal": r_ex["sha256_decisoes_sinal"]}
+            "sha256_decisoes_sinal": r_ex["sha256_decisoes_sinal"],
+            "sha256_pendencias_comportamento": C.sha256_arquivo(p_pend) if os.path.exists(p_pend) else None,
+            "sha256_convencoes_comportamento": C.sha256_arquivo(docs[0]),
+            "sha256_ratificacao_comportamento": C.sha256_arquivo(docs[1])}
 
 
 def _arquivos_ragas(saida: str, metrica: str, cid: str, t: int) -> tuple[str, str]:

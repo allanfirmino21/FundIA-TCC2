@@ -79,6 +79,13 @@ C:\Users\allan\.venvs\tcc2-avaliacao-ragas\Scripts\python -m pip install -r aval
      - confere o `sha256_resposta` contra a resposta congelada.
    - A classe nunca é escolhida à mão.
 
+   > **Nota operacional (Emenda 4).** Os desvios entre o procedimento descrito acima e o
+   > executado estão registrados na Emenda 4 do protocolo. Casos truncados listados em
+   > `comportamento/pendencias_comportamento.json` que cumprem as condições da emenda recebem o
+   > estado técnico `PENDENTE_OPERACIONAL`, que não é classe de comportamento. A etapa só é
+   > considerada completa com 0 inválidos, 0 incompletos e válidos + `PENDENTE_OPERACIONAL` = 96.
+   > Antes do RAGAS, anotações, pendências, convenções e ratificação precisam estar em commit.
+
 4. **Congelamento em commit** de `resultado_exatidao.json`, `decisoes_sinal.json` (se houver) e
    `anotacoes_comportamento.json`. O executor recusa o RAGAS antes disso.
 

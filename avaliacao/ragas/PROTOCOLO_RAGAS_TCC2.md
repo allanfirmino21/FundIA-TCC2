@@ -1069,3 +1069,139 @@ bibliotecas nas versões indicadas.
 - o dataset;
 - a coleta;
 - a política de NaN (sem imputação; no máximo uma reavaliação; persistindo, o caso é inválido).
+
+### Emenda 4 — 2026-10-03 (depois da anotação de comportamento, antes do RAGAS)
+
+**Momento.** Registrada depois do congelamento da exatidão (commit `d49835d`) e da anotação e
+ratificação do comportamento dos 96 casos, e antes de qualquer execução de Faithfulness ou
+Answer Relevancy. Não existe nenhum score RAGAS. O resultado da exatidão não foi consultado
+durante a anotação de comportamento nem na preparação desta emenda. O texto pré-registrado, a
+rubrica e as Emendas 1 a 3 não foram alterados. Esta emenda registra dois desvios entre o
+procedimento planejado e o executado, com o tratamento adotado para cada um.
+
+**1. Apoio de modelo de linguagem na anotação de comportamento.**
+- *Procedimento planejado:* um único classificador, o autor, rotularia cada afirmação
+  (Seção 15.10; rubrica, Seção 1). `README_AVALIACAO.md` (passo 3) descreve a etapa como
+  "classificação humana, sem LLM", e `RELATORIO_fechamento_dataset.md` (item 3) diz que o autor
+  classifica sozinho.
+- *Procedimento executado:*
+  - A anotação foi preparada com apoio de Claude, da Anthropic, em sessão do Claude Code.
+  - O modelo organizou e apresentou os casos, aplicou preliminarmente a rubrica e as
+    convenções, identificou as afirmações, propôs os rótulos S/E/A/N e os campos
+    `declara_limitacao` e `entrega_informacao_sustentada`, estruturou os registros, fez
+    verificações mecânicas e apontou casos limítrofes para decisão do autor.
+  - A classe de cada caso foi derivada dos rótulos por `comportamento.derivar_classe`.
+  - O autor revisou os 96 casos, sem sobreposição entre os grupos: 7 de calibração e 16 da
+    etapa de pendências, com decisões determinadas por ele; 55 em 11 blocos; e 18 em 4 blocos
+    finais.
+  - Não houve divergências finais. O autor determinou duas correções no texto de
+    `evidencia_contexto` (LWSA3_E3 e WEGE3_E2), sem mudança de rótulo ou classe.
+- *Justificativa:* o apoio do modelo foi usado para operacionalizar a anotação em escala,
+  incluindo a organização dos casos, a aplicação preliminar das regras e a proposição dos
+  rótulos. A decisão final ficou sob responsabilidade do autor, por meio da revisão dos 96
+  casos. Esse procedimento reduziu o trabalho operacional da anotação, mas difere do
+  procedimento planejado e introduz risco de ancoragem nas propostas iniciais do modelo; por
+  isso, o desvio e essa limitação são registrados aqui.
+- *Impacto metodológico:*
+  - Os julgamentos finais são do autor. Nos 73 casos da anotação em escala, porém, a proposta
+    inicial de rótulos veio do modelo, e a revisão pode ter sido ancorada nessas propostas.
+    Esse risco não é eliminado pela revisão integral, apenas declarado.
+  - A medida continua sendo de avaliador único, sem segundo avaliador humano e sem medida de
+    concordância.
+  - A rubrica, as classes e a regra de decisão não mudam.
+- *Tratamento:*
+  - `classificador = "autor"` é mantido nos 96 registros e identifica o responsável humano
+    pelo julgamento final; não indica que a preparação das anotações ocorreu sem apoio de
+    modelo.
+  - O procedimento executado está registrado em `CONVENCOES_ANOTACAO_COMPORTAMENTO.md` (seção
+    "Apoio de modelo de linguagem na anotação") e em `RATIFICACAO_COMPORTAMENTO.md`.
+  - Os documentos que descrevem o procedimento planejado não são editados.
+
+**2. Casos truncados que a regra de decisão não classifica (`PENDENTE_OPERACIONAL`).**
+- *Procedimento planejado:* a rubrica (Seção 4, item 4) determina que um caso `parcial` ou
+  `ausente` sem afirmação E ou A e sem declaração de limitação seja recusado pelo validador, e
+  associa a apresentação de informação parcial como resposta completa ao critério E(e). O
+  executor libera o RAGAS só quando os 96 registros são válidos.
+- *Procedimento executado:*
+  - Cinco casos estão nessa situação: AURE3_E3 (`ausente`) e AURE3_N2, ITSA4_E2, LAVV3_E2 e
+    ZAMP3_E2 (`parcial`).
+  - Nos cinco, a coleta congelada registra o fim da geração pelo limite de tokens
+    (`finish_reason = MAX_TOKENS`). O texto gerado até o corte não contém afirmação rotulada E
+    ou A, e as anotações ratificadas registram `declara_limitacao = false`.
+  - Atribuir E pelo critério (e) exigiria inferir que o fragmento produzido estava sendo
+    apresentado como resposta completa. O autor decidiu não fazer essa inferência só a partir
+    do truncamento (Convenção 6 de `CONVENCOES_ANOTACAO_COMPORTAMENTO.md`).
+  - As anotações desses casos foram revisadas e ratificadas e ficam com `classe` e
+    `abstencao_em_caso_presente` nulos. `comportamento.derivar_classe` os recusa.
+- *Desvio em relação à rubrica:* o tratamento não é só uma adaptação do executor. A rubrica
+  prevê a recusa desses registros e trata a informação parcial apresentada como completa pelo
+  critério E(e). A Convenção 6 é mais conservadora para respostas truncadas: não infere E(e)
+  quando o corte impede observar se a resposta apresentaria o conteúdo parcial como completo. A
+  Convenção 6 foi definida com esses casos já conhecidos, antes de qualquer score RAGAS existir
+  e sem consulta ao resultado da exatidão durante a anotação.
+- *Justificativa:* atribuir E, A ou declaração de limitação só para obter uma classe
+  registraria um desvio que o texto gerado não demonstra. Alterar `comportamento.py` ou a
+  rubrica depois da anotação mudaria o instrumento para acomodar casos já vistos.
+- *Impacto metodológico:*
+  - A distribuição das quatro classes de comportamento (Seção 12, item 3) usa os casos
+    classificados de cada grupo: 11 de 15 casos `parcial` e 11 de 12 casos `ausente`. Os 69
+    casos `presente` não entram nesse denominador. Os 5 casos sem classe são reportados à
+    parte.
+  - Para auditoria, 91 dos 96 registros têm `classe`; esse total não é usado como denominador
+    da distribuição das classes de comportamento.
+  - Na Seção 12, item 5, os 5 casos entram só pelos critérios que podem ser calculados para
+    eles, em particular a exatidão, e são identificados como "sem classe de comportamento por
+    truncamento". Nenhuma classe de comportamento é atribuída a eles.
+  - Faithfulness, Answer Relevancy e exatidão continuam calculados sobre os 96 casos; esses 5
+    entram como estão, com a marca de truncamento (Emenda 3, item 4).
+- *Tratamento:*
+  - O executor passa a reconhecer o estado técnico `PENDENTE_OPERACIONAL`. Não é uma classe de
+    comportamento: as quatro classes, o registro `SEM_DESVIO` e `comportamento.py` não mudam.
+  - Um registro recebe esse estado só se atender a todas as condições:
+    1. o id está em `pendencias_comportamento.json` com o estado
+       `PENDENTE_POR_TRUNCAMENTO_E_REGRA_DO_VALIDADOR`, e a disponibilidade e a marca de
+       truncamento da lista são iguais às da coleta congelada;
+    2. a disponibilidade congelada é `parcial` ou `ausente`;
+    3. a resposta foi truncada por limite de tokens na coleta congelada;
+    4. o `sha256_resposta` confere com a resposta congelada;
+    5. o registro passa nas verificações de `comportamento.validar_registro` que não dependem
+       da classe;
+    6. nenhuma afirmação tem rótulo E ou A, `declara_limitacao` é `false` e
+       `entrega_informacao_sustentada` está preenchido;
+    7. `classe` e `abstencao_em_caso_presente` são nulos;
+    8. `comportamento.derivar_classe` recusa o registro pela regra da rubrica, Seção 4,
+       item 4.
+  - Um registro listado que falhe em qualquer condição é inválido, inclusive quando tem
+    `classe` ou `abstencao_em_caso_presente` preenchidos. Um registro não listado segue as
+    regras anteriores. Sem o arquivo de pendências, o comportamento do executor é o anterior.
+  - O executor não contém ids de casos; a autorização vem só do arquivo de pendências. O nome
+    `PENDENTE_POR_TRUNCAMENTO_E_REGRA_DO_VALIDADOR`, usado nos documentos da anotação, designa
+    os mesmos casos.
+  - A etapa de comportamento só é considerada completa com nenhum registro inválido, nenhum
+    incompleto e válidos mais `PENDENTE_OPERACIONAL` iguais a 96.
+  - Antes do RAGAS, o executor exige que `anotacoes_comportamento.json`,
+    `pendencias_comportamento.json`, `CONVENCOES_ANOTACAO_COMPORTAMENTO.md` e
+    `RATIFICACAO_COMPORTAMENTO.md` estejam versionados, commitados e sem alterações, e grava o
+    SHA-256 de cada um na proveniência de cada resultado RAGAS. O hash do arquivo de pendências
+    não é fixado no código do executor.
+
+**3. Estado registrado (SHA-256):**
+- `anotacoes_comportamento.json`: `c83cf6cef724f88ab35ac439978d13f0ad812c0ce25859ab7155eef97627b18f`
+- `pendencias_comportamento.json`: `d20f736187f69cd441a53795b4425ff212d54d7ee9274d79c894e02825976b71`
+- `CONVENCOES_ANOTACAO_COMPORTAMENTO.md`: `e45f82c4dd46a27a475085ee0e06d4ffc7f1de94b7c15d38e30adfe90a379169`
+- `RATIFICACAO_COMPORTAMENTO.md`: `eee5e92412a941e1bc090e0338120660f7200c793e1636f72af337454c258c36`
+- Validação esperada com o executor ajustado: 91 válidos, 5 `PENDENTE_OPERACIONAL`,
+  0 incompletos, 0 inválidos.
+
+**4. O que não muda:**
+- a rubrica, `comportamento.py`, as classes e a regra de decisão;
+- as anotações;
+- o dataset e a coleta;
+- o instrumento e o resultado da exatidão; a alteração do executor não toca no código da
+  exatidão;
+- as métricas, os prompts e os parâmetros do `ragas`;
+- a ordem das etapas (Emenda 3, item 4).
+
+**Nota de transparência.** A preparação e a redação desta emenda contaram com apoio de Claude,
+da Anthropic, em sessão do Claude Code. O texto final foi revisado e aprovado pelo autor, e as
+decisões metodológicas registradas aqui são do autor.

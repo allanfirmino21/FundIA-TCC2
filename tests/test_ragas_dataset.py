@@ -150,6 +150,8 @@ class DatasetRagas(unittest.TestCase):
             "71ec8fe82394fdd12a7f92870b05df4860df6ae959cdf8c9af2d7f967d3f6597",
             # Emenda 3 (2026-09-29, avaliação: temperatura efetiva, ambiente, uma métrica por chamada)
             "48631b58ecacc8f1d77bc4270e33df729713b086e855996b93e6732cc0878fb6",
+            # Emenda 4 (2026-10-03, comportamento: apoio de LLM na anotação e PENDENTE_OPERACIONAL)
+            "28265171c621fbfe9a93f301ae2de9c435c148d5f5cd7f73ceb1d357584f8beb",
         ])
 
     def test_texto_pre_registrado_intacto(self):
