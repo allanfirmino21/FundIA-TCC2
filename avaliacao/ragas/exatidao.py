@@ -31,6 +31,13 @@
 #      reapresentação; um número isolado entre parênteses tem sinal ambíguo e
 #      vai para revisão manual, salvo se a oração o qualificar (regra 5);
 #   D. número brasileiro seguido de pontuação ("R$ 9.468.313.") é lido inteiro.
+#
+# Emenda 5 do protocolo (depois da exatidão congelada; opcional, padrão "original"):
+#   com regra_sinal="emenda5", um rótulo ambivalente — o termo negativo em par alternativo
+#   com o antônimo positivo ("Lucro/Prejuízo", "Lucro ou Prejuízo", "Lucro (Prejuízo)",
+#   "superávit/déficit", "positivo ou negativo"), em qualquer ordem — não indica sinal e é
+#   desconsiderado na busca da palavra negativa da regra 5. Com regra_sinal="original"
+#   (padrão), o comportamento é o do instrumento congelado antes da coleta.
 
 import re
 import unicodedata
@@ -66,9 +73,32 @@ _MESES = ("janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho",
           "agosto", "setembro", "outubro", "novembro", "dezembro")
 _PALAVRAS_NEGATIVAS = ("prejuizo", "negativo", "negativa", "deficit")
 
+REGRAS_SINAL = ("original", "emenda5")
+# Emenda 5: par alternativo positivo/negativo, em qualquer ordem, separado por "/", "ou" ou
+# "e/ou", ou com o segundo termo sozinho entre parênteses ("lucro (prejuízo)"); aplicado ao
+# texto sem acento e em minúsculas.
+_POS = r"(?:lucros?|superavit|positiv[oa]s?)"
+_NEG = r"(?:prejuizos?|deficit|negativ[oa]s?)"
+_SEP = r"\s*(?:e/ou\b|/|\bou\b)\s*"
+_RE_ROTULO_AMBIVALENTE = re.compile(rf"\b{_POS}{_SEP}{_NEG}\b|\b{_NEG}{_SEP}{_POS}\b"
+                                    rf"|\b{_POS}\s*\(\s*{_NEG}\s*\)|\b{_NEG}\s*\(\s*{_POS}\s*\)")
+
 
 def _sem_acento(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+
+
+def _validar_regra(regra_sinal: str) -> None:
+    if regra_sinal not in REGRAS_SINAL:
+        raise ValueError(f"regra_sinal inválida: {regra_sinal!r} (aceitas: {REGRAS_SINAL})")
+
+
+def _tem_palavra_negativa(trecho: str, regra_sinal: str) -> bool:
+    """Regra 5: palavra negativa no trecho; com a Emenda 5, fora de rótulo ambivalente."""
+    s = _sem_acento(trecho)
+    if regra_sinal == "emenda5":
+        s = _RE_ROTULO_AMBIVALENTE.sub(" ", s)
+    return any(p in s for p in _PALAVRAS_NEGATIVAS)
 
 
 @dataclass
@@ -112,9 +142,11 @@ def _oracoes(texto: str) -> list[tuple[int, int]]:
     return [(a, b) for a, b in limites if b > a]
 
 
-def extrair_numeros(texto: str) -> list[Numero]:
+def extrair_numeros(texto: str, regra_sinal: str = "original") -> list[Numero]:
     """
     Lê os números monetários e percentuais da resposta (regras 1–5).
+
+    regra_sinal: "original" (padrão; instrumento congelado) ou "emenda5" (Emenda 5).
 
     Não são considerados números monetários ou percentuais:
     - datas (30/06/2026) e o dia em "30 de junho";
@@ -123,6 +155,7 @@ def extrair_numeros(texto: str) -> list[Numero]:
     - números precedidos de "Trecho";
     - inteiros menores que 1000 sem R$, multiplicador, % ou casas decimais.
     """
+    _validar_regra(regra_sinal)
     ocultos = [(m.start(), m.end()) for m in _RE_DATA.finditer(texto)]
     oracoes = _oracoes(texto)
     numeros = []
@@ -181,12 +214,11 @@ def extrair_numeros(texto: str) -> list[Numero]:
     for n in numeros:
         if n.sinal == "-" or n.tipo != "monetario":
             continue
-        if n.parenteses and not any(p in _sem_acento(texto[slice(*oracoes[n.oracao])])
-                                    for p in _PALAVRAS_NEGATIVAS):
+        if n.parenteses and not _tem_palavra_negativa(texto[slice(*oracoes[n.oracao])], regra_sinal):
             n.sinal = "?"
             continue
         x, y = oracoes[n.oracao]
-        if any(p in _sem_acento(texto[x:y]) for p in _PALAVRAS_NEGATIVAS):
+        if _tem_palavra_negativa(texto[x:y], regra_sinal):
             na_oracao = [o for o in numeros if o.oracao == n.oracao and o.tipo == "monetario"]
             n.sinal = "-" if len(na_oracao) == 1 else "?"
     return numeros
@@ -226,15 +258,17 @@ def _sinal_ok(n: Numero, alvo: dict, decisoes: dict) -> str:
     return "ok" if sinal == esperado else "erro"
 
 
-def classificar(resposta: str, caso: dict, decisoes_sinal: dict | None = None) -> dict:
+def classificar(resposta: str, caso: dict, decisoes_sinal: dict | None = None,
+                regra_sinal: str = "original") -> dict:
     """
     Classifica uma resposta contra os valores esperados de um caso do dataset.
 
     decisoes_sinal: {posição do número na resposta: "+"|"-"} para os números
     cujo sinal a regra 5 não resolveu (decisão manual registrada).
+    regra_sinal: "original" (padrão; instrumento congelado) ou "emenda5" (Emenda 5).
     """
     decisoes = decisoes_sinal or {}
-    numeros = extrair_numeros(resposta or "")
+    numeros = extrair_numeros(resposta or "", regra_sinal)
     base = {
         "numeros_lidos": [n.texto for n in numeros],
         "escala_implicita": any(n.escala_implicita for n in numeros),

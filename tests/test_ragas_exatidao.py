@@ -235,5 +235,81 @@ class Conciliacao(unittest.TestCase):
         self.assertEqual(X.classificar("R$ 1 milhão e R$ 1 milhão.", c)["classe"], X.CORRETO)
 
 
+class Emenda5RotuloAmbivalente(unittest.TestCase):
+    """Emenda 5 do protocolo: rótulo com termos opostos ("Lucro/Prejuízo") não indica sinal
+    com regra_sinal="emenda5"; o padrão continua sendo o instrumento original."""
+    LUCRO = caso(mon("resultado", Decimal("184619") * 1000, sinal=True))
+    PREJ = caso(mon("resultado", Decimal("-154679") * 1000, sinal=True))
+
+    def classe(self, texto, c, regra="emenda5"):
+        return X.classificar(texto, c, None, regra_sinal=regra)["classe"]
+
+    # rótulos ambivalentes não tornam o número negativo
+    def test_rotulo_com_barra(self):
+        self.assertEqual(self.classe('O "Lucro/Prejuízo Consolidado do Período" é de 184.619.', self.LUCRO), X.CORRETO)
+
+    def test_rotulo_com_ou(self):
+        self.assertEqual(self.classe("O Lucro ou Prejuízo Líquido Consolidado do Período foi de 184.619.", self.LUCRO),
+                         X.CORRETO)
+
+    def test_rotulo_com_parenteses_fechados(self):
+        self.assertEqual(self.classe("O Lucro (Prejuízo) do período foi de 184.619.", self.LUCRO), X.CORRETO)
+
+    def test_rotulo_em_ordem_inversa(self):
+        self.assertEqual(self.classe("Prejuízo/Lucro do período: 184.619.", self.LUCRO), X.CORRETO)
+
+    def test_alternativa_da_pergunta_repetida(self):
+        self.assertEqual(self.classe("O resultado líquido (lucro ou prejuízo) foi de 184.619.", self.LUCRO), X.CORRETO)
+
+    def test_superavit_deficit_e_rotulo(self):
+        self.assertEqual(self.classe("O superávit/déficit do período foi de 184.619.", self.LUCRO), X.CORRETO)
+
+    # sinais negativos reais continuam valendo
+    def test_rotulo_com_palavra_negativa_fora_do_par(self):
+        self.assertEqual(self.classe("O Lucro/Prejuízo do período foi um prejuízo de 154.679.", self.PREJ), X.CORRETO)
+
+    def test_rotulo_com_traco_explicito(self):
+        self.assertEqual(self.classe("O Lucro/Prejuízo do período é de -154.679.", self.PREJ), X.CORRETO)
+
+    def test_rotulo_sem_marca_negativa_nao_confere_com_prejuizo(self):
+        self.assertEqual(self.classe("O Lucro/Prejuízo do período é de 154.679.", self.PREJ), X.INCORRETO)
+
+    def test_palavra_prejuizo_isolada(self):
+        self.assertEqual(self.classe("A Zamp teve prejuízo de R$ 154,7 milhões.", self.PREJ), X.CORRETO)
+
+    def test_palavra_negativo_isolada(self):
+        self.assertEqual(self.classe("O resultado foi negativo em 154.679.", self.PREJ), X.CORRETO)
+
+    def test_palavra_prejuizos_isolada(self):
+        self.assertEqual(self.classe("Os prejuízos somaram 154.679.", self.PREJ), X.CORRETO)
+
+    # regra C (parênteses) com rótulo
+    def test_parenteses_com_rotulo_sem_palavra_fora_do_par_vai_para_revisao(self):
+        self.assertEqual(self.classe("O Lucro/Prejuízo foi de (154.679).", self.PREJ), X.PENDENTE_SINAL)
+
+    def test_parenteses_com_palavra_negativa_fora_do_par(self):
+        self.assertEqual(self.classe("Lucro/Prejuízo: houve prejuízo de (154.679).", self.PREJ), X.CORRETO)
+
+    # complementares
+    def test_padrao_e_o_instrumento_original(self):
+        t = 'O "Lucro/Prejuízo Consolidado do Período" é de 184.619.'
+        self.assertEqual(X.classificar(t, self.LUCRO)["classe"], X.INCORRETO)
+        self.assertEqual(self.classe(t, self.LUCRO, "original"), X.INCORRETO)
+        self.assertEqual([n.sinal for n in X.extrair_numeros(t)], ["-"])
+        self.assertEqual([n.sinal for n in X.extrair_numeros(t, "emenda5")], ["+"])
+
+    def test_regra_desconhecida_e_rejeitada(self):
+        for regra in ("emenda", "EMENDA5", "", None):
+            with self.assertRaises(ValueError, msg=regra):
+                X.classificar("R$ 1 bilhão", self.LUCRO, None, regra_sinal=regra)
+            with self.assertRaises(ValueError, msg=regra):
+                X.extrair_numeros("R$ 1 bilhão", regra)
+
+    def test_parentese_explicativo_nao_e_rotulo(self):
+        self.assertEqual(self.classe("Teve prejuízo (lucro operacional foi positivo) de 154.679.", self.PREJ),
+                         X.CORRETO)
+        self.assertEqual(self.classe("Teve prejuízo (lucro de 2025 foi maior) de 154.679.", self.PREJ), X.CORRETO)
+
+
 if __name__ == "__main__":
     unittest.main()

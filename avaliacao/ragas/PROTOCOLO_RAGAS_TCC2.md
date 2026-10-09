@@ -1205,3 +1205,99 @@ procedimento planejado e o executado, com o tratamento adotado para cada um.
 **Nota de transparência.** A preparação e a redação desta emenda contaram com apoio de Claude,
 da Anthropic, em sessão do Claude Code. O texto final foi revisado e aprovado pelo autor, e as
 decisões metodológicas registradas aqui são do autor.
+
+### Emenda 5 — 2026-10-09 (depois da exatidão, do comportamento e do RAGAS: rótulo ambivalente na regra de sinal)
+
+**Momento.** Registrada depois de todas estas etapas:
+- congelamento da exatidão (commit `d49835d`);
+- anotação de comportamento (`cd29dee`);
+- avaliação RAGAS (`d78d5a5`);
+- análise dos seus resultados (`8844743`);
+- revisão humana dos gabaritos (`9dc164a`, `81dd443`).
+
+A correção foi **concebida depois da observação dos resultados**: o problema apareceu na análise do
+resultado congelado da exatidão. O texto pré-registrado e as Emendas 1 a 4 não foram alterados.
+
+**1. Problema.**
+- A regra 5 da Seção 11.1 considera negativo um número quando a palavra "prejuízo", "negativo" ou
+  "déficit" está na mesma oração.
+- Seis respostas N2 de empresas com resultado positivo foram classificadas INCORRETO: BBAS3, CEAB3,
+  IRBR3, ITSA4, ITUB4 e LAVV3, todas `presente`.
+- Nelas, o valor confere em módulo, mas a oração repete o rótulo contábil da conta ("Lucro/Prejuízo
+  Consolidado do Período") ou a alternativa da pergunta ("lucro ou prejuízo").
+- A palavra "prejuízo" do rótulo foi lida como sinal negativo. O rótulo nomeia a conta ou a
+  alternativa e não afirma prejuízo.
+
+**2. Regra adotada (opção A, variante A1).** Com `regra_sinal="emenda5"`, um rótulo ambivalente é
+desconsiderado na busca da palavra negativa, tanto na regra 5 quanto na regra C da Emenda 1.
+- **Rótulo ambivalente:** o termo negativo em par alternativo com o antônimo positivo, em qualquer
+  ordem, no texto sem acento e em minúsculas: lucro(s)/prejuízo(s), superávit/déficit,
+  positivo/negativo.
+- **Formas aceitas:**
+  - separados por "/", "ou" ou "e/ou";
+  - o segundo termo sozinho entre parênteses fechados, como em "Lucro (Prejuízo)".
+  - Um parêntese explicativo, como em "prejuízo (lucro operacional foi positivo)", não é rótulo.
+- **Continuam valendo:**
+  - o traço explícito;
+  - a palavra negativa fora do par na mesma oração;
+  - a palavra negativa isolada;
+  - a revisão manual de número isolado entre parênteses sem palavra negativa fora do par.
+- A regra é geral: não contém ticker, id de caso nem valor.
+
+**3. Implementação.**
+- `exatidao.py` recebe o parâmetro `regra_sinal` em `extrair_numeros` e `classificar`. Os valores são
+  `"original"` (padrão) e `"emenda5"`, e qualquer outro valor é rejeitado com `ValueError`.
+- No padrão, o instrumento se comporta como o congelado antes da coleta (SHA-256 `2b4b1170…`,
+  commit `a3f424f`).
+  - Antes do commit, os 96 casos foram reclassificados com o padrão e ficaram idênticos ao
+    `resultado_exatidao.json` congelado em todos os campos, inclusive números e sinais lidos.
+  - Os testes existentes continuam passando.
+- A classe `Emenda5RotuloAmbivalente` (`tests/test_ragas_exatidao.py`) tem 17 testes sintéticos:
+  - 14 da regra;
+  - 3 complementares: o padrão é o original, valor desconhecido é rejeitado, e o parêntese
+    explicativo não é neutralizado.
+- O executor `avaliar_respostas_tcc2.py` não muda e continua usando o padrão.
+- O resultado com a emenda é produzido por um gerador separado,
+  `avaliacao_tcc2/exatidao_emenda5/gerar_exatidao_emenda5.py`. Ele só grava com o código commitado e
+  limpo, confere o selo e o SHA-256 do resultado original e exige que o modo padrão o reproduza.
+  Grava uma única vez, sem sobrescrever.
+
+**4. Resultados.**
+- O resultado congelado, `avaliacao_tcc2/exatidao/resultado_exatidao.json` (SHA-256 `3c3e28c0…`),
+  **não é alterado e continua sendo o resultado reportado da exatidão**, com 31 CORRETO de 43
+  aplicáveis.
+- O resultado com a Emenda 5 fica em `avaliacao_tcc2/exatidao_emenda5/`, com proveniência própria e
+  referência ao original, e é **reportado em acréscimo, lado a lado com o original**.
+- Na simulação prévia:
+  - os seis casos N2 acima passam de INCORRETO para CORRETO, e nenhuma outra classe muda (37 de 43);
+  - um sétimo número muda de sinal lido, em BBAS3_N4, sem efeito na classe, porque N4 é
+    NAO_APLICAVEL.
+
+**5. Natureza e limitações.**
+- A emenda é uma **correção post hoc do instrumento de medida**. Foi motivada por casos conhecidos
+  depois de observado o resultado.
+- A regra é geral e foi testada também onde piora a classificação: um rótulo sem marca negativa
+  numa empresa com prejuízo deixa de conferir. Mesmo assim, o risco de ajuste aos resultados não é
+  eliminado, e por isso os dois resultados são apresentados.
+- **A emenda não representa melhoria do sistema FundIA.** As 96 respostas são as mesmas. Muda apenas
+  a leitura do sinal pelo instrumento de verificação.
+- A leitura do sinal continua no nível da oração. As demais limitações da regra 5 não são tratadas.
+
+**6. Proveniência.**
+- O `exatidao.py` do repositório passa a ter outro SHA-256.
+- O resultado congelado da exatidão e os resultados brutos do RAGAS continuam registrando o hash
+  do instrumento com que foram produzidos (`2b4b1170…`).
+- Esse instrumento é recuperável no commit `a3f424f`, e o padrão `"original"` reproduz o seu
+  resultado.
+
+**7. O que não muda:**
+- o dataset, os gabaritos e as classes de disponibilidade;
+- a coleta, a anotação de comportamento e os resultados RAGAS;
+- o resultado congelado da exatidão;
+- o executor;
+- as demais regras da Seção 11.1 e da Emenda 1.
+
+**Nota de transparência.** A preparação desta emenda contou com apoio de Claude, da Anthropic, em
+sessão do Claude Code. A redação foi preparada a partir do plano técnico aprovado pelo autor
+(variante A1, resultado separado e original preservado), e as decisões metodológicas registradas
+aqui são do autor.

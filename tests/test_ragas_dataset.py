@@ -152,6 +152,8 @@ class DatasetRagas(unittest.TestCase):
             "48631b58ecacc8f1d77bc4270e33df729713b086e855996b93e6732cc0878fb6",
             # Emenda 4 (2026-10-03, comportamento: apoio de LLM na anotação e PENDENTE_OPERACIONAL)
             "28265171c621fbfe9a93f301ae2de9c435c148d5f5cd7f73ceb1d357584f8beb",
+            # Emenda 5 (2026-10-09, exatidão: rótulo ambivalente na regra de sinal, regra_sinal="emenda5")
+            "49d133c2cf6b08d67e24f74847f90ae12db976cdf1dedd742d5f8b850d9d568d",
         ])
 
     def test_texto_pre_registrado_intacto(self):
