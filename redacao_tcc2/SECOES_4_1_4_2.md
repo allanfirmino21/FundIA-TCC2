@@ -216,11 +216,12 @@ O quadro mostra dois movimentos que não devem ser confundidos.
   150 de 150 na terceira.
 - **Conformidade reportada.** A medida do auditor caiu na terceira rodada, sem que a leitura
   manual encontrasse erro novo. As narrativas passaram a citar as parcelas do resultado pelo nome completo das contas,
-  formato em que a verificação de conceito gera falsos alarmes.
+  formato em que o auditor gera falsos alarmes.
 
 Os quinze falsos alarmes da terceira rodada seguem quatro padrões documentados. Num deles, a
 palavra "Lucro" no fim do nome da conta de imposto de renda e contribuição social é lida como
-lucro líquido. Nas três narrativas dessa rodada, portanto, a conformidade reportada ficou abaixo
+lucro líquido. Pelos motivos registrados nas auditorias congeladas, 11 dos 15 vêm da verificação
+de conceito e 4 da verificação de sinal (Seção 4.3.3). Nas três narrativas dessa rodada, portanto, a conformidade reportada ficou abaixo
 da observada na leitura manual. Esse resultado vale para as execuções examinadas e não basta para
 afirmar que o auditor subestime a conformidade em outras narrativas; nelas, os vereditos
 divergentes continuam exigindo inspeção manual.
