@@ -102,10 +102,17 @@ modelo. O pré-registro previu que, se a variação entre execuções do mesmo m
 da diferença entre os modelos, isso seria relatado como achado, e o critério perderia
 interpretação.
 
-Em quatro empresas, a diferença entre as médias dos modelos superou a variação dentro de cada
-modelo. Na BBAS3, as duas execuções do Flash citaram 30 e 23 números. A variação de 7 é maior que
-a diferença de 6,5 entre as médias dos modelos. Na ZAMP3, os valores ficaram próximos: 4 de
-variação dentro do Flash e 5,5 de diferença entre os modelos.
+Na seleção versionada das execuções, em quatro empresas a diferença entre as médias dos modelos
+superou a variação dentro de cada modelo. Na BBAS3, as duas execuções do Flash citaram 30 e 23
+números. A variação de 7 é maior que a diferença de 6,5 entre as médias dos modelos. Na ZAMP3, os
+valores ficaram próximos: 4 de variação dentro do Flash e 5,5 de diferença entre os modelos.
+
+Essas comparações dependem da seleção das linhas duplicadas no incidente de coleta (Seção 4.4.4).
+Nas empresas com células duplicadas (BBAS3, ITSA4 e ZAMP3), outras seleções dariam outros valores.
+Na BBAS3, cujas quatro células foram duplicadas, a variação dentro do Flash supera a diferença
+entre as médias em 7 das 16 combinações possíveis; numa, as duas são iguais, e nas outras oito a
+variação é menor. A análise das 256 seleções da Seção 4.4.4 testou o veredito, não estas
+comparações.
 
 Essas comparações são descritivas. Com duas execuções por modelo, elas não sustentam inferência
 estatística sobre a variabilidade de nenhum dos modelos. Como o pré-registro não definiu o que

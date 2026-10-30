@@ -22,7 +22,8 @@ ameaças vêm das Seções 4.1 a 4.6 consolidadas em `redacao_tcc2/` (commits `c
 | Análises exploratórias posteriores (marcadores do Answer Relevancy, síntese, análise focalizada, recontagem 33 de 34) | 4.5 | `ANALISE_RESULTADOS_RAGAS.md`; `sintese/`; `FONTES_RESSALVAS_4_5.md` |
 | Flash × Pro: base da cobertura e seleção de duplicatas decididas depois da coleta; 256 seleções; sem emenda ao pré-registro | 4.4.4 | `avaliacao/flash_pro/RESUMO_EXPERIMENTO_FLASH_PRO.md` §4 e §8 |
 | 36 truncamentos (limite de 1.024 tokens) e efeitos; cinco pendências de comportamento | 4.5.1; 4.5.3; 4.5.6 | `sintese_resultados_tcc2.json`; Emenda 3 |
-| Variação entre execuções (validação manual; BBAS3 no Flash × Pro, 7 contra 6,5) | 4.2.5; 4.4.3 | `RELATORIO_validacao_manual_final.md` §7; `RESUMO_EXPERIMENTO_FLASH_PRO.md` §6 |
+| Variação entre execuções (validação manual; BBAS3 no Flash × Pro, 7 contra 6,5 na seleção versionada, relação presente em 7 de 16 combinações) | 4.2.5; 4.4.3 | `RELATORIO_validacao_manual_final.md` §7; `RESUMO_EXPERIMENTO_FLASH_PRO.md` §6; `FONTES_RESSALVAS_4_4.md`, ressalva 9 |
+| Execução exploratória de 18/10/2026, posterior às rodadas e fora de protocolo | 4.2.5 | `avaliacao/execucao_exploratoria_2026-10-18/MANIFESTO.md`; `FONTES_RESSALVAS_4_1_4_2.md`, ressalva 11 |
 | Mesmo modelo gerador e juiz no RAGAS; temperaturas efetivas definidas pela biblioteca | 4.5.6 | protocolo §16, item 10; Emenda 3 |
 | Amostras (3, 12, 5); ITR de 30/06/2026 e de 31/03/2026; sem DFP | 4.2, 4.4, 4.5 | relatórios e protocolos citados |
 | Configurações: RAGAS com Gemini 2.5 Flash, consulta fixa, três tabelas e 1.024 tokens; validação manual com o mesmo modelo; Flash × Pro com dois modelos da mesma família, anterior às correções | 4.2.1; 4.4.1; 4.4.5; 4.5.1 | `RELATORIO_validacao_manual_final.md`; `RESUMO_EXPERIMENTO_FLASH_PRO.md` §9; protocolo RAGAS |
@@ -67,6 +68,15 @@ ameaças vêm das Seções 4.1 a 4.6 consolidadas em `redacao_tcc2/` (commits `c
     que as reavaliaram (WEGE3, BBAS3, ZAMP3) não estava nomeada como ameaça nas seções anteriores,
     embora os fatos estejam lá (Seção 4.2.3). As três também estão na amostra do RAGAS e do
     Flash × Pro.
+13. **Execução exploratória de 18/10/2026 (incluída em 30/10/2026, pendência P1-01).** Registrada
+    na 4.7.2 como observação posterior às três rodadas e fora de protocolo, sem denominador e sem
+    estimativa de frequência. Não é apresentada como experimento planejado nem entra na lista de
+    resultados do último parágrafo da 4.7, que continua restrita aos resultados das avaliações
+    formais.
+14. **BBAS3 no Flash × Pro (incluída em 30/10/2026, pendência P1-02).** Na 4.7.2 e na 4.7.4, a
+    observação passou a ser identificada como da seleção versionada, presente em 7 das 16
+    combinações possíveis. O veredito de não equivalência continua sem depender da seleção (256 de
+    256).
 
 ## Pendências para a metodologia (Capítulo 3)
 
@@ -94,6 +104,7 @@ Nenhuma delas foi executada neste passo; ficam para decisão do autor.
 | Amostras intencionais e pequenas; um período por avaliação; sem DFP | delimita a generalização |
 | Configurações restritas (um modelo nas respostas diretas; dois modelos da mesma família nas narrativas; uma estratégia de recuperação) | delimita a generalização a outros modelos e recuperações |
 | Correções avaliadas nas mesmas empresas que as motivaram | delimita a confiança no efeito das correções |
+| Erros de interpretação reaparecidos na execução exploratória de 18/10/2026 | a estabilidade das interpretações não foi medida; não se pode afirmar que as classes de erro foram eliminadas |
 | Revisão retrospectiva dos gabaritos e Emenda 5 posterior aos resultados | condicionam a leitura da exatidão; 31/43 continua primário |
 | Avaliador único, apoio de modelo, sem concordância | condicionam toda a avaliação humana |
 | 36 truncamentos e limite de tokens herdado; cinco pendências de comportamento | trabalho futuro óbvio: repetir com limite adequado |

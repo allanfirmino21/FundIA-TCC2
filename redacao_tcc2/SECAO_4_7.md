@@ -76,9 +76,19 @@ de respostas incompletas, valores não apresentados, casos não aplicáveis e ci
 classe de comportamento. Não se sabe o que essas respostas diriam sem o corte.
 
 A geração também não é determinística. Na validação manual, a troca entre EBIT e EBITDA e a menção a
-indicadores ausentes variaram entre execuções com o mesmo contexto; no Flash × Pro, a variação do
-Flash na BBAS3 superou a diferença entre os modelos. As avaliações usaram uma ou duas execuções por
-caso, e o juiz do RAGAS julgou cada caso uma vez.
+indicadores ausentes variaram entre execuções com o mesmo contexto; no Flash × Pro, na seleção
+versionada das execuções duplicadas, a variação do Flash na BBAS3 superou a diferença entre os
+modelos, relação que aparece em 7 das 16 combinações possíveis. As avaliações usaram uma ou duas
+execuções por caso, e o juiz do RAGAS julgou cada caso uma vez.
+
+Há ainda uma execução adicional, de 18/10/2026, posterior às três rodadas da validação manual e
+fora de qualquer protocolo (Seção 4.2.5). Com o mesmo documento-fonte e as mesmas métricas da
+terceira rodada, ela trouxe problemas de interpretação que não tinham aparecido naquela rodada: a
+redução do imposto de renda e da contribuição social apresentada como favorável na BBAS3 e o EBIT
+chamado de "EBITDA aproximado" na ZAMP3. É uma observação exploratória, com uma narrativa por
+empresa, que não entra em nenhum denominador e não mede frequência. Seu efeito sobre as conclusões
+é restritivo: a estabilidade das interpretações entre gerações não foi medida, e o desaparecimento
+de um erro numa rodada não basta para afirmar que a correção o eliminou.
 
 Por fim, no RAGAS o Gemini 2.5 Flash gerou as respostas e as julgou, com temperaturas efetivas
 definidas pela biblioteca. O risco de autofavorecimento não foi medido.
@@ -117,8 +127,9 @@ estimar a variabilidade do sistema ou dos juízes. Sem segundo avaliador, també
 concordância.
 
 No Flash × Pro, o veredito pelos critérios pré-registrados é de não equivalência, e o experimento
-não autoriza conclusão além dessa. Ele não mostra que um modelo seja superior, e na BBAS3 a
-diferença de cobertura ficou dentro da variação observada no próprio Flash.
+não autoriza conclusão além dessa. Ele não mostra que um modelo seja superior. Na seleção
+versionada, a diferença de cobertura na BBAS3 ficou dentro da variação observada no próprio Flash,
+relação que não se mantém em todas as combinações possíveis das execuções duplicadas.
 
 A comparação entre o TCC 1 e o TCC 2 não permite atribuir causa. Amostra, período, perguntas,
 desenho e versão do sistema mudaram entre as duas avaliações, e nenhuma diferença de escore ou de

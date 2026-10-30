@@ -185,7 +185,8 @@ O quinto achado veio de uma execução intermediária da ZAMP3. A narrativa atri
 milhões, valor do EBITDA, ao "resultado antes do resultado financeiro e dos tributos", que era de
 R$ 26,76 milhões. O auditor da primeira versão marcou o número como conforme. Com a verificação
 de conceito, o caso passa a ser classificado como divergente. A verificação não impede que o
-modelo repita a troca, que não ocorreu na revalidação. O número existia na fonte, mas não
+modelo repita a troca, que não ocorreu na revalidação (sobre uma execução posterior, ver a Seção
+4.2.5). O número existia na fonte, mas não
 correspondia ao conceito a que o texto o atribuía. Houve coincidência numérica, e não correção
 conceitual.
 
@@ -276,9 +277,28 @@ Para as três empresas e as execuções examinadas, a validação sustenta o seg
 - os erros de interpretação financeira e de causalidade formam uma classe à parte, fora do
   alcance da auditoria automática.
 
-Na única execução examinada depois da decomposição do resultado, o erro central dessa classe não
-se repetiu nas três empresas, mas restaram desvios qualitativos. A eficácia da correção em outras
-companhias e em execuções repetidas não foi medida.
+Na terceira rodada, a única execução da validação depois da decomposição do resultado, o erro
+central dessa classe não se repetiu nas três empresas, mas restaram desvios qualitativos. A
+eficácia da correção em outras companhias e em execuções repetidas não foi medida.
+
+Depois das três rodadas, uma execução adicional, feita em 18/10/2026 durante uma auditoria do
+sistema e fora do procedimento de validação, gerou novas narrativas para as três empresas. Ela
+usou o mesmo documento-fonte, com SHA-256 idêntico, e produziu métricas idênticas às da terceira
+rodada. O código diferia do daquela rodada só na deduplicação de arrendamentos (`777b256`); os
+módulos de redação e de auditoria eram os mesmos. As narrativas dessa execução não passaram pela
+leitura manual integral das rodadas, mas a conferência de trechos identificou dois problemas de
+interpretação financeira, ambos com valores que correspondem às métricas calculadas:
+- **BBAS3.** A seção de pontos positivos afirmou que a redução de 40,5% do imposto de renda e da
+  contribuição social "contribuiu para o resultado final", embora a própria narrativa registrasse
+  que essa linha reduziu o resultado em R$ 2,48 bilhões. É a leitura favorável já vista na segunda
+  rodada (Seção 4.2.4).
+- **ZAMP3.** O resultado antes do resultado financeiro e dos tributos, de R$ 26,76 milhões, foi
+  descrito entre parênteses como "EBITDA aproximado". O auditor 2.0 marcou o valor como conforme,
+  porque a regra implementada desconsidera os rótulos entre parênteses (Seção 4.3.2).
+
+Essa execução é uma observação exploratória, com uma narrativa por empresa, e não entra nos
+denominadores das três rodadas, cujos resultados ficam como relatados. Ela impede, porém, afirmar
+que essas classes de erro foram eliminadas.
 
 A validação não comprova a confiabilidade geral do FundIA. Suas limitações:
 - **Amostra.** Três empresas, escolhidas intencionalmente, e um único período.

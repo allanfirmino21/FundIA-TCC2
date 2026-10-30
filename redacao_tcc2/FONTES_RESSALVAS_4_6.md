@@ -20,7 +20,8 @@ de fontes congeladas (ver abaixo).
 | Comportamento: `parcial` 6/4/1 e `ausente` 11 abstenções; nenhuma alucinação | 4.5.3 | `sintese_resultados_tcc2.json` |
 | 34 de 69 com declaração de indisponibilidade; 33 de 34 justificativas sobre datas ou nome; 0/96 contextos com data ou nome | 4.5.1; 4.5.3 | `ANALISE_RESULTADOS_RAGAS.md` §6; `comportamento/anotacoes_comportamento.json` (recontagem documental do passo 6E) |
 | Regra operacional de atribuição a geração ou recuperação | 4.5.4 | protocolo §12, item 5 |
-| Flash × Pro: 99,38% e 100%; cobertura; não equivalência; BBAS3 7 × 6,5; latência; custo não medido; sistema anterior às correções | 4.4 | `avaliacao/flash_pro/RESUMO_EXPERIMENTO_FLASH_PRO.md` |
+| Flash × Pro: 99,38% e 100%; cobertura; não equivalência; BBAS3 7 × 6,5 na seleção versionada (7 de 16 combinações); latência; custo não medido; sistema anterior às correções | 4.4 | `avaliacao/flash_pro/RESUMO_EXPERIMENTO_FLASH_PRO.md`; `FONTES_RESSALVAS_4_4.md`, ressalva 9 |
+| Execução adicional de 18/10/2026: BBAS3 (IR/CS como favorável) e ZAMP3 (EBIT como "EBITDA aproximado"), com as mesmas fonte e métricas da terceira rodada | 4.2.5 | `avaliacao/execucao_exploratoria_2026-10-18/MANIFESTO.md`; `FONTES_RESSALVAS_4_1_4_2.md`, ressalva 11 |
 | Quatro corretos com F = 0; 25 de 37 corretos (Emenda 5) com AR = 0 | 4.5.5 | `ANALISE_FOCALIZADA_DISCORDANCIAS.md` §1 e §4 |
 | 57 de 96 com F = 1 | 4.5.2 | `ANALISE_RESULTADOS_RAGAS.md` §5 |
 | Tese do TCC 1 (F 0,44 como inadequação da métrica a dados tabulares) | TCC 1, §4.4 | `main.tex` do TCC 1 |
@@ -81,3 +82,13 @@ de fontes congeladas (ver abaixo).
 - 4.6.4: BBAS3 descrita pela variação observada (30 e 23; 7 contra 6,5), sem generalização.
 - 4.6.6: rastreabilidade em formulação não universal, sem afirmar correção conceitual ou
   interpretativa.
+
+## Fechamento pontual (30/10/2026, pendências P1-01 e P1-02)
+
+- 4.6.1: "na execução examinada" passou a "na terceira rodada", e um parágrafo novo registra
+  que a execução exploratória de 18/10/2026 enfraquece a hipótese. O parágrafo não afirma
+  frequência nem causa técnica; conclui só que valor calculado corretamente e explicação
+  conceitualmente adequada são propriedades distintas, verificadas separadamente.
+- 4.6.4: a observação da BBAS3 foi identificada como da seleção versionada e limitada a 7 das 16
+  combinações; o veredito de não equivalência e a análise das 256 seleções foram preservados.
+- A ressalva 4 (hipótese da 4.6.1) continua valendo, agora com a observação contrária registrada.

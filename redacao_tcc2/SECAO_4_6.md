@@ -27,10 +27,18 @@ verificado de novo, como aconteceu.
 Números corretos também não garantem a interpretação. Narrativas com todos os números certos
 atribuíram a queda do lucro a causas que a demonstração contradizia e chamaram de "melhora" uma
 entrada de recursos de financiamento (Seção 4.2.4). Depois que a decomposição do resultado passou a
-ser calculada em código, o erro central dessa classe não se repetiu na execução examinada, embora
+ser calculada em código, o erro central dessa classe não se repetiu na terceira rodada, embora
 tenham restado desvios qualitativos. Isso sugere que levar ao código parte da explicação, além dos
 números, reduz o espaço de erro do modelo. Com uma execução por empresa, a sugestão fica como
 hipótese.
+
+Uma execução adicional, posterior às rodadas e fora do protocolo, enfraquece essa hipótese (Seção
+4.2.5). Com o mesmo documento-fonte e as mesmas métricas da terceira rodada, a narrativa da BBAS3
+voltou a apresentar como favorável a redução do imposto de renda e da contribuição social, e a da
+ZAMP3 chamou o EBIT de "EBITDA aproximado". Nos dois casos, os valores citados correspondiam às
+métricas. A observação não indica com que frequência esses erros ocorrem nem qual é sua causa.
+Reforça, porém, que um valor calculado corretamente e uma explicação financeira conceitualmente
+adequada são propriedades distintas, que precisam ser verificadas separadamente.
 
 ### 4.6.2 O que a existência do valor na fonte não garante
 
@@ -92,9 +100,12 @@ A cobertura diferiu além do limite fixado, e os modelos não foram declarados e
 isso indique qual é melhor: citar mais números não é, por si, qualidade, e este trabalho não
 investigou quanto número serve ao leitor.
 
-Na BBAS3, as duas execuções do Flash citaram 30 e 23 números, uma variação de 7, maior que a
-diferença de 6,5 entre as médias dos modelos. Nessa empresa, a diferença de cobertura ficou dentro
-da variação observada no próprio Flash, e o veredito deve ser lido com essa limitação, que o
+Na seleção versionada das execuções, as duas execuções do Flash na BBAS3 citaram 30 e 23 números,
+uma variação de 7, maior que a diferença de 6,5 entre as médias dos modelos. As quatro células da
+BBAS3 foram duplicadas no incidente de coleta, e essa relação aparece em 7 das 16 combinações
+possíveis (Seção 4.4.3). Ela não autoriza, portanto, afirmar que a diferença de cobertura nessa
+empresa fique em geral dentro da variação do próprio Flash. O veredito de não equivalência não
+depende dessa seleção (Seção 4.4.4), mas a observação entra como limitação da sua leitura, como o
 pré-registro previa relatar.
 
 Para o FundIA, a consequência prática é modesta. A escolha do Flash não pode se apoiar em uma

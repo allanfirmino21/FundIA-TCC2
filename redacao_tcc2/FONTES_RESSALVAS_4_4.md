@@ -15,7 +15,8 @@ deliberadamente não afirma. Nada aqui altera os artefatos citados.
 | Medianas 32,5 e 20; 38,5% e 62,5%; base não definida | `RESUMO_EXPERIMENTO_FLASH_PRO.md` §4; pré-registro §5; mensagem de `75dbfc4` |
 | Valores distintos 117 × 76; repetição nos dois braços | `avaliacao/analise_cobertura.md` (`75dbfc4`, posterior à coleta e fora do critério) |
 | Latência 25,9 s × 31,9 s; custo não medido | `RESUMO_EXPERIMENTO_FLASH_PRO.md` §7 |
-| Variabilidade (BBAS3 7 × 6,5; ZAMP3 4 × 5,5) | `RESUMO_EXPERIMENTO_FLASH_PRO.md` §6 |
+| Variabilidade (BBAS3 7 × 6,5; ZAMP3 4 × 5,5), na seleção versionada | `RESUMO_EXPERIMENTO_FLASH_PRO.md` §6; `experimento_flash_pro.csv` (SHA-256 `5265fec3…`) |
+| BBAS3 nas 16 combinações: variação dentro do Flash maior que a diferença entre médias em 7, igual em 1, menor em 8 | `experimento_flash_pro_bruto_28linhas.csv` (SHA-256 `82064014…`); recontagem da auditoria de prontidão (29/10/2026), conferida em 30/10/2026 |
 | Incidente: 28 linhas, 8 células, seleção, descartadas preservadas, duas entradas do JSON reconstruídas | mensagem de `75dbfc4`; `RESUMO_EXPERIMENTO_FLASH_PRO.md` §8; `experimento_flash_pro_bruto_28linhas.csv`, `_descartadas.csv` |
 | 256 seleções: 0 equivalentes; fidelidade 256/256; cobertura 0/256 nas duas bases; conferência independente | `resumo_experimento_flash_pro.json` (`incidente_de_coleta`); `RESUMO_EXPERIMENTO_FLASH_PRO.md` §8 (`3a588f1`) |
 | Auditor 1.0 e estado anterior às correções (`183e69f` a `777b256`) | `RESUMO_EXPERIMENTO_FLASH_PRO.md` §1 e §9 |
@@ -34,7 +35,7 @@ deliberadamente não afirma. Nada aqui altera os artefatos citados.
 4. **Cláusula de variabilidade do pré-registro (§8).** Não define "se aproximar" nem o nível
    (empresa ou agregado). O texto descreve a BBAS3 de forma observacional (variação de 7 dentro
    do Flash, diferença de 6,5 entre médias), sem inferência estatística, e não cria critério
-   novo.
+   novo. A dependência dessa observação em relação à seleção está no item 9.
 5. **Valores distintos (117 × 76).** Contagem posterior e fora do critério; usada só para mostrar
    que a diferença não se explica apenas por repetição, sem julgar qualidade. Procedimento
    confirmado em `avaliacao/analisar_cobertura.py` (`chave_valor`, `coletar`, agregado): chave
@@ -54,6 +55,19 @@ deliberadamente não afirma. Nada aqui altera os artefatos citados.
 7. **Sem testes de significância**, como manda o pré-registro (§8).
 8. **Latência** apresentada como descritiva; tokens de saída e de raciocínio omitidos por
    concisão (constam no resumo, §7).
+9. **Variabilidade condicionada à seleção (incluída em 30/10/2026, pendência P1-02).**
+   - *Problema:* as quatro células da BBAS3 tiveram gerações duplicadas no incidente. A
+     comparação "30 e 23, variação de 7 contra 6,5" vale para a seleção versionada, mas a análise
+     das 256 seleções testou só o veredito.
+   - *Procedimento da recontagem:* para a BBAS3, todas as 2 × 2 × 2 × 2 = 16 escolhas de uma linha
+     por célula (Flash: 24 ou 30 na execução 1, 31 ou 23 na execução 2; Pro: 22 ou 20 e 23 ou
+     20), comparando |Flash 1 − Flash 2| com |média do Flash − média do Pro|. Resultado: maior
+     em 7, igual em 1 (24, 23, 22, 23) e menor em 8. Contagem em memória, sem gravar arquivo e
+     sem nova chamada ao modelo.
+   - *Não recontado:* ITSA4 e ZAMP3, que também têm células duplicadas; o texto diz apenas que
+     outras seleções dariam outros valores.
+   - *Redação:* a 4.4.3 identifica a seleção versionada e a dependência; o veredito de não
+     equivalência e a análise das 256 seleções não mudam.
 
 ## Tabela sugerida
 

@@ -18,6 +18,7 @@ artefatos citados.
 | 4.2.3 e 4.2.4: terceira rodada (43/50, 43/48, 49/52; 15 falsos alarmes em 4 padrões; 150/150), ponte 626/629 e desvios remanescentes | `avaliacao/validacao_manual/RELATORIO_correcao_causalidade.md`, §4 a §8 |
 | 4.2.4: decomposição da BBAS3 (−R$ 2,48 bi no IR/CS; +R$ 1,08 bi antes dos tributos) | `RELATORIO_validacao_manual_final.md`, B2; `RELATORIO_correcao_causalidade.md`, §5 |
 | 4.2.5: variação entre execuções | `RELATORIO_validacao_manual_final.md`, §7 |
+| 4.2.5: execução adicional de 18/10/2026 (mesma fonte e mesmas métricas da terceira rodada; código `8bf3994`, que difere de `269f3f1` só em `777b256`; trechos da BBAS3 e da ZAMP3; veredito do auditor 2.0 para R$ 26,76 milhões) | `avaliacao/execucao_exploratoria_2026-10-18/` (cópias e `MANIFESTO.md` com SHA-256); origem não versionada em `auditoria_execucao_2026-10-18/` |
 
 ## 2. Ressalvas
 
@@ -45,6 +46,27 @@ artefatos citados.
    quantitativas do capítulo.
 10. **Avaliador único e sem cronometragem.** Declarado no texto como não cumprimento do
     compromisso do TCC 1.
+11. **Execução adicional de 18/10/2026 (incluída em 30/10/2026).**
+    - *Origem:* execução feita durante uma auditoria do sistema, depois das três rodadas e fora
+      do procedimento de validação. A inclusão como evidência exploratória foi aprovada pelo
+      autor depois da auditoria de prontidão (pendência P1-01).
+    - *Condição:* observação exploratória, com uma narrativa por empresa e sem leitura manual
+      integral. Não é quarta rodada, não entra nos denominadores das três rodadas (105, 141 e 150
+      números) e não altera os resultados relatados.
+    - *Conferências feitas antes da edição:* SHA-256 do documento-fonte igual ao da terceira
+      rodada nas três empresas; `dados_extraidos` idênticos aos de `_pos_decomposicao_v2`; código
+      dos módulos igual ao do commit `8bf3994` (diferença de hash só por fim de linha); os dois
+      trechos citados lidos em `BBAS3/narrativa.md` (linhas 12 e 24) e `ZAMP3/narrativa.md`
+      (linhas 25 e 29); veredito CONFERE com conceito `ebit` para R$ 26,76 milhões em
+      `ZAMP3/resultado.json`.
+    - *Não usado:* a conformidade reportada nessa execução (33/37, 31/32, 45/48) e a
+      classificação de oito alertas como falso positivo feita na própria auditoria, que não teve
+      revisão manual do autor.
+    - *Redação:* o texto não afirma frequência nem causa técnica para os dois problemas e diz
+      apenas que a execução impede afirmar que essas classes de erro foram eliminadas.
+    - *Ajustes associados:* na 4.2.3, remissão à 4.2.5 depois de "não ocorreu na revalidação";
+      na 4.2.5, "Na única execução examinada" passou a "Na terceira rodada, a única execução da
+      validação".
 
 ## 3. Remissões e numeração pendentes
 
