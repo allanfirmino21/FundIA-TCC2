@@ -1,246 +1,220 @@
-# fundIA
+# FundIA
 
-Sistema de análise fundamentalista automatizada de companhias abertas
-brasileiras. A partir de um código de negociação da B3, obtém o documento
-contábil mais recente entregue à Comissão de Valores Mobiliários (CVM), calcula
-os indicadores financeiros em Python, gera uma explicação em linguagem acessível
-com um modelo de linguagem e verifica automaticamente cada número dessa
-explicação contra o documento de origem.
+O FundIA analisa as demonstrações financeiras estruturadas que as companhias abertas
+brasileiras entregam à Comissão de Valores Mobiliários (CVM). Ele calcula os indicadores em
+código Python, usa um modelo de linguagem apenas para redigir uma narrativa em linguagem
+acessível e confere os números identificados nessa narrativa com um auditor baseado em regras.
+Cada número verificado recebe um veredito e a indicação da fonte contra a qual foi conferido.
 
-## Motivação
+Este repositório acompanha o Trabalho de Conclusão de Curso (TCC 2) do Bacharelado em Ciência de
+Dados para Negócios da Universidade Federal da Paraíba (UFPB). Ele reúne o código, os testes e os
+artefatos das avaliações descritas no trabalho. O texto do TCC não está incluído.
 
-As demonstrações contábeis entregues à CVM são públicas e gratuitas, mas de
-leitura difícil para quem não tem formação em contabilidade: os relatórios
-completos passam de duzentas páginas e os dados estruturados vêm distribuídos em
-CSVs anuais que reúnem todas as companhias, com valores expressos em milhares de
-reais e plano de contas que varia por setor.
+O sistema foi construído no TCC 1, cujo código está em
+[allanfirmino21/TCC-1](https://github.com/allanfirmino21/TCC-1). O histórico deste repositório
+começa no commit `1a08d00`, com conteúdo idêntico ao do commit `7f19e7f` daquele repositório, e
+registra as correções e as avaliações feitas no TCC 2.
 
-Modelos de linguagem traduzem esse material com fluência, mas podem produzir
-números incorretos em texto convincente — risco incompatível com o domínio
-financeiro, em que o leitor leigo não tem como perceber o erro. Este projeto
-adota uma separação estrita de responsabilidades:
+> O FundIA é um protótipo acadêmico. A análise gerada não constitui recomendação de investimento
+> e não substitui a leitura do documento entregue à CVM.
 
-    fonte oficial → cálculo determinístico → redação pelo modelo → auditoria
+## O que o sistema faz
 
-O modelo de linguagem não executa nenhuma operação aritmética. Ele recebe os
-indicadores já calculados e formatados, e sua saída é integralmente verificada
-por um auditor determinístico, que produz a métrica central do sistema: a **taxa
-de conformidade numérica**, acompanhada da proveniência de cada verificação.
+- Resolve o código de negociação da B3 (por exemplo, `WEGE3`) para o código da companhia na CVM.
+- Seleciona o formulário (ITR ou DFP) por data de referência e versão; sem indicação explícita,
+  usa a referência mais recente e, nela, a maior versão.
+- Baixa os dados abertos da CVM e extrai a demonstração do resultado, o balanço patrimonial e a
+  demonstração dos fluxos de caixa.
+- Calcula em código os indicadores: receita, lucro, variações, margem, EBITDA aproximado, dívida
+  bruta e líquida, liquidez, indicadores bancários e a decomposição da variação do resultado.
+- Redige uma narrativa em sete seções com o Gemini 2.5 Flash, a partir dos valores já calculados.
+- Audita os valores monetários, percentuais e razões citados na narrativa e produz a trilha de
+  auditoria.
+- Apresenta o resultado numa aplicação web (FastAPI e React), com a trilha exportável em CSV.
 
 ## Arquitetura
 
-O pipeline executa oito etapas em sequência (`modulos/orquestrador.py`):
+O fluxo tem oito etapas, executadas por `modulos/orquestrador.py`:
 
-1. **Validação do ticker** (`ticker.py`) — resolve o código de negociação para o
-   código CVM em três níveis: mapa embutido, cache local em
-   `dados/ticker_map.csv` e cadastro oficial FCA da CVM. Ticker não resolvido
-   interrompe a execução, em vez de analisar empresa incorreta.
-2. **Busca do documento** (`cvm.py`) — localiza o ITR ou DFP mais recente da
-   companhia no índice anual da CVM.
-3. **Download dos CSVs** (`cvm.py`) — baixa os dados estruturados (resultado,
-   balanço patrimonial e fluxo de caixa), recorta as linhas da empresa e grava
-   um extrato em `dados/cache/`.
-4. **Extração de seções** (`extracao.py`) — organiza o extrato em seções
-   contábeis identificadas.
-5. **Chunking e indexação** (`chunking.py`) — segmenta o conteúdo e grava os
-   embeddings em uma collection própria do documento no ChromaDB.
-6. **Recuperação** (`recuperacao.py`) — recupera contexto em dois canais
-   independentes, numérico e narrativo.
-7. **Cálculo e narrativa** (`metricas.py`, `prompt2.py`) — os indicadores são
-   calculados em Python, com o critério de cada agregado declarado na saída; o
-   modelo de linguagem recebe os valores prontos e redige a análise em sete
-   seções. Documentos não parseáveis recorrem à extração via modelo
-   (`prompt1.py`).
-8. **Auditoria de fidelidade numérica** (`auditoria.py`) — extrai da narrativa
-   todo valor monetário, percentual e razão, e os confere contra as linhas do
-   documento e os indicadores calculados, verificando magnitude, sinal e direção
-   dos verbos. Cada verificação registra sua proveniência.
+| Etapa | Módulo | Função |
+|---|---|---|
+| 1. Identificação da companhia | `ticker.py` | Código de negociação para código CVM: mapa embutido, `dados/ticker_map.csv` e cadastro FCA da CVM |
+| 2. Seleção do documento | `cvm.py` | Formulário por empresa, tipo, data de referência e versão |
+| 3. Obtenção dos dados estruturados | `cvm.py` | Arquivo anual da CVM, recorte da empresa e verificação de consistência |
+| 4. Extração das demonstrações | `extracao.py` | Resultado, balanço e fluxos de caixa, base consolidada e resultado individual |
+| 5. Segmentação e indexação vetorial | `chunking.py` | Segmentos por demonstração, indexados no ChromaDB |
+| 6. Recuperação em dois canais | `recuperacao.py` | Canal narrativo (só o cabeçalho, no caso dos documentos estruturados) e canal numérico (até três tabelas) |
+| 7a. Cálculo determinístico | `metricas.py` | Indicadores e decomposição do resultado, sem modelo de linguagem |
+| 7b. Redação da narrativa | `prompt2.py` | Gemini 2.5 Flash, temperatura 0,3, sete seções |
+| 8. Auditoria dos números citados | `auditoria.py` | Veredito (`CONFERE`, `DIVERGENTE`, `NAO_ENCONTRADO` ou `IGNORADO`) e proveniência de cada valor |
 
-Os vereditos possíveis são `CONFERE`, `DIVERGENTE` (com motivo),
-`NAO_ENCONTRADO` e `IGNORADO`. A taxa de conformidade numérica é a proporção de
-valores auditáveis com veredito `CONFERE`.
+Três pontos de projeto merecem destaque:
+- **Separação entre cálculo e redação.** A redação recebe as métricas calculadas e o cabeçalho do
+  documento. O canal numérico da recuperação não é enviado à redação; ele serve às respostas
+  diretas avaliadas pelo protocolo RAGAS.
+- **Duas versões do auditor.** A versão 1.0 confere existência na fonte, sinal e direção. A
+  versão 2.0, padrão atual, verifica também se o valor monetário com rótulo reconhecido foi
+  associado ao conceito certo. Nenhuma das duas verifica interpretações, relações causais ou
+  afirmações sem número.
+- **Caminho legado.** Quando o cálculo em código não encontra uma demonstração do resultado
+  utilizável, o sistema recorre à extração pelo modelo (`prompt1.py`). As narrativas avaliadas no
+  TCC 2 não usaram esse caminho.
 
-As decisões de critério e o histórico técnico do projeto estão em
-[`NOTAS_DESENVOLVIMENTO.md`](NOTAS_DESENVOLVIMENTO.md).
+**Interfaces**
+
+| Interface | Arquivos | Trilha de auditoria |
+|---|---|---|
+| Aplicação web | `api.py` (FastAPI, progresso por SSE) e `frontend/` (React e Vite) | Sim, com exportação em CSV |
+| Interface inicial | `app.py` (Streamlit) | Não |
+| Relatório em PDF | `modulos/relatorio_pdf.py` | Não; contém as sete seções da narrativa |
 
 ## Requisitos
 
-- Python 3.12
-- Node.js 18 ou superior (para a interface React)
-- Chave de API do Google Gemini
+- Python 3.12.
+- Node.js 20.19 ou superior (o Vite 8 exige `^20.19.0` ou `>=22.12.0`), para a aplicação web.
+- Uma chave da API do Google Gemini.
+- Acesso à internet. Na primeira execução, o sistema baixa o modelo de embeddings
+  `paraphrase-multilingual-mpnet-base-v2` (cerca de 1 GB) e os arquivos da CVM.
 
 ## Instalação
 
 ```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-cd frontend && npm install && cd ..
+npm install --prefix frontend
 ```
 
-Configure a chave da API por variável de ambiente ou arquivo local:
+`requirements.txt` fixa as versões das dependências diretas. As dependências da avaliação RAGAS
+ficam num ambiente separado, com resolução completa em `avaliacao/ragas/requirements_avaliacao.lock`
+(ver [REPRODUTIBILIDADE.md](REPRODUTIBILIDADE.md)).
+
+## Configuração
+
+O código lê a chave da variável de ambiente `GEMINI_API_KEY`:
 
 ```bash
-export GEMINI_API_KEY="sua-chave"        # Linux/macOS
-$env:GEMINI_API_KEY = "sua-chave"        # Windows PowerShell
+export GEMINI_API_KEY="<sua-chave>"          # Linux/macOS
+$env:GEMINI_API_KEY = "<sua-chave>"          # Windows PowerShell
 ```
 
-Alternativamente, grave a chave em `api_key.txt` na raiz do projeto. Esse
-arquivo está listado no `.gitignore` e não deve ser versionado.
+Também é possível gravar a chave, sozinha, num arquivo `api_key.txt` na raiz do projeto; `api.py`
+a lê na inicialização. O arquivo [`.env.example`](.env.example) mostra a variável esperada, mas não
+é carregado automaticamente. `api_key.txt`, `.env` e `.claude/` estão no `.gitignore` e não devem
+ser versionados.
 
 ## Execução
 
-Em dois terminais:
+**Aplicação web**, em dois terminais:
 
 ```bash
 uvicorn api:app --port 8000
 ```
 
 ```bash
-cd frontend && npm run dev
+npm run dev --prefix frontend
 ```
 
-A interface fica em `http://localhost:5173`. Informe o ticker (por exemplo,
-`WEGE3`), escolha o tipo de documento — ITR trimestral ou DFP anual — e execute
-a análise. O progresso das oito etapas é transmitido em tempo real por
-Server-Sent Events.
+A interface fica em `http://localhost:5173`. Ela analisa o documento mais recente da companhia; a
+interface não oferece escolha de período.
 
-A primeira execução baixa o modelo de embeddings (aproximadamente 1 GB) e o
-pacote anual da CVM, e por isso é sensivelmente mais lenta.
+**Interface inicial (Streamlit):**
 
-A interface Streamlit, versão inicial do projeto preservada para comparação,
-é iniciada com `streamlit run app.py`.
+```bash
+streamlit run app.py
+```
+
+**Chamada direta, com período e versão definidos** (forma usada nas avaliações do TCC 2):
+
+```python
+from modulos.orquestrador import analisar
+
+resultado = analisar("WEGE3", "ITR", periodo="2026-06-30", versao="1")
+narrativa = resultado["analise"]["secoes"]
+auditoria = resultado["analise"]["auditoria"]
+```
+
+## Testes
+
+```bash
+python -m unittest discover -s tests
+```
+
+A suíte tem 395 testes, cobrindo métricas, auditoria, recuperação, seleção de período e versão,
+regras da instrução de redação e os instrumentos da avaliação RAGAS. Ela usa dados sintéticos e
+fixtures em `tests/fixtures/` e não chama a API do Gemini. Alguns testes carregam o modelo de
+embeddings, que precisa estar disponível localmente ou ser baixado na primeira execução. Na
+máquina de desenvolvimento, em 20/11/2026, a suíte terminou sem falhas (6 testes pulados).
 
 ## Estrutura
 
 ```
-api.py                     backend FastAPI: progresso via SSE, fonte e PDF
-app.py                     interface Streamlit (versão inicial)
-config.py                  constantes de configuração
-requirements.txt           dependências Python com versões
-modulos/
-  orquestrador.py          executa as oito etapas do pipeline
-  ticker.py                resolução de ticker para código CVM
-  cvm.py                   busca e download dos dados da CVM
-  extracao.py              leitura dos CSVs e separação em seções
-  chunking.py              segmentação e indexação vetorial
-  recuperacao.py           recuperação de contexto (canais numérico e narrativo)
-  metricas.py              cálculo determinístico dos indicadores
-  auditoria.py             auditoria de fidelidade numérica
-  prompt1.py               extração via modelo (caminho alternativo)
-  prompt2.py               geração da narrativa em sete seções
-  relatorio_pdf.py         geração do PDF da análise
-frontend/                  interface React (Vite)
-avaliacao/                 experimentos de avaliação e artefatos de resultado
-dados/
-  ticker_map.csv           mapa ticker → código CVM (versionado)
-  cache/                   extratos da CVM baixados (gerado)
+api.py, app.py, config.py   aplicação web (FastAPI), interface Streamlit e constantes
+modulos/                    as oito etapas do fluxo, a auditoria e o PDF
+frontend/                   interface React (Vite)
+tests/                      testes unitários e fixtures
+dados/ticker_map.csv        mapa ticker -> código CVM (os demais arquivos de dados/ são baixados)
+avaliacao/                  scripts, protocolos e artefatos das avaliações
+NOTAS_DESENVOLVIMENTO.md    decisões de critério e histórico técnico
+REPRODUTIBILIDADE.md        guia que liga cada avaliação ao seu estado de código e artefatos
 ```
 
-### Dados baixados automaticamente
+Arquivos gerados e não versionados: `dados/cache/`, `dados/meta_*.csv`, `dados/fca_*.csv`,
+`chroma_db/` e `avaliacao/ragas/runtime/`.
 
-Os índices anuais de documentos e o cadastro FCA (`dados/meta_*.csv`,
-`dados/fca_*.csv`) não são versionados: o pipeline os obtém da CVM na primeira
-execução e os revalida a cada 24 horas. O mesmo vale para `dados/cache/`
-(extratos por empresa) e `chroma_db/` (banco vetorial). Nenhuma ação manual é
-necessária — basta executar uma análise.
+## Avaliações do TCC 2
 
-## Tecnologias
+As avaliações não usaram uma única versão do sistema. O código mudou ao longo do TCC 2, e cada
+avaliação está associada ao estado do código em que foi executada. O guia
+[REPRODUTIBILIDADE.md](REPRODUTIBILIDADE.md) traz, para cada uma, o commit, os scripts, os
+artefatos e o grau de reprodutibilidade:
+- demonstração do fluxo, com a versão do TCC 1;
+- comparação pré-registrada entre o Gemini 2.5 Flash e o Gemini 2.5 Pro;
+- validação manual em três rodadas (WEGE3, BBAS3 e ZAMP3);
+- avaliação das respostas diretas pelo protocolo RAGAS, com verificação de exatidão e anotação de
+  comportamento;
+- execução exploratória;
+- demonstração funcional da aplicação web.
 
-| Componente | Versão |
-|---|---|
-| Python | 3.12 |
-| FastAPI | 0.136.3 |
-| Uvicorn | 0.46.0 |
-| google-genai (Gemini 2.5 Flash) | 2.2.0 |
-| ChromaDB | 1.5.9 |
-| sentence-transformers | 5.5.0 |
-| pandas | 2.2.3 |
-| pdfplumber | 0.11.9 |
-| ReportLab | 4.5.1 |
-| Streamlit | 1.44.1 |
-| React | 19.2 |
-| Vite | 8.1 |
+O commit `f41137d` é a versão documentada no TCC 2. Nele, o código do sistema é idêntico ao do
+commit `777b256`, a última alteração de código (27/09/2026). Ele não é o commit de execução das
+avaliações.
 
-O modelo de embeddings é o `paraphrase-multilingual-mpnet-base-v2`, executado
-localmente.
-
-## Reprodução dos experimentos
-
-Os artefatos em `avaliacao/` são as evidências citadas no trabalho e estão
-versionados. Os dois experimentos abaixo não dependem de rede nem de chave de
-API, e reproduzem exatamente os valores publicados.
-
-**Falso-positivo do auditor** — mede com que frequência um número aleatório
-ausente da fonte recebe veredito `CONFERE`, sobre uma base fixa de 282 linhas,
-com 20 sementes e 20 valores por semente:
-
-```bash
-python avaliacao/testar_falso_positivo_auditor.py
-```
-
-Resultado esperado: 0/400 em percentuais, 123/400 (30,8%) em valores monetários
-neutros, e 9/9 no controle de sensibilidade com números legítimos. Saída
-arquivada em `avaliacao/resultado_falso_positivo_2026-07-19.txt`.
-
-**Detecção em frases plantadas** — cinco frases com defeitos conhecidos (erro de
-escala, sinal trocado, direção do verbo) e seus vereditos esperados:
-
-```bash
-python avaliacao/testar_auditor_plantado.py
-```
-
-Resultado esperado: 5/5 vereditos corretos.
-
-Os experimentos seguintes exigem chave de API e acesso à rede:
-
-```bash
-python avaliacao/coletar_respostas.py       # respostas do pipeline RAG
-python avaliacao/injetar_ground_truth.py    # respostas de referência
-python avaliacao/rodar_ragas.py             # faithfulness e answer_relevancy
-python avaliacao/comparar_modelos.py        # narrativas com Flash e com Pro
-```
-
-As dependências do RAGAS estão listadas ao final do `requirements.txt` e não
-são necessárias para executar o sistema.
-
-### Artefatos arquivados
-
-| Arquivo | Conteúdo |
-|---|---|
-| `evidencia_fidelidade_WEGE3.csv` | conferência manual contra a CVM, antes da correção de contas homônimas |
-| `evidencia_fidelidade_WEGE3_v2.csv` | mesma conferência após a correção |
-| `demonstracao_VALE3.json` | execução completa, ITR de março de 2026 |
-| `demonstracao_VALE3_ITR_2026-06-30.json` | execução completa, ITR de junho de 2026 |
-| `auditoria_VALE3_2026-06-30.csv` | trilha de auditoria exportada |
-| `resultados_ragas.json` | scores por amostra e médias |
-| `respostas_coletadas.json` | perguntas, respostas e referências |
-| `comparacao_modelos.json` | narrativas geradas com Flash e com Pro |
-| `auditoria_por_modelo_2026-07-19.json` | conformidade numérica por modelo |
-| `resultado_falso_positivo_2026-07-19.txt` | saída do teste de falso-positivo |
+Em resumo, nas condições examinadas, depois das correções, a leitura manual não encontrou número
+divergente da fonte nem atribuído à conta errada nas narrativas da segunda e da terceira rodadas
+(141 de 141 e 150 de 150 números). Ainda assim, houve erros de interpretação com valores corretos,
+o que mostra que a conformidade reportada pelo auditor mede a procedência dos números, e não a
+correção da análise.
 
 ## Limitações
 
-- Cobre apenas companhias com documentos no portal de dados abertos da CVM.
-- A extração depende da qualidade dos CSVs entregues; formatos antigos podem
-  falhar.
-- O EBITDA é uma aproximação declarada e pode divergir do valor divulgado pela
-  companhia.
-- O auditor verifica a existência do número na fonte, não a associação entre
-  número e conceito; não avalia afirmações qualitativas nem números por extenso.
-- O sistema não acessa dados de mercado (cotação, múltiplos) nem emite
-  recomendação de investimento.
-- O cache local não expira automaticamente; use a opção de forçar novo download
-  para reprocessar.
+- Cobre apenas documentos ITR e DFP disponíveis no Portal de Dados Abertos da CVM; as avaliações
+  do TCC 2 usaram apenas ITR.
+- O código presume valores em milhares de reais e não lê o campo `ESCALA_MOEDA`.
+- O EBITDA é uma aproximação declarada e pode divergir do valor divulgado pela companhia.
+- O auditor não verifica o conceito de percentuais e razões, o período, a base contábil, a
+  interpretação nem afirmações sem número.
+- A narrativa depende de um modelo proprietário e não determinístico; os modelos `gemini-2.5-*`
+  podem deixar de estar disponíveis.
+- Nenhuma avaliação mediu se a análise é compreensível ou útil para o investidor.
 
-Outras limitações e as medições de falso-positivo estão detalhadas em
-[`NOTAS_DESENVOLVIMENTO.md`](NOTAS_DESENVOLVIMENTO.md).
+## Licença e citação
 
-## Trabalho acadêmico
+O código e a documentação de autoria do projeto estão sob a licença MIT (ver [LICENSE](LICENSE)).
+Os metadados de citação estão em [CITATION.cff](CITATION.cff).
 
-Este repositório acompanha o Trabalho de Conclusão de Curso do Bacharelado em
-Ciência de Dados e Inteligência Artificial da Universidade Federal da Paraíba.
+A licença MIT não se aplica a materiais de terceiros incluídos no repositório:
+- os dados e documentos da CVM copiados em `avaliacao/` e `tests/fixtures/`, que são dados
+  públicos do [Portal de Dados Abertos da CVM](https://dados.cvm.gov.br), sujeitos às condições da
+  fonte e preservados como evidência;
+- os textos gerados pelos modelos Gemini, preservados como evidência das avaliações;
+- as dependências instaladas por `requirements.txt` e `frontend/package.json`, cada uma com a sua
+  licença;
+- o arquivo `frontend/src/assets/vite.svg`, proveniente do modelo de projeto do Vite.
 
-- Autor: [nome do autor]
-- Orientação: [nome do orientador]
-- Monografia: [link para o texto]
+## Contexto acadêmico
 
-Fonte dos dados: [Portal de Dados Abertos da CVM](https://dados.cvm.gov.br).
+- Autor: Allan Vitor Sousa Firmino
+- Orientador: Prof. Dr. Hilton Martins de Brito Ramalho
+- Curso: Bacharelado em Ciência de Dados para Negócios, Centro de Ciências Sociais Aplicadas, UFPB
+- Ano: 2026
