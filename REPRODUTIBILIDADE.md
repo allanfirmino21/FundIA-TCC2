@@ -148,14 +148,20 @@ atual. Não é experimento nem validação.
 
 ## 4. Verificações que não exigem rede nem chave
 
-| Verificação | Comando | Situação em 20/11/2026 |
+Em 21/11/2026, todas as verificações abaixo foram executadas num clone local limpo da branch
+`master` (commit `1039049`), sem chave de API no ambiente e sem acesso à rede pelos scripts. Nenhuma
+delas gravou arquivo, e o clone permaneceu sem alterações depois das execuções.
+
+| Verificação | Comando | Resultado em 21/11/2026 |
 |---|---|---|
-| Testes unitários | `python -m unittest discover -s tests` | Executado: 395 testes, sem falhas (6 pulados) |
-| Falso positivo do auditor 1.0 (TCC 1) | `python avaliacao/testar_falso_positivo_auditor.py` | Não executado nesta preparação; resultado arquivado em `avaliacao/resultado_falso_positivo_2026-07-19.txt` |
-| Frases plantadas (TCC 1) | `python avaliacao/testar_auditor_plantado.py` | Não executado nesta preparação |
-| Resumo Flash × Pro | ver seção 3.2 | Não executado nesta preparação |
-| Síntese e análise RAGAS | ver seção 3.4 | Não executado nesta preparação |
-| Hashes dos artefatos | conferência dos SHA-256 listados na seção 1 | Conferidos |
+| Testes unitários | `python -m unittest discover -s tests` | 395 testes, sem falhas (6 pulados) |
+| Falso positivo do auditor (TCC 1) | `python avaliacao/testar_falso_positivo_auditor.py` | Controle 9/9; falso positivo de 0/400 em percentuais e 123/400 (30,8%) em moedas, idêntico ao arquivado em `avaliacao/resultado_falso_positivo_2026-07-19.txt` |
+| Frases plantadas (TCC 1) | `python avaliacao/testar_auditor_plantado.py` | 5/5 frases com o veredito esperado |
+| Resumo Flash × Pro | ver seção 3.2 | Recalculado e idêntico a `resumo_experimento_flash_pro.json` |
+| Síntese RAGAS | ver seção 3.4 | Recalculada e idêntica a `sintese_resultados_tcc2.json` |
+| Análise RAGAS | ver seção 3.4 | As três saídas recalculadas e idênticas às versionadas |
+| Exatidão com a Emenda 5 (conferência) | ver seção 3.4 | CORRETO em 31/43 aplicáveis no resultado original e 37/43 com a Emenda 5, como registrado; nada gravado |
+| Hashes dos artefatos | conferência dos SHA-256 listados na seção 1 | Coleta RAGAS 100/100, validação manual 16/16, execução exploratória 7/7 e demonstração web 11/11, na cópia de trabalho e no conteúdo versionado |
 
 ## 5. Artefatos herdados do TCC 1
 
