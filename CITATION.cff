@@ -14,8 +14,8 @@ authors:
   - family-names: "Firmino"
     given-names: "Allan Vitor Sousa"
     affiliation: "Universidade Federal da Paraíba"
-version: "1.0.0"
-date-released: "2026-11-22"
+version: "1.0.1"
+date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/allanfirmino21/FundIA-TCC2"
 keywords:

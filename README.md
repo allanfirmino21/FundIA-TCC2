@@ -13,12 +13,20 @@ artefatos das avaliações descritas no trabalho. O texto do TCC não está incl
 O sistema foi construído no TCC 1, cujo código está em
 [allanfirmino21/TCC-1](https://github.com/allanfirmino21/TCC-1), e corrigido e avaliado no TCC 2.
 
-**Distribuição pública e histórico de desenvolvimento.** Este repositório é uma distribuição
-consolidada, com histórico Git próprio. O desenvolvimento ocorreu num repositório Git privado,
-preservado integralmente. O primeiro commit deste repositório reproduz, byte a byte, o último
-estado daquele histórico. Os identificadores de commit citados no TCC e nos artefatos (como
-`f41137d`) pertencem ao histórico privado e não estão disponíveis aqui. A correspondência, os
-meios de conferência e o motivo da separação estão em [PROVENIENCIA.md](PROVENIENCIA.md).
+**Distribuição pública e histórico de desenvolvimento.** O ramo `main` é uma distribuição
+consolidada, com histórico Git próprio; o seu primeiro commit reproduz, byte a byte, o último
+estado do histórico de desenvolvimento. Esse histórico está publicado, com os identificadores
+originais, nos ramos
+[`historico-desenvolvimento`](https://github.com/allanfirmino21/FundIA-TCC2/tree/historico-desenvolvimento)
+e
+[`historico-emenda-2-coleta-por-empresa`](https://github.com/allanfirmino21/FundIA-TCC2/tree/historico-emenda-2-coleta-por-empresa)
+e na tag `historico-original`; a release
+[`v1.0.1`](https://github.com/allanfirmino21/FundIA-TCC2/releases/tag/v1.0.1) traz o mesmo
+histórico em `git bundle`, com SHA-256. Os identificadores de commit citados no TCC e nos
+artefatos (como `f41137d`) podem ser resolvidos nesses ramos. As mensagens de commit trazem as
+linhas de coautoria acrescentadas pela ferramenta de inteligência artificial usada no
+desenvolvimento, mantidas sem alteração. A correspondência, os meios de conferência e os
+registros desse apoio estão em [PROVENIENCIA.md](PROVENIENCIA.md).
 
 > O FundIA é um protótipo acadêmico. A análise gerada não constitui recomendação de investimento
 > e não substitui a leitura do documento entregue à CVM.
@@ -157,8 +165,13 @@ python verificar_distribuicao.py
 ```
 
 O script confere os SHA-256 registrados e os estados de código de `estados_avaliados/`, e recalcula
-os resumos e as análises com os scripts originais. Os resultados de 22/11/2026 estão em
+os resumos e as análises com os scripts originais. Os resultados estão em
 [REPRODUTIBILIDADE.md](REPRODUTIBILIDADE.md).
+
+Duas análises retrospectivas citadas no TCC (a reauditoria contrafactual do auditor e a contagem
+das justificativas das recusas) estão em
+[`analises_retrospectivas/`](analises_retrospectivas/PUBLICACAO.md), com os originais, versões
+portáveis e instruções de reprodução, também sem rede e sem chave.
 
 ## Estrutura
 
@@ -171,6 +184,7 @@ dados/ticker_map.csv        mapa ticker -> código CVM (os demais arquivos de da
 avaliacao/                  scripts, protocolos e artefatos das avaliações
 estados_avaliados/          modulos/ nos estados de código usados nas avaliações
 verificacao/                manifesto SHA-256 usado pelo verificador
+analises_retrospectivas/    reauditoria contrafactual e contagem das justificativas (TCC 2)
 verificar_distribuicao.py   conferência dos artefatos, sem rede e sem chave
 NOTAS_DESENVOLVIMENTO.md    decisões de critério e histórico técnico
 REPRODUTIBILIDADE.md        guia que liga cada avaliação ao seu estado de código e artefatos
@@ -184,9 +198,9 @@ Arquivos gerados e não versionados: `dados/cache/`, `dados/meta_*.csv`, `dados/
 
 As avaliações não usaram uma única versão do sistema. O código mudou ao longo do TCC 2, e cada
 avaliação está associada ao estado do código em que foi executada. O guia
-[REPRODUTIBILIDADE.md](REPRODUTIBILIDADE.md) traz, para cada uma, o commit do histórico privado,
-a pasta de `estados_avaliados/` com o código correspondente, os scripts, os artefatos e o grau de
-reprodutibilidade:
+[REPRODUTIBILIDADE.md](REPRODUTIBILIDADE.md) traz, para cada uma, o commit do histórico de
+desenvolvimento, a pasta de `estados_avaliados/` com o código correspondente, os scripts, os
+artefatos e o grau de reprodutibilidade:
 - demonstração do fluxo, com a versão do TCC 1;
 - comparação pré-registrada entre o Gemini 2.5 Flash e o Gemini 2.5 Pro;
 - validação manual em três rodadas (WEGE3, BBAS3 e ZAMP3);
@@ -195,9 +209,9 @@ reprodutibilidade:
 - execução exploratória;
 - demonstração funcional da aplicação web.
 
-O commit `f41137d` do histórico privado é a versão documentada no TCC 2. Nele, o código do
-sistema é idêntico ao do commit `777b256`, a última alteração de código (27/09/2026), e ao desta
-distribuição. Ele não é o commit de execução das avaliações.
+O commit `f41137d` do histórico de desenvolvimento é a versão documentada no TCC 2. Nele, o
+código do sistema é idêntico ao do commit `777b256`, a última alteração de código (27/09/2026),
+e ao desta distribuição. Ele não é o commit de execução das avaliações.
 
 Em resumo, nas condições examinadas, depois das correções, a leitura manual não encontrou número
 divergente da fonte nem atribuído à conta errada nas narrativas da segunda e da terceira rodadas

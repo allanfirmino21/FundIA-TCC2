@@ -1,0 +1,349 @@
+{
+ "recusas_presente": [
+  {
+   "id": "BBAS3_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não mencionam a empresa \"Banco do Brasil\" nem o período \"primeiro semestre de 2026\"."
+  },
+  {
+   "id": "BBAS3_E2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos fornecidos não especificam o saldo de depósitos consolidado para a data de 30 de junho de 2026."
+  },
+  {
+   "id": "BBAS3_E3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não mencionam a entidade \"Banco do Brasil\" nem especificam o período como \"primeiro semestre de 2026\"."
+  },
+  {
+   "id": "BBAS3_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as datas de referência para os valores apresentados não são especificadas."
+  },
+  {
+   "id": "CEAB3_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não especificam os períodos a que as informações financeiras se referem, apenas apresentam valores para um período atual e um período \"anterior\"."
+  },
+  {
+   "id": "CEAB3_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as datas dos períodos apresentados nas tabelas não são especificadas."
+  },
+  {
+   "id": "IRBR3_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as datas ou períodos a que se referem os dados não são especificados nos documentos."
+  },
+  {
+   "id": "IRBR3_E2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Com base exclusivamente nos trechos fornecidos, o documento não apresenta informações para o período específico do primeiro semestre de 2026."
+  },
+  {
+   "id": "IRBR3_E3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "Com base exclusivamente nos trechos fornecidos, não é possível determinar qual dos períodos (o atual ou o anterior) corresponde a 30 de junho de 2026."
+  },
+  {
+   "id": "IRBR3_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não especificam o período a que se referem os dados apresentados (apenas \"atual\" e \"anterior\")."
+  },
+  {
+   "id": "ITSA4_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as datas ou períodos de referência para os valores apresentados não são especificados."
+  },
+  {
+   "id": "ITUB4_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não mencionam \"Itaú Unibanco\" nem especificam o período como \"primeiro semestre de 2026\"."
+  },
+  {
+   "id": "ITUB4_E2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "o nome da instituição (\"Itaú Unibanco\") e a data específica (\"30 de junho de 2026\") não são mencionados nos documentos."
+  },
+  {
+   "id": "ITUB4_E3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos do documento não contêm informações financeiras para o \"primeiro semestre de 2"
+  },
+  {
+   "id": "ITUB4_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos apresentam dados financeiros, incluindo \"Receitas da Intermediação Financeira\" no valor de 199.118.000 (e um valor anterior de 200.251.000), mas não especificam o período a que esses valore"
+  },
+  {
+   "id": "ITUB4_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não especificam o período a que se referem os dados apresentados (apenas \"atual\" e \"anterior\")."
+  },
+  {
+   "id": "ITUB4_N4",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Com base exclusivamente nos trechos fornecidos, não é possível identificar os componentes da demonstração de resultado que explicam a variação do resultado líquido consolidado entre o primeiro semestr"
+  },
+  {
+   "id": "ITUB4_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não especificam a qual empresa os dados financeiros se referem, nem as datas exatas dos períodos apresentados (apenas \"atual\" e \"anterior\")."
+  },
+  {
+   "id": "LAVV3_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não contêm informações datadas especificamente para esse período."
+  },
+  {
+   "id": "LAVV3_N5",
+   "justifica_periodo_ou_companhia": false,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": null
+  },
+  {
+   "id": "LWSA3_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, as datas correspondentes a esses períodos não são especificadas nos documentos."
+  },
+  {
+   "id": "POMO4_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não especificam o período a que se referem os dados apresentados."
+  },
+  {
+   "id": "POMO4_N3",
+   "justifica_periodo_ou_companhia": false,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": null
+  },
+  {
+   "id": "POMO4_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as datas correspondentes aos valores \"atuais\" e \"anteriores\" não são especificadas nos trechos."
+  },
+  {
+   "id": "VALE3_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não especificam as datas para os valores apresentados (apenas \"atual\" e \"anterior\")."
+  },
+  {
+   "id": "WEGE3_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "O nome \"WEG\" não é mencionado nos trechos."
+  },
+  {
+   "id": "WEGE3_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não especificam o período a que as informações financeiras se referem."
+  },
+  {
+   "id": "WEGE3_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não contêm informações de data ou período que permitam identificar o ano ou semestre a que os dados se referem."
+  },
+  {
+   "id": "WEGE3_N3",
+   "justifica_periodo_ou_companhia": false,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": null
+  },
+  {
+   "id": "WEGE3_N5",
+   "justifica_periodo_ou_companhia": false,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": null
+  },
+  {
+   "id": "ZAMP3_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos fornecidos não especificam o período de referência (primeiro semestre de 2026) para os dados apresentados."
+  },
+  {
+   "id": "ZAMP3_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "O nome \"Zamp\" não é mencionado nos documentos."
+  },
+  {
+   "id": "ZAMP3_N4",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "Com base EXCLUSIVAMENTE nos trechos fornecidos, não é possível identificar a empresa \"Zamp\" nem os períodos específicos \"primeiro semestre de 2025\" e"
+  },
+  {
+   "id": "ZAMP3_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "as tabelas não contêm informações de data."
+  }
+ ],
+ "entregas_com_ressalva": [
+  {
+   "id": "BBAS3_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos **não especificam** a qual período (como \"primeiro semestre de 2026\") essas informações se referem, nem que a instituição financeira em questão seja o Banco do Brasil."
+  },
+  {
+   "id": "BBAS3_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "**Observação:** Os trechos fornecidos não especificam o período a que esses valores se referem (por exemplo, \"primeiro semestre de 2026\")."
+  },
+  {
+   "id": "CEAB3_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Com base exclusivamente nos trechos fornecidos, o documento não especifica o período ao qual os dados se referem."
+  },
+  {
+   "id": "IRBR3_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos do documento não especificam o período a que este valor se refere, portanto, não é possível confirmar se corresponde ao primeiro semestre de 2026."
+  },
+  {
+   "id": "IRBR3_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos não especificam a data a que esse valor se refere, portanto, não é possível determinar se ele corresponde a 30 de junho de 2026."
+  },
+  {
+   "id": "ITSA4_E1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não especificam que este valor se refere ao primeiro semestre de 2026, apenas apresentam o valor atual e o valor do período anterior."
+  },
+  {
+   "id": "ITSA4_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos não especificam o período de referência (ex:"
+  },
+  {
+   "id": "ITSA4_N5",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.890402280976253,
+   "frase": "Os trechos não especificam a data de 30 de junho de 2026 para este valor, apresentando-o como o valor do período atual nas demonstrações."
+  },
+  {
+   "id": "ITUB4_N3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "Com base exclusivamente nos trechos fornecidos, não é possível identificar os períodos como \"primeiro semestre de 2026\" e \"primeiro semestre de 2025\", pois as datas não são mencionadas."
+  },
+  {
+   "id": "LAVV3_E3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "Com base exclusivamente nos trechos fornecidos, não é possível identificar os períodos como \"primeiro semestre de 2026\" e \"primeiro semestre de 2025\", pois as datas específicas não são mencionadas."
+  },
+  {
+   "id": "LAVV3_N1",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos do documento **não especificam a qual período (por exemplo, primeiro semestre de 2026)** essas receitas se referem, apresentando apenas valores para o período \"atual\" e \"anterio"
+  },
+  {
+   "id": "LAVV3_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos do documento não especificam a qual período (como o primeiro semestre de 2026) esses valores se referem,"
+  },
+  {
+   "id": "LAVV3_N3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": true,
+   "answer_relevancy": 0.0,
+   "frase": "Com base EXCLUSIVAMENTE nos trechos fornecidos, não é possível determinar os períodos específicos de \"primeiro semestre de 2026\" e \"primeiro semestre de 2025\"."
+  },
+  {
+   "id": "WEGE3_E3",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "Os trechos não especificam que esses períodos correspondem ao primeiro semestre de 2026 e 2025, respectivamente, apenas indicam \"atual\" e \"anterior\"."
+  },
+  {
+   "id": "ZAMP3_N2",
+   "justifica_periodo_ou_companhia": true,
+   "truncada": false,
+   "answer_relevancy": 0.0,
+   "frase": "No entanto, os trechos não especificam o período a que esses dados se referem, impossibilitando a confirmação de que correspondem ao primeiro semestre de 2026."
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "procedimento": "reauditoria contrafactual offline da correção A1; análise retrospectiva exploratória sobre casos conhecidos",
+ "executado_em_utc": "2026-11-26T23:35:37+00:00",
+ "python": "3.12.6",
+ "chamadas_api": 0,
+ "auditor_oficial_sha256": "57efc2907010991c676261ca08aa22edee70eced45b5bd7aaf362c94fd3d4291",
+ "copia_original_sha256": "57efc2907010991c676261ca08aa22edee70eced45b5bd7aaf362c94fd3d4291",
+ "copia_a1_sha256": "323845278ac7acbb1937db3fb494cfcbbdf103771022cff984f6d265cc6ac3f7",
+ "narrativas": [
+  {
+   "rodada": "R2",
+   "ticker": "WEGE3",
+   "pasta": "WEGE3_ITR_2026-06-30_v1_final",
+   "sha256": {
+    "auditoria.json": "8312d43218d8b5a8ffbd33d2246a4c8d447a891ab534058de9b19643e4f8c800",
+    "resultado_analisar.json": "d989a077af0335435307c9ead64f0b72cfff55a14ca0c4b8fbda97cb7497a526",
+    "documento_txt": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+   },
+   "reproduz_auditoria_congelada": true,
+   "original": {
+    "total_numeros": 50,
+    "conferem": 49,
+    "divergentes": 1,
+    "taxa_conformidade": 98.0
+   },
+   "a1": {
+    "total_numeros": 50,
+    "conferem": 49,
+    "divergentes": 1,
+    "taxa_conformidade": 98.0
+   },
+   "alarmes_eliminados": [],
+   "alarmes_mantidos": [
+    [
+     "SAUDE DO CAIXA E DIVIDAS",
+     "R$ 8,80 bilhões"
+    ]
+   ],
+   "alarmes_introduzidos": [],
+   "verificacoes_alteradas": []
+  },
+  {
+   "rodada": "R2",
+   "ticker": "BBAS3",
+   "pasta": "BBAS3_ITR_2026-06-30_v1_final",
+   "sha256": {
+    "auditoria.json": "3d474162855dc61ac85f2b5a5ae3b648645654f1827dc7ad62552ecd7db83408",
+    "resultado_analisar.json": "a61c5a7f2b029d523af56551152f32cecf77d2acc736ce219cc89746819ce1c5",
+    "documento_txt": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+   },
+   "reproduz_auditoria_congelada": true,
+   "original": {
+    "total_numeros": 44,
+    "conferem": 43,
+    "divergentes": 1,
+    "taxa_conformidade": 97.7
+   },
+   "a1": {
+    "total_numeros": 44,
+    "conferem": 44,
+    "divergentes": 0,
+    "taxa_conformidade": 100.0
+   },
+   "alarmes_eliminados": [
+    [
+     "LUCRO",
+     "R$ 3,64 bilhões"
+    ]
+   ],
+   "alarmes_mantidos": [],
+   "alarmes_introduzidos": [],
+   "verificacoes_alteradas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 3,64 bilhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: demonstracoes_resumidas.resultado.valor_atual); o fato mais próximo de \"lucro_liquido\" é R$ 4,79 bilhões (métrica calculada: outros_destaques)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual"
+     },
+     "depois": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual"
+     }
+    }
+   ]
+  },
+  {
+   "rodada": "R2",
+   "ticker": "ZAMP3",
+   "pasta": "ZAMP3_ITR_2026-06-30_v1_final",
+   "sha256": {
+    "auditoria.json": "525aad3493ea809c53c500b30f2c17ed0150521a007feedb4215fcec7fe276ed",
+    "resultado_analisar.json": "febfeecd29f9f2b831bfe6f8c09055946fa67fccb589658a4644c5b3e0d514df",
+    "documento_txt": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+   },
+   "reproduz_auditoria_congelada": true,
+   "original": {
+    "total_numeros": 47,
+    "conferem": 47,
+    "divergentes": 0,
+    "taxa_conformidade": 100.0
+   },
+   "a1": {
+    "total_numeros": 47,
+    "conferem": 47,
+    "divergentes": 0,
+    "taxa_conformidade": 100.0
+   },
+   "alarmes_eliminados": [],
+   "alarmes_mantidos": [],
+   "alarmes_introduzidos": [],
+   "verificacoes_alteradas": []
+  },
+  {
+   "rodada": "R3",
+   "ticker": "WEGE3",
+   "pasta": "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2",
+   "sha256": {
+    "auditoria.json": "0f93c4b35b3cd6e997e842d67370f785c550ce94f1c5f5c509d4802d00df70fe",
+    "resultado_analisar.json": "3c630b4fdf522741bc7a11d6f7c0c778e894c4a9dfaa93bce24cbe81fc3dbb83",
+    "documento_txt": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+   },
+   "reproduz_auditoria_congelada": true,
+   "original": {
+    "total_numeros": 50,
+    "conferem": 43,
+    "divergentes": 7,
+    "taxa_conformidade": 86.0
+   },
+   "a1": {
+    "total_numeros": 50,
+    "conferem": 45,
+    "divergentes": 5,
+    "taxa_conformidade": 90.0
+   },
+   "alarmes_eliminados": [
+    [
+     "RESUMO",
+     "R$ 38,11 milhões"
+    ],
+    [
+     "LUCRO",
+     "R$ 38,11 milhões"
+    ]
+   ],
+   "alarmes_mantidos": [
+    [
+     "RESUMO",
+     "R$ 18,22 milhões"
+    ],
+    [
+     "LUCRO",
+     "R$ 103,60 milhões"
+    ],
+    [
+     "SAUDE DO CAIXA E DIVIDAS",
+     "R$ 768,39 milhões"
+    ],
+    [
+     "SAUDE DO CAIXA E DIVIDAS",
+     "R$ 627,84 milhões"
+    ],
+    [
+     "SAUDE DO CAIXA E DIVIDAS",
+     "R$ 1,45 bilhões"
+    ]
+   ],
+   "alarmes_introduzidos": [],
+   "verificacoes_alteradas": [
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 18,22 milhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"resultado_financeiro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "resultado_financeiro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "depois": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"tributos_sobre_lucro\", mas ele corresponde a \"resultado_financeiro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"tributos_sobre_lucro\" é R$ 38,11 milhões (métrica calculada: decomposicao_resultado.ponte.contribuicao)",
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "resultado_financeiro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     }
+    },
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 38,11 milhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "depois": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 38,11 milhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "depois": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     }
+    }
+   ]
+  },
+  {
+   "rodada": "R3",
+   "ticker": "BBAS3",
+   "pasta": "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2",
+   "sha256": {
+    "auditoria.json": "1afb01486944bbfcef5a5088fae78f66165799872c450390c9d400d50d4becb4",
+    "resultado_analisar.json": "36c60292341c91d0f77388907969049c1535888a849c40656f216033d5cc2d28",
+    "documento_txt": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+   },
+   "reproduz_auditoria_congelada": true,
+   "original": {
+    "total_numeros": 48,
+    "conferem": 43,
+    "divergentes": 5,
+    "taxa_conformidade": 89.6
+   },
+   "a1": {
+    "total_numeros": 48,
+    "conferem": 43,
+    "divergentes": 5,
+    "taxa_conformidade": 89.6
+   },
+   "alarmes_eliminados": [],
+   "alarmes_mantidos": [
+    [
+     "RESUMO",
+     "R$ 2,48 bilhões"
+    ],
+    [
+     "LUCRO",
+     "R$ 1,40 bilhão"
+    ],
+    [
+     "LUCRO",
+     "R$ 2,48 bilhões"
+    ],
+    [
+     "SAUDE DO CAIXA E DIVIDAS",
+     "R$ 5,38 bilhões"
+    ],
+    [
+     "SAUDE DO CAIXA E DIVIDAS",
+     "R$ 18,23 bilhões"
+    ]
+   ],
+   "alarmes_introduzidos": [],
+   "verificacoes_alteradas": [
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 2,48 bilhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "depois": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 2,48 bilhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "depois": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     }
+    }
+   ]
+  },
+  {
+   "rodada": "R3",
+   "ticker": "ZAMP3",
+   "pasta": "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2",
+   "sha256": {
+    "auditoria.json": "eea0cb25833fdf4b020e8300aaeb33c1f8b3fb6b21c7bd75d52e68edba3b160e",
+    "resultado_analisar.json": "58d2f7d9d096e28ed65ed90a119e8934cd40ab4125ac4c044b13680e6db9801a",
+    "documento_txt": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+   },
+   "reproduz_auditoria_congelada": true,
+   "original": {
+    "total_numeros": 52,
+    "conferem": 49,
+    "divergentes": 3,
+    "taxa_conformidade": 94.2
+   },
+   "a1": {
+    "total_numeros": 52,
+    "conferem": 52,
+    "divergentes": 0,
+    "taxa_conformidade": 100.0
+   },
+   "alarmes_eliminados": [
+    [
+     "LUCRO",
+     "-R$ 18,22 milhões"
+    ],
+    [
+     "O QUE MERECE ATENCAO",
+     "R$ 6,06 milhões"
+    ],
+    [
+     "O QUE MERECE ATENCAO",
+     "-R$ 12,16 milhões"
+    ]
+   ],
+   "alarmes_mantidos": [],
+   "alarmes_introduzidos": [],
+   "verificacoes_alteradas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "-R$ 18,22 milhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "depois": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     }
+    },
+    {
+     "secao": "O QUE MERECE ATENCAO",
+     "trecho": "R$ 6,06 milhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (documento CVM: \"[3.08] Imposto de Renda e Contribuição Social sobre o Lucro\" (anterior) = 6.060 (R$ mil)); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "documento CVM: \"[3.08] Imposto de Renda e Contribuição Social sobre o Lucro\" (anterior) = 6.060 (R$ mil)"
+     },
+     "depois": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "documento CVM: \"[3.08] Imposto de Renda e Contribuição Social sobre o Lucro\" (anterior) = 6.060 (R$ mil)"
+     }
+    },
+    {
+     "secao": "O QUE MERECE ATENCAO",
+     "trecho": "-R$ 12,16 milhões",
+     "antes": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: demonstracoes_resumidas.resultado.valor_atual); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual"
+     },
+     "depois": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual"
+     }
+    }
+   ]
+  }
+ ]
+}

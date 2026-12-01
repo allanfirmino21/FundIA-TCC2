@@ -1,60 +1,77 @@
 # Proveniência da distribuição pública do FundIA (TCC 2)
 
-Este documento explica a relação entre este repositório e o histórico Git em que o FundIA foi
-desenvolvido. Também indica como conferir essa relação sem acesso ao histórico.
+Este documento explica a relação entre a distribuição pública (ramo `main`) e o histórico Git em
+que o FundIA foi desenvolvido, e indica como conferir essa relação.
 
 ## 1. Distribuição pública e histórico de desenvolvimento
 
-Este repositório é uma **distribuição consolidada**, com histórico Git próprio. Ele começa em
+O ramo `main` é uma **distribuição consolidada**, com histórico Git próprio. Ele começa em
 `d69e583`, de 22/11/2026, e não contém os commits do desenvolvimento.
 
-O FundIA foi desenvolvido em outro repositório Git, que permanece **privado**. Esse repositório
-tem 48 commits na linha principal, de 30/08/2026 a 22/11/2026, e um ramo auxiliar. Ele foi
-preservado integralmente num arquivo `git bundle`, verificado com `git bundle verify` e
-restaurado em teste com todas as referências e objetos idênticos.
+O FundIA foi desenvolvido em outro repositório Git, com 48 commits na linha principal, de
+30/08/2026 a 22/11/2026, e um ramo auxiliar com 1 commit. Desde 01/12/2026, **esse histórico
+está publicado neste repositório**, com os identificadores originais, em dois ramos e uma tag:
 
-| Arquivo | Data | Tamanho | SHA-256 |
-|---|---|---|---|
-| `FundIA-TCC2_historico_original_2026-11-22.bundle` | 22/11/2026 | 26.706.711 bytes | `334fc4fc11ba3c0887e16c5595cbf2162303b1a99c8c0a3f823af3c327cf6f71` |
+| Referência | Aponta para | Conteúdo |
+|---|---|---|
+| ramo [`historico-desenvolvimento`](https://github.com/allanfirmino21/FundIA-TCC2/tree/historico-desenvolvimento) | `29aa6b1` | linha principal do desenvolvimento (48 commits) |
+| ramo [`historico-emenda-2-coleta-por-empresa`](https://github.com/allanfirmino21/FundIA-TCC2/tree/historico-emenda-2-coleta-por-empresa) | `a83a78c` | ramo auxiliar de 28/09/2026 (1 commit fora da linha principal) |
+| tag anotada `historico-original` | `29aa6b1` | ponto fixo de citação do histórico |
 
-O histórico de desenvolvimento não foi publicado porque as mensagens de commit trazem linhas de
-coautoria acrescentadas automaticamente por ferramentas de inteligência artificial usadas no
-desenvolvimento. O autor optou por não publicar essas atribuições automáticas. O apoio dessas
-ferramentas segue declarado nos documentos em que ocorreu, sem alteração; por exemplo, em
-`avaliacao/ragas/PROTOCOLO_RAGAS_TCC2.md` e em
+Os commits podem ser consultados diretamente, por exemplo em
+https://github.com/allanfirmino21/FundIA-TCC2/commit/269f3f1. Para conferência offline, a
+release [`v1.0.1`](https://github.com/allanfirmino21/FundIA-TCC2/releases/tag/v1.0.1) traz um
+`git bundle` só com os dois ramos e o seu SHA-256:
+
+```
+sha256sum -c FundIA-TCC2_historico_desenvolvimento_2026-12-01.bundle.sha256
+git bundle verify FundIA-TCC2_historico_desenvolvimento_2026-12-01.bundle
+git clone FundIA-TCC2_historico_desenvolvimento_2026-12-01.bundle historico
+```
+
+O histórico foi publicado sem reescrita: mensagens, datas, autoria e hashes são os originais.
+Até 01/12/2026 ele ficou fora do repositório porque 48 das 49 mensagens de commit trazem linhas
+de coautoria (`Co-Authored-By`) acrescentadas automaticamente pela ferramenta de inteligência
+artificial usada no desenvolvimento (Claude, da Anthropic, no Claude Code). Essas linhas foram
+mantidas como estavam. O apoio dessa ferramenta também está registrado nos documentos em que
+ocorreu, sem alteração; por exemplo, em `avaliacao/ragas/PROTOCOLO_RAGAS_TCC2.md`,
+`avaliacao/ragas/avaliacao_tcc2/comportamento/CONVENCOES_ANOTACAO_COMPORTAMENTO.md` e
 `avaliacao/ragas/avaliacao_tcc2/revisao_gabaritos/REVISAO_HUMANA_GABARITOS.md`.
 
 **Os commits citados no TCC, neste repositório e nos artefatos** (identificadores como `f41137d`
-ou `777b256`) pertencem ao histórico privado e **não estão disponíveis aqui**. Os artefatos
-congelados continuam citando esses identificadores, porque alterá-los invalidaria os SHA-256
-registrados. A seção 4 dá a correspondência de cada um.
+ou `777b256`) pertencem a esse histórico e podem ser resolvidos nos ramos acima. Os artefatos
+congelados continuam citando esses identificadores. A seção 4 dá a correspondência de cada um.
 
-## 2. O que pode ser conferido neste repositório
+## 2. O que pode ser conferido
 
 | Relação | Como conferir |
 |---|---|
-| A árvore do primeiro commit público (`d69e583`) é idêntica, byte a byte, à do último commit do histórico privado (`29aa6b1`) | `git rev-parse d69e583^{tree}` deve imprimir `21306229abad686b2fe526fc0de1939b0e8e4657` |
+| A árvore do primeiro commit público (`d69e583`) é idêntica, byte a byte, à do último commit do histórico de desenvolvimento (`29aa6b1`) | `git rev-parse d69e583^{tree} origin/historico-desenvolvimento^{tree}` deve imprimir duas vezes `21306229abad686b2fe526fc0de1939b0e8e4657` |
+| Os commits citados existem no histórico, com mensagem, data e autoria | `git fetch origin historico-desenvolvimento historico-emenda-2-coleta-por-empresa` e `git show <commit>` |
 | Cada pasta de `estados_avaliados/` é o diretório `modulos/` do commit indicado | O hash de árvore do Git da pasta deve coincidir com a coluna "Árvore de `modulos/`" da seção 4 |
 | O `modulos/` da raiz é o código de `777b256` a `29aa6b1` | Hash de árvore `ed0f5af5b126287861a11d17cc9e56f79545f37c` |
 | Os artefatos das avaliações não foram alterados | SHA-256 registrados nos manifestos e em `verificacao/ragas_congelados_d78d5a5.sha256` |
 | Os resumos e as análises decorrem dos artefatos | Recálculo pelos scripts originais, sem alterá-los |
 
-`python verificar_distribuicao.py` faz todas essas conferências sem rede, sem chave de API e
-sem o Git. Só a primeira linha da tabela usa o Git.
+`python verificar_distribuicao.py` faz as conferências de conteúdo sem rede e sem chave de API.
+Só a árvore de `d69e583` é conferida com o Git. As conferências que envolvem os ramos de
+histórico (primeira linha, para `historico-desenvolvimento`, e segunda linha) exigem buscá-los
+ou usar o bundle da release `v1.0.1`.
 
 O hash de árvore do Git depende apenas dos nomes e do conteúdo dos arquivos, não das mensagens de
-commit. Por isso a correspondência de conteúdo pode ser conferida aqui. Os identificadores de
-commit, as datas e os títulos da seção 4 são registro do autor, extraído do histórico privado em
-22/11/2026, e não podem ser conferidos sem ele.
+commit. Por isso a correspondência de conteúdo pode ser conferida mesmo sem o histórico. Com os
+ramos de histórico, também os identificadores de commit, as datas e os títulos da seção 4 podem
+ser conferidos.
 
 ## 3. Correspondência entre as avaliações e o código
 
 O código do sistema fora de `modulos/` (`api.py`, `app.py`, `config.py` e `frontend/`) não mudou
 ao longo do histórico, por isso cada estado é representado apenas pelo seu `modulos/`. O script
 `avaliacao/experimento_flash_pro.py` é o da coleta (`75dbfc4`) e não mudou depois dela; a versão
-anterior, usada no piloto (`58e88f5`), não está incluída.
+anterior, usada no piloto (`58e88f5`), não está no `main`, mas está no ramo
+`historico-desenvolvimento`.
 
-| Avaliação (Quadro [m3] do TCC) | Commits do histórico privado | Código nesta distribuição |
+| Avaliação (Quadro [m3] do TCC) | Commits do histórico de desenvolvimento | Código no `main` |
 |---|---|---|
 | Demonstração do fluxo (4.1) | `1a08d00`, versão do TCC 1 | `estados_avaliados/1a08d00/modulos/` |
 | Comparação Flash × Pro (4.4) | pré-registro `6a9fee9`; piloto `58e88f5`; coleta `75dbfc4` | `estados_avaliados/1a08d00/modulos/` (pré-registro) e `estados_avaliados/75dbfc4/modulos/` (piloto e coleta) |
@@ -62,28 +79,46 @@ anterior, usada no piloto (`58e88f5`), não está incluída.
 | Validação manual, segunda rodada (4.2) | `e4d96e1` | `estados_avaliados/e4d96e1/modulos/` |
 | Validação manual, terceira rodada (4.2) | `c5f4464` com alterações depois registradas em `269f3f1` | `estados_avaliados/269f3f1/modulos/` |
 | Respostas diretas, protocolo RAGAS (4.5) | sistema em `777b256`; instrumentos e artefatos de `b17ea73` a `9da5536` | `modulos/` |
-| Execução exploratória (4.2.5) | `8bf3994` | `modulos/` |
+| Execução exploratória (4.2.2) | `8bf3994` | `modulos/` |
 | Demonstração funcional da aplicação web | `f41137d`, versão documentada no TCC | `modulos/` |
 
-**Limites desta correspondência:**
-- **Rodada inicial da WEGE3:** incluiu alterações não versionadas e não pode ser reconstituída
-  nem pelo histórico privado.
-- **Terceira rodada:** a equivalência com `269f3f1` foi conferida no histórico privado. O SHA-256
-  das alterações, registrado em `execucao.json`, coincide com o da diferença entre `c5f4464` e
-  `269f3f1` nos arquivos alterados.
-- **Seis estados intermediários de `modulos/` não foram incluídos.** São etapas de correção que
-  nenhuma avaliação usou como estado de execução (seção 4, "não incluído").
-- **Ramo auxiliar `a83a78c`** (28/09/2026, "Registrar emenda operacional da coleta RAGAS"): está
-  fora da linha principal e é citado no relatório de fechamento da coleta e em dois testes.
+**Terceira rodada.** A equivalência com `269f3f1` pode ser conferida com o histórico publicado:
+o SHA-256 das alterações registrado em `execucao.json` (`83eac381…`) coincide com o de
+`git diff c5f4464 269f3f1` nos quatro arquivos alterados, e os dois testes novos ainda não
+versionados naquela execução coincidem com os de `269f3f1`.
 
-O primeiro commit do histórico privado (`1a08d00`) tem a árvore
+**Estados de código que não podem ser recuperados integralmente.** A publicação do histórico
+não os torna reproduzíveis, porque as alterações nunca foram versionadas:
+1. **Rodada inicial da WEGE3:** `75dbfc4` com alterações não versionadas em `modulos/cvm.py`,
+   `modulos/metricas.py` e `modulos/orquestrador.py`, sem diff nem hash das alterações.
+2. **Execuções intermediárias** `*_v1_pos_cd_conta` (WEGE3, `657a225`) e `*_v1_pos_prompt2`
+   (`870542e`): commits com alterações não versionadas, sem hash. As alterações de
+   `_pos_prompt2` foram versionadas depois em `cea3018` e `0b05768`, sem hash que confirme a
+   identidade.
+3. **Primeira tentativa da decomposição** (`*_v1_pos_decomposicao`): `c5f4464` com alterações
+   cujo SHA-256 (`d46a891d…`) está registrado, mas cujo texto nunca foi versionado.
+
+**Limitação de outra natureza: a instrução da demonstração do TCC 1.** Ela foi transcrita no
+TCC 1 sem acentos, o que impede comparar o seu hash com o da versão 1 da instrução, embora o
+conteúdo coincida. Não se trata de estado de código perdido.
+
+**Outros limites:**
+- **Seis estados intermediários de `modulos/` não têm pasta em `estados_avaliados/`.** São
+  etapas de correção que nenhuma avaliação usou como estado de execução (seção 4, "não
+  incluído"); o código delas está nos commits do ramo `historico-desenvolvimento`.
+- **Ramo auxiliar `a83a78c`** (28/09/2026, "Registrar emenda operacional da coleta RAGAS"): está
+  fora da linha principal, publicado como `historico-emenda-2-coleta-por-empresa`, e é citado
+  no relatório de fechamento da coleta e em dois testes.
+
+O primeiro commit do histórico de desenvolvimento (`1a08d00`) tem a árvore
 `e42f2c1c51776fa535bd232e8672b30aa493fb4f`, a mesma do commit `7f19e7f` do repositório público
 [allanfirmino21/TCC-1](https://github.com/allanfirmino21/TCC-1), que pode ser conferido lá.
 
-## 4. Commits do histórico privado
+## 4. Commits do histórico de desenvolvimento
 
-Títulos das mensagens como registrados, sem o corpo nem as linhas de coautoria. Árvores
-abreviadas em 12 caracteres.
+Títulos das mensagens como registrados; o corpo completo das mensagens, com as linhas de
+coautoria, está nos commits do ramo `historico-desenvolvimento`. Árvores abreviadas em 12
+caracteres.
 
 | # | Commit | Data | Título da mensagem | Árvore raiz | Árvore de `modulos/` | Código na distribuição |
 |---|---|---|---|---|---|---|

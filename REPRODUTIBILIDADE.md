@@ -5,9 +5,11 @@ e procedimentos usados e aos artefatos preservados. Ele segue o Quadro [m3] do t
 ("Versões do sistema usadas em cada avaliação").
 
 **Commits citados.** Os identificadores de commit deste guia (como `75dbfc4`) pertencem ao
-histórico de desenvolvimento, que é privado e não está nesta distribuição pública. O código de
-cada estado avaliado está em `estados_avaliados/` (tabela ao fim da seção 2). A correspondência
-completa e os meios de conferência estão em `PROVENIENCIA.md`.
+histórico de desenvolvimento, publicado desde 01/12/2026 nos ramos `historico-desenvolvimento` e
+`historico-emenda-2-coleta-por-empresa` deste repositório e no bundle da release `v1.0.1`; o
+`main` não os contém. O código de cada estado avaliado também está em `estados_avaliados/`
+(tabela ao fim da seção 2). A correspondência completa e os meios de conferência estão em
+`PROVENIENCIA.md`.
 
 ## 1. Princípios
 
@@ -39,7 +41,7 @@ completa e os meios de conferência estão em `PROVENIENCIA.md`.
 | Validação manual, segunda rodada (4.2) | `e4d96e1`; versão 2 da instrução | 2.0 | Gemini 2.5 Flash | idem | idem | `avaliacao/validacao_manual/*_v1_final/`; `avaliacao/validacao_manual/RELATORIO_validacao_manual_final.md` |
 | Validação manual, terceira rodada (4.2) | `c5f4464`, com alterações não versionadas depois registradas no commit `269f3f1`; versão 3 da instrução | 2.0 | Gemini 2.5 Flash | idem | idem | `avaliacao/validacao_manual/*_v1_pos_decomposicao_v2/`; `avaliacao/validacao_manual/RELATORIO_correcao_causalidade.md` |
 | Respostas diretas, protocolo RAGAS (4.5) | Sistema em `777b256`; executor da coleta em `fb13ba8`; protocolo pré-registrado em `b17ea73`; conjunto de avaliação congelado em `a3f424f` | não se aplica | Gemini 2.5 Flash na resposta e como juiz | ITR de 30/06/2026, versão mais recente de cada companhia | `avaliacao/ragas/coletar_respostas_tcc2.py`; `avaliacao/ragas/avaliar_respostas_tcc2.py`; `avaliacao/ragas/exatidao.py`; `avaliacao/ragas/comportamento.py` | `avaliacao/ragas/dataset_tcc2.json`; `avaliacao/ragas/coleta_tcc2/`; `avaliacao/ragas/avaliacao_tcc2/` |
-| Execução exploratória (4.2.5) | `8bf3994` | 2.0 | Gemini 2.5 Flash | ITR de 30/06/2026, versão 1 | Execução avulsa, fora de protocolo | `avaliacao/execucao_exploratoria_2026-10-18/` |
+| Execução exploratória (4.2.2) | `8bf3994` | 2.0 | Gemini 2.5 Flash | ITR de 30/06/2026, versão 1 | Execução avulsa, fora de protocolo | `avaliacao/execucao_exploratoria_2026-10-18/` |
 | Demonstração funcional da aplicação web (3.1.5 e 4.1) | `f41137d`, sem alteração de código | 2.0 | Gemini 2.5 Flash | ITR de 30/09/2026 da WEGE3, versão 1 (o mais recente na data) | `api.py` e `frontend/`; capturas por `capturar_telas.py` | `avaliacao/demonstracao_web_2026-11-11/` |
 
 **Versões da instrução de redação** (`PROMPT_NARRATIVA`, em `modulos/prompt2.py`)
@@ -99,9 +101,11 @@ do documento entregue à CVM não foi registrada, e a reexecução não reproduz
 - `*_v1_pos_decomposicao` (`c5f4464`, primeira tentativa da correção causal, cujo texto não está
   no histórico de desenvolvimento).
 
-Essas execuções combinaram um commit com alterações não versionadas e não podem ser reconstituídas.
-O estado de base de `657a225` é o de `estados_avaliados/183e69f/modulos/`; o de `870542e` não está
-em `estados_avaliados/`.
+Essas execuções combinaram um commit com alterações não versionadas e não podem ser reconstituídas,
+nem com o histórico publicado. O estado de base de `657a225` é o de
+`estados_avaliados/183e69f/modulos/`; o de `870542e` não está em `estados_avaliados/`, mas está
+no ramo `historico-desenvolvimento`. A lista completa dos estados não recuperáveis, separada da
+limitação de hash da instrução do TCC 1, está em `PROVENIENCIA.md`, seção 3.
 
 **Reprodutibilidade:**
 - As execuções chamaram `modulos.orquestrador.analisar` com período e versão explícitos. O script
@@ -110,8 +114,8 @@ em `estados_avaliados/`.
   código de cada rodada em `estados_avaliados/`; a narrativa, não.
 - O estado exato da rodada inicial da WEGE3 inclui alterações não versionadas e não pode ser
   reconstituído, nem pelo histórico de desenvolvimento.
-- O da terceira rodada corresponde a `estados_avaliados/269f3f1/modulos/`. A equivalência foi
-  conferida no histórico de desenvolvimento: o SHA-256 das alterações registrado em
+- O da terceira rodada corresponde a `estados_avaliados/269f3f1/modulos/`. A equivalência pode
+  ser conferida com o histórico publicado: o SHA-256 das alterações registrado em
   `execucao.json` coincide com o de `git diff c5f4464 269f3f1` nos arquivos alterados.
 
 ### 3.4 Respostas diretas (RAGAS)
@@ -177,6 +181,37 @@ atual. Não é experimento nem validação.
 - em `capturas_originais/`: as sete capturas de tela, a trilha exportada em CSV, o texto da página
   e a trilha lida da tela.
 
+### 3.7 Análises retrospectivas
+
+Duas análises feitas em 26/11/2026 sobre artefatos congelados, depois de conhecidos os
+resultados, estão em `analises_retrospectivas/` desde 01/12/2026:
+- **reauditoria contrafactual A1:** reaudita as seis narrativas congeladas da segunda e da
+  terceira rodadas com uma cópia do auditor 2.0 alterada só no léxico do nome da conta de imposto.
+  É análise exploratória sobre casos conhecidos; a alteração não foi incorporada ao FundIA e não
+  corresponde a nenhuma versão futura do auditor;
+- **contagem das justificativas das recusas:** aplica um critério descritivo às respostas
+  congeladas da avaliação RAGAS.
+
+Nenhuma das duas chama API. Os originais estão preservados byte a byte, com o manifesto; as
+instruções de reprodução estão em `analises_retrospectivas/PUBLICACAO.md`.
+
+### 3.8 Histórico de desenvolvimento
+
+Para conferir os commits citados:
+
+```
+git fetch origin historico-desenvolvimento historico-emenda-2-coleta-por-empresa
+git rev-parse d69e583^{tree} origin/historico-desenvolvimento^{tree}
+git show --stat 269f3f1
+git diff c5f4464 269f3f1 -- modulos/metricas.py modulos/prompt2.py \
+    tests/test_cd_conta.py tests/test_demonstracoes_resumidas.py | sha256sum
+```
+
+As duas árvores devem ser `21306229abad686b2fe526fc0de1939b0e8e4657`, e o último comando deve
+imprimir o SHA-256 registrado em `execucao.json` da terceira rodada (`83eac381…`). Sem acesso
+ao GitHub, o bundle da release `v1.0.1` permite as mesmas conferências (`PROVENIENCIA.md`,
+seção 1).
+
 ## 4. Verificações que não exigem rede nem chave
 
 `python verificar_distribuicao.py` reúne as conferências abaixo, exceto os testes unitários, e
@@ -184,7 +219,10 @@ não grava arquivos. Com `--rapido`, omite o teste de falso positivo do auditor.
 
 Em 22/11/2026, todas foram executadas nesta distribuição, sem chave de API no ambiente e sem
 acesso à rede pelos scripts. A mesma bateria tinha sido executada em 21/11/2026 num clone limpo
-do histórico de desenvolvimento, com os mesmos resultados.
+do histórico de desenvolvimento, com os mesmos resultados. Em 01/12/2026, na preparação da
+`v1.0.1`, ela foi repetida com os mesmos resultados (395 testes sem falhas, 6 pulados; 18/18
+conferências do verificador), e as duas análises de `analises_retrospectivas/` reproduziram os
+resultados esperados (seção 3.7).
 
 | Verificação | Comando | Resultado em 22/11/2026 |
 |---|---|---|

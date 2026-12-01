@@ -18,3 +18,6 @@ avaliacao/execucao_exploratoria_2026-10-18/** -text
 # calcula as árvores e os SHA-256 sobre os bytes exatos da cópia de trabalho.
 estados_avaliados/** -text
 verificacao/**       -text
+# Análises retrospectivas publicadas em 01/12/2026: o MANIFESTO registra os SHA-256
+# dos bytes originais (a cópia do auditor tem CRLF).
+analises_retrospectivas/** -text

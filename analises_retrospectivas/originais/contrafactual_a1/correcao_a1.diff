@@ -1,0 +1,4 @@
+175c175
+<     ("tributos_sobre_lucro", r"imposto de renda|tributos sobre o lucro"),
+---
+>     ("tributos_sobre_lucro", r"imposto de renda(?: e contribuição social)?(?: sobre o lucro)?|tributos sobre o lucro"),  # A1 (contrafactual)
