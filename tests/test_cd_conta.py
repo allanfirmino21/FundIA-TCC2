@@ -26,7 +26,7 @@ sys.path.insert(0, RAIZ)
 from modulos import metricas  # noqa: E402
 from modulos.auditoria import auditar_narrativa  # noqa: E402
 from modulos.extracao import extrair_documento  # noqa: E402
-from modulos.metricas import calcular_metricas, formatar_moeda  # noqa: E402
+from modulos.metricas import calcular_metricas, formatacao_legada, formatar_moeda  # noqa: E402
 
 FIXTURES   = os.path.join(RAIZ, "tests", "fixtures")
 VALIDACAO  = os.path.join(RAIZ, "avaliacao", "validacao_manual")
@@ -241,13 +241,15 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
     def test_bbas3_e_zamp3_metricas_identicas_as_da_validacao(self):
         for t in ("BBAS3", "ZAMP3"):
             with self.subTest(ticker=t):
-                novo = _preexistentes(calcular_metricas(extrair_documento(_fixture(t))))
+                with formatacao_legada():          # cadeias como gravadas em 2026
+                    novo = _preexistentes(calcular_metricas(extrair_documento(_fixture(t))))
                 self.assertEqual(_sem_correcao_de_captacao(t, novo),
                                  _dados_congelados(t)["dados_extraidos"])
 
     def test_wege3_muda_so_a_liquidez_e_derivados(self):
         antes = _dados_congelados("WEGE3")["dados_extraidos"]
-        depois = _preexistentes(calcular_metricas(extrair_documento(_fixture("WEGE3"))))
+        with formatacao_legada():                  # cadeias como gravadas em 2026
+            depois = _preexistentes(calcular_metricas(extrair_documento(_fixture("WEGE3"))))
 
         e_antes, e_depois = antes.pop("endividamento"), depois.pop("endividamento")
         self.assertEqual(depois, antes, "métricas fora do endividamento mudaram")
@@ -266,7 +268,8 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
         # exceto a correção de captação do BBAS3, que também vale para ele
         for t in TICKERS:
             with self.subTest(ticker=t):
-                antigo = _preexistentes(calcular_metricas(extrair_documento(_congelado(t))))
+                with formatacao_legada():          # cadeias como gravadas em 2026
+                    antigo = _preexistentes(calcular_metricas(extrair_documento(_congelado(t))))
                 self.assertEqual(_sem_correcao_de_captacao(t, antigo),
                                  _dados_congelados(t)["dados_extraidos"])
         self.assertEqual(_dados_congelados("WEGE3")["dados_extraidos"]
@@ -288,7 +291,7 @@ class TestRegressaoDocumentosReais(unittest.TestCase):
                 a = _dados_congelados(t)
                 novo = auditar_narrativa(a["secoes"],
                                          extrair_documento(_fixture(t)),
-                                         a["dados_extraidos"])
+                                         a["dados_extraidos"], versao="2.0")
                 self.assertEqual(
                     [{k: v[k] for k in chaves} for v in _json(novo)["verificacoes"]],
                     [{k: v[k] for k in chaves} for v in a["auditoria"]["verificacoes"]])

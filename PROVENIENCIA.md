@@ -49,7 +49,8 @@ congelados continuam citando esses identificadores. A seção 4 dá a correspond
 | A árvore do primeiro commit público (`d69e583`) é idêntica, byte a byte, à do último commit do histórico de desenvolvimento (`29aa6b1`) | `git rev-parse d69e583^{tree} origin/historico-desenvolvimento^{tree}` deve imprimir duas vezes `21306229abad686b2fe526fc0de1939b0e8e4657` |
 | Os commits citados existem no histórico, com mensagem, data e autoria | `git fetch origin historico-desenvolvimento historico-emenda-2-coleta-por-empresa` e `git show <commit>` |
 | Cada pasta de `estados_avaliados/` é o diretório `modulos/` do commit indicado | O hash de árvore do Git da pasta deve coincidir com a coluna "Árvore de `modulos/`" da seção 4 |
-| O `modulos/` da raiz é o código de `777b256` a `29aa6b1` | Hash de árvore `ed0f5af5b126287861a11d17cc9e56f79545f37c` |
+| O código de `777b256` a `29aa6b1` é o `modulos/` da raiz até a `v1.0.1` e está em `estados_avaliados/777b256/modulos/` desde a `v1.1.0` | Hash de árvore `ed0f5af5b126287861a11d17cc9e56f79545f37c` |
+| O `modulos/` da raiz, desde a `v1.1.0`, traz o auditor 2.1 e a concordância em `formatar_moeda`, posteriores às avaliações | Hash de árvore `3563b870e3e4b6031ecdce561e833658ee692b9d` |
 | Os artefatos das avaliações não foram alterados | SHA-256 registrados nos manifestos e em `verificacao/ragas_congelados_d78d5a5.sha256` |
 | Os resumos e as análises decorrem dos artefatos | Recálculo pelos scripts originais, sem alterá-los |
 
@@ -71,16 +72,17 @@ ao longo do histórico, por isso cada estado é representado apenas pelo seu `mo
 anterior, usada no piloto (`58e88f5`), não está no `main`, mas está no ramo
 `historico-desenvolvimento`.
 
-| Avaliação (Quadro [m3] do TCC) | Commits do histórico de desenvolvimento | Código no `main` |
+| Avaliação (Quadro D.1 do TCC) | Commits do histórico de desenvolvimento | Código no `main` |
 |---|---|---|
 | Demonstração do fluxo (4.1) | `1a08d00`, versão do TCC 1 | `estados_avaliados/1a08d00/modulos/` |
 | Comparação Flash × Pro (4.4) | pré-registro `6a9fee9`; piloto `58e88f5`; coleta `75dbfc4` | `estados_avaliados/1a08d00/modulos/` (pré-registro) e `estados_avaliados/75dbfc4/modulos/` (piloto e coleta) |
 | Validação manual, rodada inicial (4.2) | WEGE3: `75dbfc4` com alterações não versionadas; BBAS3: `183e69f`; ZAMP3: `504ce6d` | WEGE3: só o estado de base, `estados_avaliados/75dbfc4/modulos/`; BBAS3 e ZAMP3: `estados_avaliados/183e69f/modulos/` |
 | Validação manual, segunda rodada (4.2) | `e4d96e1` | `estados_avaliados/e4d96e1/modulos/` |
 | Validação manual, terceira rodada (4.2) | `c5f4464` com alterações depois registradas em `269f3f1` | `estados_avaliados/269f3f1/modulos/` |
-| Respostas diretas, protocolo RAGAS (4.5) | sistema em `777b256`; instrumentos e artefatos de `b17ea73` a `9da5536` | `modulos/` |
-| Execução exploratória (4.2.2) | `8bf3994` | `modulos/` |
-| Demonstração funcional da aplicação web | `f41137d`, versão documentada no TCC | `modulos/` |
+| Respostas diretas, protocolo RAGAS (4.5) | sistema em `777b256`; instrumentos e artefatos de `b17ea73` a `9da5536` | `estados_avaliados/777b256/modulos/` (até a `v1.0.1`, `modulos/`) |
+| Execução exploratória (4.2.2) | `8bf3994` | `estados_avaliados/777b256/modulos/` (até a `v1.0.1`, `modulos/`) |
+| Demonstração funcional da aplicação web | `f41137d`, versão documentada no TCC | `estados_avaliados/777b256/modulos/` (até a `v1.0.1`, `modulos/`) |
+| Avaliação exploratória do auditor 2.1 (4.3), posterior | não pertence ao histórico de desenvolvimento publicado; código na `v1.1.0` | `modulos/` |
 
 **Terceira rodada.** A equivalência com `269f3f1` pode ser conferida com o histórico publicado:
 o SHA-256 das alterações registrado em `execucao.json` (`83eac381…`) coincide com o de
@@ -171,4 +173,7 @@ caracteres.
 | 47 | `1039049` | 2026-11-20 | Versionar evidencia da demonstracao web do FundIA (11/11/2026) | `e8552df241f0` | `ed0f5af5b126` | `modulos/` |
 | 48 | `29aa6b1` | 2026-11-22 | Registrar no guia de reprodutibilidade as verificacoes do clone limpo | `21306229abad` | `ed0f5af5b126` | `modulos/` |
 
-Na coluna "Código na distribuição", `modulos/` indica o diretório da raiz deste repositório.
+Na coluna "Código na distribuição", `modulos/` indica o diretório da raiz deste repositório até
+a `v1.0.1`; desde a `v1.1.0`, esse código está em `estados_avaliados/777b256/modulos/`, e o
+`modulos/` da raiz traz o auditor 2.1. As alterações da `v1.1.0` foram feitas depois da
+publicação do histórico e não constam dos ramos `historico-*`, que não foram alterados.

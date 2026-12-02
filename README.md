@@ -28,6 +28,15 @@ linhas de coautoria acrescentadas pela ferramenta de inteligência artificial us
 desenvolvimento, mantidas sem alteração. A correspondência, os meios de conferência e os
 registros desse apoio estão em [PROVENIENCIA.md](PROVENIENCIA.md).
 
+**Versões.** A [`v1.0.0`](https://github.com/allanfirmino21/FundIA-TCC2/releases/tag/v1.0.0)
+identifica o código e os resultados experimentais do TCC 2; a
+[`v1.0.1`](https://github.com/allanfirmino21/FundIA-TCC2/releases/tag/v1.0.1) acrescenta o histórico
+de desenvolvimento e as análises retrospectivas, sem alteração funcional; a [`v1.1.0`](https://github.com/allanfirmino21/FundIA-TCC2/releases/tag/v1.1.0)
+acrescenta o auditor 2.1, a concordância na formatação monetária e o painel de auditoria por
+classe, feitos depois das avaliações e avaliados de forma exploratória em
+[`avaliacao/reauditoria_auditor_21_2026-12-02/`](avaliacao/reauditoria_auditor_21_2026-12-02/REGISTRO.md).
+Os resultados experimentais do TCC 2 continuam sendo os das versões 1.0 e 2.0 do auditor.
+
 > O FundIA é um protótipo acadêmico. A análise gerada não constitui recomendação de investimento
 > e não substitui a leitura do documento entregue à CVM.
 
@@ -59,16 +68,20 @@ O fluxo tem oito etapas, executadas por `modulos/orquestrador.py`:
 | 6. Recuperação em dois canais | `recuperacao.py` | Canal narrativo (só o cabeçalho, no caso dos documentos estruturados) e canal numérico (até três tabelas) |
 | 7a. Cálculo determinístico | `metricas.py` | Indicadores e decomposição do resultado, sem modelo de linguagem |
 | 7b. Redação da narrativa | `prompt2.py` | Gemini 2.5 Flash, temperatura 0,3, sete seções |
-| 8. Auditoria dos números citados | `auditoria.py` | Veredito (`CONFERE`, `DIVERGENTE`, `NAO_ENCONTRADO` ou `IGNORADO`) e proveniência de cada valor |
+| 8. Auditoria dos números citados | `auditoria.py` | Veredito (`CONFERE`, `DIVERGENTE`, `NAO_ENCONTRADO` ou `IGNORADO`), classe de severidade (versão 2.1) e proveniência de cada valor |
 
 Três pontos de projeto merecem destaque:
 - **Separação entre cálculo e redação.** A redação recebe as métricas calculadas e o cabeçalho do
   documento. O canal numérico da recuperação não é enviado à redação; ele serve às respostas
   diretas avaliadas pelo protocolo RAGAS.
-- **Duas versões do auditor.** A versão 1.0 confere existência na fonte, sinal e direção. A
-  versão 2.0, padrão atual, verifica também se o valor monetário com rótulo reconhecido foi
-  associado ao conceito certo. Nenhuma das duas verifica interpretações, relações causais ou
-  afirmações sem número.
+- **Três versões do auditor.** A versão 1.0 confere existência na fonte, sinal e direção. A
+  versão 2.0, usada nas avaliações do TCC 2, verifica também se o valor monetário com rótulo
+  reconhecido foi associado ao conceito certo. A versão 2.1, padrão desde a `v1.1.0` e avaliada
+  só de forma exploratória, corrige quatro padrões de falso alarme da 2.0 e separa as
+  divergências objetivas dos itens "a verificar" (associações conceituais duvidosas, que não
+  contam como conformes). As versões anteriores são reproduzíveis por
+  `auditar_narrativa(..., versao="1.0" | "2.0")`. Nenhuma verifica interpretações, relações
+  causais ou afirmações sem número.
 - **Caminho legado.** Quando o cálculo em código não encontra uma demonstração do resultado
   utilizável, o sistema recorre à extração pelo modelo (`prompt1.py`). As narrativas avaliadas no
   TCC 2 não usaram esse caminho.
@@ -153,8 +166,9 @@ auditoria = resultado["analise"]["auditoria"]
 python -m unittest discover -s tests
 ```
 
-A suíte tem 395 testes, cobrindo métricas, auditoria, recuperação, seleção de período e versão,
-regras da instrução de redação e os instrumentos da avaliação RAGAS. Ela usa dados sintéticos e
+A suíte tem 432 testes (na `v1.1.0`: 424 aprovados, 6 pulados e 2 com falha esperada, que
+registram duas limitações aceitas do auditor 2.1), cobrindo métricas, auditoria, recuperação,
+seleção de período e versão, regras da instrução de redação e os instrumentos da avaliação RAGAS. Ela usa dados sintéticos e
 fixtures em `tests/fixtures/` e não chama a API do Gemini. Alguns testes carregam o modelo de
 embeddings, que precisa estar disponível localmente ou ser baixado na primeira execução.
 
@@ -171,7 +185,13 @@ os resumos e as análises com os scripts originais. Os resultados estão em
 Duas análises retrospectivas citadas no TCC (a reauditoria contrafactual do auditor e a contagem
 das justificativas das recusas) estão em
 [`analises_retrospectivas/`](analises_retrospectivas/PUBLICACAO.md), com os originais, versões
-portáveis e instruções de reprodução, também sem rede e sem chave.
+portáveis e instruções de reprodução, também sem rede e sem chave. Na `v1.1.0`, a reauditoria
+contrafactual se reproduz com o invólucro de formatação histórica descrito em
+`analises_retrospectivas/PUBLICACAO.md`, ou no checkout da `v1.0.1`.
+
+A avaliação exploratória do auditor 2.1 está em
+[`avaliacao/reauditoria_auditor_21_2026-12-02/`](avaliacao/reauditoria_auditor_21_2026-12-02/REGISTRO.md),
+com scripts, resultados, respostas gravadas, capturas da interface e instruções de reprodução.
 
 ## Estrutura
 
@@ -182,7 +202,7 @@ frontend/                   interface React (Vite)
 tests/                      testes unitários e fixtures
 dados/ticker_map.csv        mapa ticker -> código CVM (os demais arquivos de dados/ são baixados)
 avaliacao/                  scripts, protocolos e artefatos das avaliações
-estados_avaliados/          modulos/ nos estados de código usados nas avaliações
+estados_avaliados/          modulos/ nos estados de código usados nas avaliações (777b256/ desde a v1.1.0)
 verificacao/                manifesto SHA-256 usado pelo verificador
 analises_retrospectivas/    reauditoria contrafactual e contagem das justificativas (TCC 2)
 verificar_distribuicao.py   conferência dos artefatos, sem rede e sem chave
@@ -207,11 +227,16 @@ artefatos e o grau de reprodutibilidade:
 - avaliação das respostas diretas pelo protocolo RAGAS, com verificação de exatidão e anotação de
   comportamento;
 - execução exploratória;
-- demonstração funcional da aplicação web.
+- demonstração funcional da aplicação web;
+- avaliação exploratória posterior do auditor 2.1 (`v1.1.0`), sobre narrativas congeladas.
 
 O commit `f41137d` do histórico de desenvolvimento é a versão documentada no TCC 2. Nele, o
-código do sistema é idêntico ao do commit `777b256`, a última alteração de código (27/09/2026),
-e ao desta distribuição. Ele não é o commit de execução das avaliações.
+código do sistema é idêntico ao do commit `777b256`, a última alteração de código das
+avaliações (27/09/2026), e ao desta distribuição até a `v1.0.1`; desde a `v1.1.0`, esse código está
+em `estados_avaliados/777b256/modulos/`. Ele não é o commit de execução das avaliações.
+Protocolos que chamam o auditor pela versão padrão (por exemplo, `avaliacao/experimento_flash_pro.py`)
+devem ser reproduzidos no estado correspondente, ou com a versão do auditor fixada, e não com a
+versão padrão mais recente.
 
 Em resumo, nas condições examinadas, depois das correções, a leitura manual não encontrou número
 divergente da fonte nem atribuído à conta errada nas narrativas da segunda e da terceira rodadas
@@ -227,6 +252,9 @@ correção da análise.
 - O EBITDA é uma aproximação declarada e pode divergir do valor divulgado pela companhia.
 - O auditor não verifica o conceito de percentuais e razões, o período, a base contábil, a
   interpretação nem afirmações sem número.
+- A avaliação do auditor 2.1 é retrospectiva, sobre os casos que motivaram as correções, e não
+  estima o desempenho em narrativas inéditas; duas regras de classificação foram delimitadas
+  depois de observado o corpus.
 - A narrativa depende de um modelo proprietário e não determinístico; os modelos `gemini-2.5-*`
   podem deixar de estar disponíveis.
 - Nenhuma avaliação mediu se a análise é compreensível ou útil para o investidor.

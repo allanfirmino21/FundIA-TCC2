@@ -1,0 +1,3255 @@
+{
+ "procedimento": "reauditoria exploratória do auditor 2.1 sobre narrativas congeladas; não é validação independente; sem chamada a API e sem regeneração",
+ "executado_em_utc": "2026-12-02T18:05:52+00:00",
+ "python": "3.12.6",
+ "chamadas_api": 0,
+ "codigo_sha256": {
+  "auditoria.py": "8fb9ab7161e585a025da88ff8a7b3969a6329afb728711507284b4ef925fceb8",
+  "metricas.py": "7cd6dfc8538594c35f59f43b56f7aee7bc325a6eb360553ccc286a8a72b48fde",
+  "extracao.py": "29b0ca4bab74d37d06c81ede58c35fc0c97ec0657045db70a97a6a4be4bed1e7"
+ },
+ "insumos": {
+  "BBAS3_ITR_2026-06-30_v1": {
+   "resultado_analisar.json": "aa5bc47697cc4797a607ac384fa1c0c820d96b022edfc4b3e9eeea463bf4b53d",
+   "auditoria.json": "999c25e37f7b1b3b45c052e4f52b0af3198e2c8ee540467b64a0cc95f0d4a1db",
+   "documento": "5a38dc6e4e0ab4ad45d52dd48e4443f8a80b587c7508d5fa5abb92eb0976d63b"
+  },
+  "BBAS3_ITR_2026-06-30_v1_final": {
+   "resultado_analisar.json": "a61c5a7f2b029d523af56551152f32cecf77d2acc736ce219cc89746819ce1c5",
+   "auditoria.json": "3d474162855dc61ac85f2b5a5ae3b648645654f1827dc7ad62552ecd7db83408",
+   "documento": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "resultado_analisar.json": "3de1acf4b2dbd9e77453cd5f1d1a90d84cc606cc58af17cd4236dd16b029a8d4",
+   "auditoria.json": "0548a1417ad6b06f407056a774202beb4067b5df00296f84309343e3cfab1bdc",
+   "documento": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "resultado_analisar.json": "36c60292341c91d0f77388907969049c1535888a849c40656f216033d5cc2d28",
+   "auditoria.json": "1afb01486944bbfcef5a5088fae78f66165799872c450390c9d400d50d4becb4",
+   "documento": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_prompt2": {
+   "resultado_analisar.json": "f5d7da1bd43155c026b75f913d8654b859c40d4712d58c9f902112e72d5e48bf",
+   "auditoria.json": "bda6de6ca14bdd1fb620af7b3eb150a80d6f563b4dc8c94d0de8e792da44c46d",
+   "documento": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+  },
+  "WEGE3_ITR_2026-06-30_v1": {
+   "resultado_analisar.json": "64e66bf4da4faf2e35ac691f252a1205f7b9f7cae2fe279d288889bce6c27af9",
+   "auditoria.json": "f0653540983536cf8b01feca5286f1dd40ba8edfbf20a0a55e494227339bd0bd",
+   "documento": "3afe4d4fce9644094c8fef9e5da35ae5d4389c647d894c1f71d23f56fc6d53f0"
+  },
+  "WEGE3_ITR_2026-06-30_v1_final": {
+   "resultado_analisar.json": "d989a077af0335435307c9ead64f0b72cfff55a14ca0c4b8fbda97cb7497a526",
+   "auditoria.json": "8312d43218d8b5a8ffbd33d2246a4c8d447a891ab534058de9b19643e4f8c800",
+   "documento": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": {
+   "resultado_analisar.json": "61147e196a71f6e04ff9b2e4c5f143de763453448adf558de0003cf131640990",
+   "auditoria.json": "0df8fda8fad4f5c5f2279b169321c0b0bc8d5d2643a6cc6e485916e82107ac28",
+   "documento": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "resultado_analisar.json": "d5441e1984e5c5df3cbcbcf0f37681af160deb4cca2d3dde191aa0d75b78e50b",
+   "auditoria.json": "9044ead349b7d7eb38c626c6f89eea69f19d22697c4352424e1fbc0cee2f74c3",
+   "documento": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "resultado_analisar.json": "3c630b4fdf522741bc7a11d6f7c0c778e894c4a9dfaa93bce24cbe81fc3dbb83",
+   "auditoria.json": "0f93c4b35b3cd6e997e842d67370f785c550ce94f1c5f5c509d4802d00df70fe",
+   "documento": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_prompt2": {
+   "resultado_analisar.json": "e81d41c7dcfe149b6399fad24dac0309a04c7a646a384e0d625f3c731fddaff9",
+   "auditoria.json": "c23d6f39f3384c4a77bd0ca9933c3ea9ba09490ce493f1121b30796e5df04470",
+   "documento": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+  },
+  "ZAMP3_ITR_2026-06-30_v1": {
+   "resultado_analisar.json": "0726ab9746dd6c7e86aaa873faae1c626033c57ba4694e43d2b5a5b1234cf280",
+   "auditoria.json": "93703898dd7199ea8234a041da2a148afaaa91efdd01e64ccecab9071984ea5c",
+   "documento": "666c2d05e720058af6bb7593948ed865830940962f29caeef95278ae64828fb8"
+  },
+  "ZAMP3_ITR_2026-06-30_v1_final": {
+   "resultado_analisar.json": "febfeecd29f9f2b831bfe6f8c09055946fa67fccb589658a4644c5b3e0d514df",
+   "auditoria.json": "525aad3493ea809c53c500b30f2c17ed0150521a007feedb4215fcec7fe276ed",
+   "documento": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "resultado_analisar.json": "30906ba5ecb8e792a3ab8f2b206aa1de5dc436345a0f0c0ba75485292baf6b75",
+   "auditoria.json": "0dc112d34ce07bec0ab2e26f13b04cf380649a310040fb80129bb43da8460f92",
+   "documento": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "resultado_analisar.json": "58d2f7d9d096e28ed65ed90a119e8934cd40ab4125ac4c044b13680e6db9801a",
+   "auditoria.json": "eea0cb25833fdf4b020e8300aaeb33c1f8b3fb6b21c7bd75d52e68edba3b160e",
+   "documento": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": {
+   "resultado_analisar.json": "a53c578553209d65c53b63594ff9fb85ce24641142f350b2e63b14066be56d6a",
+   "auditoria.json": "90fb707a777e2c7331808b6164fa7dd144e71ad591b34e9950fdcb382f245709",
+   "documento": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+  },
+  "exploratoria_2026-10-18/WEGE3": {
+   "resultado.json": "599b520090c1461dec9a1357a9bcda5b6bac5ac7fef8bf9a32d200dcfc7109f3",
+   "documento": "500d0c0d51df24cf9d0a166c24f3eea033b74a6eb63285cc4349036857bb8ba6"
+  },
+  "exploratoria_2026-10-18/BBAS3": {
+   "resultado.json": "ff28b9431bbca18e0758aa4afb70a90c0752742daec36d450e7152de57f16759",
+   "documento": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8"
+  },
+  "exploratoria_2026-10-18/ZAMP3": {
+   "resultado.json": "03fae2b61d6f9d5d0d27b400a7c8fae4a450793371479d15b8b1026df31a6a06",
+   "documento": "044d8ad11f532cc3f65127a798d06bd689aad50f20da38a0b42e80d0f3bcf983"
+  }
+ },
+ "reproducao_historica": {
+  "BBAS3_ITR_2026-06-30_v1": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "BBAS3_ITR_2026-06-30_v1_final": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_prompt2": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "WEGE3_ITR_2026-06-30_v1": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "WEGE3_ITR_2026-06-30_v1_final": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_prompt2": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "ZAMP3_ITR_2026-06-30_v1": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "ZAMP3_ITR_2026-06-30_v1_final": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": {
+   "versao": "1.0",
+   "chave_auditor_desconsiderada": true,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": true
+  },
+  "exploratoria_2026-10-18/WEGE3": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": null
+  },
+  "exploratoria_2026-10-18/BBAS3": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": null
+  },
+  "exploratoria_2026-10-18/ZAMP3": {
+   "versao": "2.0",
+   "chave_auditor_desconsiderada": false,
+   "vereditos": true,
+   "valores_numericos": true,
+   "campos_textuais": true,
+   "bytes": null
+  }
+ },
+ "comparacao_2_0_2_1": {
+  "BBAS3_ITR_2026-06-30_v1": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 30,
+    "conferem": 30,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 30,
+    "conferem": 30,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 30,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 30 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 0,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 5,
+    "nenhum": 12
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [],
+   "sinal_neutralizado": []
+  },
+  "BBAS3_ITR_2026-06-30_v1_final": {
+   "conjunto": "principal",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 44,
+    "conferem": 43,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 97.7
+   },
+   "resumo_2_1": {
+    "total_numeros": 44,
+    "conferem": 44,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 44,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 44 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 3,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 2,
+    "nenhum": 16
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 3,64 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "*   O Imposto de Renda e Contribuição Social sobre o Lucro diminuiu 40,5%, para R$ 3,64 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: demonstracoes_resumidas.resultado.valor_atual); o fato mais próximo de \"lucro_liquido\" é R$ 4,79 bilhões (métrica calculada: outros_destaques)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual",
+      "sinal_origem": "marcador",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 46,
+    "conferem": 45,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 97.8
+   },
+   "resumo_2_1": {
+    "total_numeros": 46,
+    "conferem": 46,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 46,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 46 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 3,
+    "variacao": 5,
+    "neutro_variacao": 0,
+    "marcador": 4,
+    "nenhum": 14
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 2,48 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "*   O Imposto de Renda e Contribuição Social sobre o Lucro reduziu o resultado em R$ 2,48 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "conjunto": "principal",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 48,
+    "conferem": 43,
+    "divergentes": 5,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 89.6
+   },
+   "resumo_2_1": {
+    "total_numeros": 48,
+    "conferem": 48,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 48,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 48 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 5,
+    "variacao": 8,
+    "neutro_variacao": 0,
+    "marcador": 4,
+    "nenhum": 14
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 2,48 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "registrou um lucro de R$ 6,36 bilhões no 1º semestre (6 meses acumulados) de 2026, encerrado em 30/06/2026, o que representa uma queda de 18,0% em comparação com o 1º semestre (6 meses acumulados) de 2025. Essa redução no lucro foi principalmente impulsionada pelo Imposto de Renda e Contribuição Social sobre o Lucro, que reduziu o resultado em R$ 2,48 bilhões, apesar do Resultado antes dos Tributos sobre o Lucro ter contribuído positivamente em R$ 1,08 bilhão.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 1,40 bilhão",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "A variação do lucro líquido, que diminuiu em R$ 1,40 bilhão, pode ser explicada da seguinte forma:",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "lucro_liquido",
+      "origem_fato": "métrica calculada: decomposicao_resultado.resultado.variacao_absoluta"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "lucro_liquido",
+      "origem_fato": "métrica calculada: decomposicao_resultado.resultado.variacao_absoluta",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 2,48 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "*   O Imposto de Renda e Contribuição Social sobre o Lucro reduziu o resultado em R$ 2,48 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 5,38 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "No geral, o Aumento (Redução) de Caixa e Equivalentes passou de negativo para positivo, registrando um aumento de R$ 5,38 bilhões no período, enquanto no ano anterior havia sido uma redução de R$ 18,23 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"caixa\", mas ele corresponde a \"variacao_caixa\" (métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual); o fato mais próximo de \"caixa\" é -R$ 5,45 bilhões (documento CVM: \"[6.01.02.12] Caixa pago em impostos sobre a renda\" (anterior) = -5.447.371 (R$ mil))",
+      "conceito_reivindicado": "caixa",
+      "conceito_do_fato": "variacao_caixa",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "variacao_caixa",
+      "conceito_do_fato": "variacao_caixa",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 18,23 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "No geral, o Aumento (Redução) de Caixa e Equivalentes passou de negativo para positivo, registrando um aumento de R$ 5,38 bilhões no período, enquanto no ano anterior havia sido uma redução de R$ 18,23 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"caixa\", mas ele corresponde a \"variacao_caixa\" (métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_anterior); o fato mais próximo de \"caixa\" é R$ 19,74 bilhões (documento CVM: \"[1.01.01] Caixa\" (anterior) = 19.737.849 (R$ mil))",
+      "conceito_reivindicado": "caixa",
+      "conceito_do_fato": "variacao_caixa",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_anterior"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "variacao_caixa",
+      "conceito_do_fato": "variacao_caixa",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_anterior",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "BBAS3_ITR_2026-06-30_v1_pos_prompt2": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 43,
+    "conferem": 43,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 43,
+    "conferem": 43,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 43,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 43 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 0,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 3,
+    "nenhum": 13
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [],
+   "sinal_neutralizado": []
+  },
+  "WEGE3_ITR_2026-06-30_v1": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 35,
+    "conferem": 35,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 35,
+    "conferem": 35,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 35,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 35 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 3,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 2,
+    "nenhum": 15
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [],
+   "sinal_neutralizado": []
+  },
+  "WEGE3_ITR_2026-06-30_v1_final": {
+   "conjunto": "principal",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 50,
+    "conferem": 49,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 98.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 50,
+    "conferem": 49,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 98.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 1,
+    "por_classe": {
+     "conforme": 49,
+     "nao_aplicavel": 1,
+     "verificar": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "49 de 50 valores conferem com a fonte",
+     "detalhe": "1 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 1,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 1,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 4,
+    "nenhum": 19
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 8,80 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "O dinheiro disponível da empresa, que inclui \"caixa e equivalentes\" e \"aplicações financeiras de curto prazo\" (liquidez total), somou R$ 8,80 bilhões em 30/06/2026. Esse valor é significativamente maior do que a dívida bruta da empresa, que foi de R$ 5,07 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"aplicacoes_financeiras\", mas ele corresponde a \"liquidez_total\" (métrica calculada: endividamento.liquidez_total); o fato mais próximo de \"aplicacoes_financeiras\" é R$ 5,48 bilhões (documento CVM: \"[1.01.01.02] Aplicações Financeiras\" = 5.477.045 (R$ mil))",
+      "conceito_reivindicado": "aplicacoes_financeiras",
+      "conceito_do_fato": "liquidez_total",
+      "origem_fato": "métrica calculada: endividamento.liquidez_total"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"aplicacoes_financeiras\", mas ele corresponde a \"liquidez_total\" (métrica calculada: endividamento.liquidez_total); o fato mais próximo de \"aplicacoes_financeiras\" é R$ 5,48 bilhões (documento CVM: \"[1.01.01.02] Aplicações Financeiras\" = 5.477.045 (R$ mil)); o rótulo entre parênteses (\"liquidez_total\") corresponde ao valor, e a associação precisa de leitura humana",
+      "conceito_reivindicado": "aplicacoes_financeiras",
+      "conceito_do_fato": "liquidez_total",
+      "origem_fato": "métrica calculada: endividamento.liquidez_total",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": "rotulo_entre_parenteses"
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 32,
+    "conferem": 31,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 96.9
+   },
+   "resumo_2_1": {
+    "total_numeros": 32,
+    "conferem": 31,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 96.9,
+    "divergencias_objetivas": 0,
+    "para_verificar": 1,
+    "por_classe": {
+     "conforme": 31,
+     "nao_aplicavel": 1,
+     "verificar": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "31 de 32 valores conferem com a fonte",
+     "detalhe": "1 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 1,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 1,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 2,
+    "nenhum": 15
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "O QUE FOI POSITIVO",
+     "trecho": "R$ 8,80 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "- A empresa mantém uma forte posição de caixa líquido, com R$ 8,80 bilhões em dinheiro disponível (caixa e aplicações financeiras de curto prazo), superando suas dívidas.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"divida_liquida\", mas ele corresponde a \"liquidez_total\" (métrica calculada: endividamento.liquidez_total); o fato mais próximo de \"divida_liquida\" é -R$ 3,73 bilhões (métrica calculada: endividamento.divida_liquida)",
+      "conceito_reivindicado": "divida_liquida",
+      "conceito_do_fato": "liquidez_total",
+      "origem_fato": "métrica calculada: endividamento.liquidez_total"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"divida_liquida\", mas ele corresponde a \"liquidez_total\" (métrica calculada: endividamento.liquidez_total); o fato mais próximo de \"divida_liquida\" é -R$ 3,73 bilhões (métrica calculada: endividamento.divida_liquida)",
+      "conceito_reivindicado": "divida_liquida",
+      "conceito_do_fato": "liquidez_total",
+      "origem_fato": "métrica calculada: endividamento.liquidez_total",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": "conceito_divergente"
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 36,
+    "conferem": 34,
+    "divergentes": 2,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 94.4
+   },
+   "resumo_2_1": {
+    "total_numeros": 36,
+    "conferem": 35,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 97.2,
+    "divergencias_objetivas": 0,
+    "para_verificar": 1,
+    "por_classe": {
+     "conforme": 35,
+     "verificar": 1,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "35 de 36 valores conferem com a fonte",
+     "detalhe": "1 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 1,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 2,
+    "variacao": 4,
+    "neutro_variacao": 0,
+    "marcador": 6,
+    "nenhum": 12
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 159,93 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "objetivo_para_verificar",
+     "frase": "Essa redução foi principalmente impactada pela diminuição do resultado antes do resultado financeiro e dos tributos, que reduziu o lucro em R$ 159,93 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "ebit",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"ebit\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é R$ 191,85 milhões (documento CVM: \"[3.11.02] Atribuído a Sócios Não Controladores\" (anterior) = 191.854 (R$ mil))",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "ebit",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": "conceito_divergente"
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 38,11 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "*   O Imposto de Renda e Contribuição Social sobre o Lucro aumentou o resultado em R$ 38,11 milhões (ou seja, a despesa com impostos foi menor).",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "conjunto": "principal",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 50,
+    "conferem": 43,
+    "divergentes": 7,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 86.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 50,
+    "conferem": 49,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 98.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 1,
+    "por_classe": {
+     "conforme": 49,
+     "verificar": 1,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "49 de 50 valores conferem com a fonte",
+     "detalhe": "1 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 1
+   },
+   "sinal_origem_2_1": {
+    "explicito": 1,
+    "variacao": 6,
+    "neutro_variacao": 2,
+    "marcador": 8,
+    "nenhum": 20
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 18,22 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "(WEGE3) apresentou um lucro de R$ 3,23 bilhões no 1º semestre (6 meses acumulados) de 2026, encerrado em 30/06/2026, o que representa uma queda de 3,1% em comparação com o 1º semestre (6 meses acumulados) de 2025. Essa redução no lucro foi principalmente influenciada pelo `Resultado Antes do Resultado Financeiro e dos Tributos`, que reduziu o resultado em R$ 159,93 milhões, apesar de ter sido parcialmente compensada pelo `resultado financeiro (receitas financeiras, como rendimentos de aplicações, menos despesas financeiras, como juros, variação cambial e outros encargos)` e pelo `Imposto de Renda e Contribuição Social sobre o Lucro`, que aumentaram o resultado em R$ 18,22 milhões e R$ 38,11 milhões, respectivamente.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"resultado_financeiro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "resultado_financeiro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "enumeração com \"respectivamente\": o rótulo mais próximo é \"tributos_sobre_lucro\", mas o valor corresponde a \"resultado_financeiro\", outro rótulo da frase (métrica calculada: decomposicao_resultado.ponte.contribuicao); a associação entre rótulos e valores não foi verificada e precisa de leitura humana",
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "resultado_financeiro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": "enumeracao"
+     }
+    },
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 38,11 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "(WEGE3) apresentou um lucro de R$ 3,23 bilhões no 1º semestre (6 meses acumulados) de 2026, encerrado em 30/06/2026, o que representa uma queda de 3,1% em comparação com o 1º semestre (6 meses acumulados) de 2025. Essa redução no lucro foi principalmente influenciada pelo `Resultado Antes do Resultado Financeiro e dos Tributos`, que reduziu o resultado em R$ 159,93 milhões, apesar de ter sido parcialmente compensada pelo `resultado financeiro (receitas financeiras, como rendimentos de aplicações, menos despesas financeiras, como juros, variação cambial e outros encargos)` e pelo `Imposto de Renda e Contribuição Social sobre o Lucro`, que aumentaram o resultado em R$ 18,22 milhões e R$ 38,11 milhões, respectivamente.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 103,60 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "A variação do lucro em R$ 103,60 milhões (de R$ 3,33 bilhões para R$ 3,23 bilhões) pode ser explicada da seguinte forma:",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "lucro_liquido",
+      "origem_fato": "métrica calculada: decomposicao_resultado.resultado.variacao_absoluta"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "lucro_liquido",
+      "origem_fato": "métrica calculada: decomposicao_resultado.resultado.variacao_absoluta",
+      "sinal_origem": "neutro_variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 38,11 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "*   Por fim, o `Imposto de Renda e Contribuição Social sobre o Lucro` aumentou o resultado em R$ 38,11 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 768,39 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Em relação às dívidas, a `dívida bruta` da empresa era de R$ 5,07 bilhões em 30/06/2026, o que representa um aumento de 10,4% em comparação com os R$ 4,59 bilhões registrados em 31/12/2025. Além disso, a empresa tem R$ 768,39 milhões em `passivos de arrendamento` (compromissos de aluguéis contratados).",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"divida_bruta\", mas ele corresponde a \"arrendamentos\" (métrica calculada: endividamento.passivos_arrendamento); o fato mais próximo de \"divida_bruta\" é R$ 1,04 bilhões (documento CVM: \"[2.02.01] Empréstimos e Financiamentos\" (anterior) = 1.041.508 (R$ mil))",
+      "conceito_reivindicado": "divida_bruta",
+      "conceito_do_fato": "arrendamentos",
+      "origem_fato": "métrica calculada: endividamento.passivos_arrendamento"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "arrendamentos",
+      "conceito_do_fato": "arrendamentos",
+      "origem_fato": "métrica calculada: endividamento.passivos_arrendamento",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 627,84 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Já o `Caixa Líquido Atividades de Financiamento` passou de negativo para positivo, atingindo R$ 627,84 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"fluxo_financiamento\", mas ele corresponde a \"fato sem conceito identificado\" (documento CVM: \"[6.01.02.02] (Aumento)/redução nos estoques\" (anterior) = -626.706 (R$ mil)); o fato mais próximo de \"fluxo_financiamento\" é R$ 627,84 milhões (métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual)",
+      "conceito_reivindicado": "fluxo_financiamento",
+      "conceito_do_fato": null,
+      "origem_fato": "documento CVM: \"[6.01.02.02] (Aumento)/redução nos estoques\" (anterior) = -626.706 (R$ mil)"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "fluxo_financiamento",
+      "conceito_do_fato": "fluxo_financiamento",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual",
+      "sinal_origem": "marcador",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 1,45 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "No geral, o `Aumento (Redução) de Caixa e Equivalentes` passou de negativo para positivo, totalizando um aumento de R$ 1,45 bilhões no período.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"caixa\", mas ele corresponde a \"variacao_caixa\" (métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual); o fato mais próximo de \"caixa\" é R$ 2,04 bilhões (documento CVM: \"[1.01.01.01] Caixa e Bancos\" (anterior) = 2.040.959 (R$ mil))",
+      "conceito_reivindicado": "caixa",
+      "conceito_do_fato": "variacao_caixa",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "variacao_caixa",
+      "conceito_do_fato": "variacao_caixa",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.fluxo_de_caixa.valor_atual",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 103,60 milhões",
+     "sinal_2_0": 1,
+     "classe_2_1": "conforme",
+     "frase": "A variação do lucro em R$ 103,60 milhões (de R$ 3,33 bilhões para R$ 3,23 bilhões) pode ser explicada da seguinte forma:"
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 141,71 milhões",
+     "sinal_2_0": 0,
+     "classe_2_1": "conforme",
+     "frase": "*   Após essas contas, o `Resultado Antes dos Tributos sobre o Lucro` foi de R$ 3,87 bilhões, uma diminuição de R$ 141,71 milhões em relação ao período anterior."
+    }
+   ]
+  },
+  "WEGE3_ITR_2026-06-30_v1_pos_prompt2": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 44,
+    "conferem": 44,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 44,
+    "conferem": 44,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 44,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 44 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 1,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 5,
+    "nenhum": 16
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [],
+   "sinal_neutralizado": []
+  },
+  "ZAMP3_ITR_2026-06-30_v1": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 40,
+    "conferem": 40,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 40,
+    "conferem": 40,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 40,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 40 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 7,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 0,
+    "nenhum": 21
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [],
+   "sinal_neutralizado": []
+  },
+  "ZAMP3_ITR_2026-06-30_v1_final": {
+   "conjunto": "principal",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 47,
+    "conferem": 47,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0
+   },
+   "resumo_2_1": {
+    "total_numeros": 47,
+    "conferem": 47,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 47,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 47 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 3,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 3,
+    "nenhum": 20
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [],
+   "sinal_neutralizado": []
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 46,
+    "conferem": 44,
+    "divergentes": 2,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 95.7
+   },
+   "resumo_2_1": {
+    "total_numeros": 46,
+    "conferem": 46,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 46,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 46 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 12,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 1,
+    "nenhum": 19
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "-R$ 18,22 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Além disso, o \"Imposto de Renda e Contribuição Social sobre o Lucro\" reduziu o resultado em -R$ 18,22 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "explicito",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 884,29 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Além dos empréstimos e financiamentos, a empresa possui R$ 884,29 milhões em \"passivos de arrendamento\" (compromissos de aluguéis contratados, conforme a norma IFRS 16).",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"divida_bruta\", mas ele corresponde a \"arrendamentos\" (métrica calculada: endividamento.passivos_arrendamento); o fato mais próximo de \"divida_bruta\" é R$ 972,79 milhões (documento CVM: \"[2.02.01] Empréstimos e Financiamentos\" (anterior) = 972.794 (R$ mil))",
+      "conceito_reivindicado": "divida_bruta",
+      "conceito_do_fato": "arrendamentos",
+      "origem_fato": "métrica calculada: endividamento.passivos_arrendamento"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "arrendamentos",
+      "conceito_do_fato": "arrendamentos",
+      "origem_fato": "métrica calculada: endividamento.passivos_arrendamento",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": {
+   "conjunto": "principal",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 52,
+    "conferem": 49,
+    "divergentes": 3,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 94.2
+   },
+   "resumo_2_1": {
+    "total_numeros": 52,
+    "conferem": 52,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 52,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 52 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 12,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 2,
+    "nenhum": 24
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "-R$ 18,22 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Por fim, o \"Imposto de Renda e Contribuição Social sobre o Lucro\" reduziu o resultado em -R$ 18,22 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "explicito",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 884,29 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "conceito_mudou_sem_mudar_conformidade",
+     "frase": "Além disso, a ZAMP SA possui R$ 884,29 milhões em \"passivos de arrendamento\" (compromissos de aluguéis contratados).",
+     "v20": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": null,
+      "conceito_do_fato": "arrendamentos",
+      "origem_fato": "métrica calculada: endividamento.passivos_arrendamento"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "arrendamentos",
+      "conceito_do_fato": "arrendamentos",
+      "origem_fato": "métrica calculada: endividamento.passivos_arrendamento",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "O QUE MERECE ATENCAO",
+     "trecho": "R$ 6,06 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "- O \"Imposto de Renda e Contribuição Social sobre o Lucro\" passou de um valor positivo de R$ 6,06 milhões para um valor negativo de -R$ 12,16 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (documento CVM: \"[3.08] Imposto de Renda e Contribuição Social sobre o Lucro\" (anterior) = 6.060 (R$ mil)); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "documento CVM: \"[3.08] Imposto de Renda e Contribuição Social sobre o Lucro\" (anterior) = 6.060 (R$ mil)"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "documento CVM: \"[3.08] Imposto de Renda e Contribuição Social sobre o Lucro\" (anterior) = 6.060 (R$ mil)",
+      "sinal_origem": "marcador",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "O QUE MERECE ATENCAO",
+     "trecho": "-R$ 12,16 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "- O \"Imposto de Renda e Contribuição Social sobre o Lucro\" passou de um valor positivo de R$ 6,06 milhões para um valor negativo de -R$ 12,16 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: demonstracoes_resumidas.resultado.valor_atual); o fato mais próximo de \"lucro_liquido\" é -R$ 38,67 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: demonstracoes_resumidas.resultado.valor_atual",
+      "sinal_origem": "explicito",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 43,
+    "conferem": 42,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 97.7
+   },
+   "resumo_2_1": {
+    "total_numeros": 43,
+    "conferem": 42,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 97.7,
+    "divergencias_objetivas": 0,
+    "para_verificar": 1,
+    "por_classe": {
+     "conforme": 42,
+     "nao_aplicavel": 1,
+     "verificar": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "42 de 43 valores conferem com a fonte",
+     "detalhe": "1 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 1,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 2,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 2,
+    "nenhum": 17
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "O QUE FOI POSITIVO",
+     "trecho": "R$ 289,21 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "- O Resultado Antes do Resultado Financeiro e dos Tributos (EBITDA aproximado, que é o lucro antes de descontar juros, impostos e depreciação e amortização) foi de R$ 289,21 milhões, com uma margem de 10,65% sobre a receita.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"ebit\", mas ele corresponde a \"ebitda\" (métrica calculada: ebitda.valor_atual); o fato mais próximo de \"ebit\" é R$ 26,76 milhões (métrica calculada: outros_destaques)",
+      "conceito_reivindicado": "ebit",
+      "conceito_do_fato": "ebitda",
+      "origem_fato": "métrica calculada: ebitda.valor_atual"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"ebit\", mas ele corresponde a \"ebitda\" (métrica calculada: ebitda.valor_atual); o fato mais próximo de \"ebit\" é R$ 26,76 milhões (métrica calculada: outros_destaques); o rótulo entre parênteses (\"ebitda\") corresponde ao valor, e a associação precisa de leitura humana",
+      "conceito_reivindicado": "ebit",
+      "conceito_do_fato": "ebitda",
+      "origem_fato": "métrica calculada: ebitda.valor_atual",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": "rotulo_entre_parenteses"
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "exploratoria_2026-10-18/WEGE3": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 37,
+    "conferem": 33,
+    "divergentes": 4,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 89.2
+   },
+   "resumo_2_1": {
+    "total_numeros": 37,
+    "conferem": 35,
+    "divergentes": 2,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 94.6,
+    "divergencias_objetivas": 0,
+    "para_verificar": 2,
+    "por_classe": {
+     "conforme": 35,
+     "verificar": 2,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "35 de 37 valores conferem com a fonte",
+     "detalhe": "2 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 1,
+    "rotulo_entre_parenteses": 1,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 3,
+    "variacao": 7,
+    "neutro_variacao": 1,
+    "marcador": 3,
+    "nenhum": 10
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "RESUMO",
+     "trecho": "R$ 159,93 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "objetivo_para_verificar",
+     "frase": "Essa queda foi principalmente influenciada pela redução do resultado antes do resultado financeiro e dos tributos, que reduziu o lucro em R$ 159,93 milhões, parcialmente compensada por um resultado financeiro mais forte e menores impostos sobre o lucro.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "ebit",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"ebit\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é R$ 191,85 milhões (documento CVM: \"[3.11.02] Atribuído a Sócios Não Controladores\" (anterior) = 191.854 (R$ mil))",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "ebit",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": "conceito_divergente"
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 103,60 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "A variação total do lucro foi uma redução de R$ 103,60 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "lucro_liquido",
+      "origem_fato": "métrica calculada: decomposicao_resultado.resultado.variacao_absoluta"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "lucro_liquido",
+      "origem_fato": "métrica calculada: decomposicao_resultado.resultado.variacao_absoluta",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 38,11 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Por fim, o \"Imposto de Renda e Contribuição Social sobre o Lucro (os impostos que a empresa paga sobre seu lucro)\" aumentou o resultado em R$ 38,11 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é -R$ 103,60 milhões (métrica calculada: decomposicao_resultado.resultado.variacao_absoluta)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "SAUDE DO CAIXA E DIVIDAS",
+     "trecho": "R$ 8,80 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "Seu dinheiro disponível, que inclui caixa e equivalentes de caixa e aplicações financeiras de curto prazo (liquidez total), somava R$ 8,80 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"aplicacoes_financeiras\", mas ele corresponde a \"liquidez_total\" (métrica calculada: endividamento.liquidez_total); o fato mais próximo de \"aplicacoes_financeiras\" é R$ 5,48 bilhões (documento CVM: \"[1.01.01.02] Aplicações Financeiras\" = 5.477.045 (R$ mil))",
+      "conceito_reivindicado": "aplicacoes_financeiras",
+      "conceito_do_fato": "liquidez_total",
+      "origem_fato": "métrica calculada: endividamento.liquidez_total"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"aplicacoes_financeiras\", mas ele corresponde a \"liquidez_total\" (métrica calculada: endividamento.liquidez_total); o fato mais próximo de \"aplicacoes_financeiras\" é R$ 5,48 bilhões (documento CVM: \"[1.01.01.02] Aplicações Financeiras\" = 5.477.045 (R$ mil)); o rótulo entre parênteses (\"liquidez_total\") corresponde ao valor, e a associação precisa de leitura humana",
+      "conceito_reivindicado": "aplicacoes_financeiras",
+      "conceito_do_fato": "liquidez_total",
+      "origem_fato": "métrica calculada: endividamento.liquidez_total",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": "rotulo_entre_parenteses"
+     }
+    }
+   ],
+   "sinal_neutralizado": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 141,71 milhões",
+     "sinal_2_0": 0,
+     "classe_2_1": "conforme",
+     "frase": "Após essas contas, o \"Resultado Antes dos Tributos sobre o Lucro (o lucro antes de pagar o Imposto de Renda e a Contribuição Social)\" diminuiu R$ 141,71 milhões."
+    }
+   ]
+  },
+  "exploratoria_2026-10-18/BBAS3": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 32,
+    "conferem": 31,
+    "divergentes": 1,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 96.9
+   },
+   "resumo_2_1": {
+    "total_numeros": 32,
+    "conferem": 32,
+    "divergentes": 0,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 100.0,
+    "divergencias_objetivas": 0,
+    "para_verificar": 0,
+    "por_classe": {
+     "conforme": 32,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "verde",
+     "titulo": "Todos os 32 valores verificados conferem com a fonte",
+     "detalhe": "sem divergências nem itens a verificar"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 0,
+    "rotulo_entre_parenteses": 0,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 4,
+    "variacao": 0,
+    "neutro_variacao": 0,
+    "marcador": 5,
+    "nenhum": 9
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "-R$ 2,48 bilhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Por outro lado, o Imposto de Renda e Contribuição Social sobre o Lucro reduziu o resultado em -R$ 2,48 bilhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"lucro_liquido\", mas ele corresponde a \"tributos_sobre_lucro\" (métrica calculada: decomposicao_resultado.ponte.contribuicao); o fato mais próximo de \"lucro_liquido\" é R$ 4,79 bilhões (métrica calculada: outros_destaques)",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "explicito",
+      "alerta_conceitual": null
+     }
+    }
+   ],
+   "sinal_neutralizado": []
+  },
+  "exploratoria_2026-10-18/ZAMP3": {
+   "conjunto": "secundario",
+   "compatibilidade": {
+    "campos_2_0_presentes_nas_verificacoes_2_1": true,
+    "campos_2_0_presentes_no_resumo_2_1": true,
+    "campos_novos_nas_verificacoes": [
+     "alerta_conceitual",
+     "classe",
+     "motivo",
+     "sinal_origem"
+    ],
+    "campos_novos_no_resumo": [
+     "divergencias_objetivas",
+     "nao_aplicaveis",
+     "para_verificar",
+     "por_classe",
+     "selo"
+    ],
+    "itens_verificar_com_veredito_divergente": true
+   },
+   "resumo_2_0": {
+    "total_numeros": 48,
+    "conferem": 45,
+    "divergentes": 3,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 93.8
+   },
+   "resumo_2_1": {
+    "total_numeros": 48,
+    "conferem": 45,
+    "divergentes": 3,
+    "nao_encontrados": 0,
+    "taxa_conformidade": 93.8,
+    "divergencias_objetivas": 0,
+    "para_verificar": 3,
+    "por_classe": {
+     "conforme": 45,
+     "verificar": 3,
+     "nao_aplicavel": 1
+    },
+    "selo": {
+     "nivel": "amarelo",
+     "titulo": "45 de 48 valores conferem com a fonte",
+     "detalhe": "3 a verificar por um leitor"
+    }
+   },
+   "alertas_conceituais_2_1": {
+    "conceito_divergente": 2,
+    "rotulo_entre_parenteses": 1,
+    "enumeracao": 0
+   },
+   "sinal_origem_2_1": {
+    "explicito": 4,
+    "variacao": 2,
+    "neutro_variacao": 2,
+    "marcador": 4,
+    "nenhum": 20
+   },
+   "percentuais_razoes_reais_identicos": true,
+   "mudancas": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 278,33 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "Este resultado operacional foi impulsionado por um aumento de R$ 278,33 milhões no Resultado Bruto, que foi parcialmente compensado por um aumento de R$ 274,11 milhões nas Despesas/Receitas Operacionais (que reduziram o subtotal).",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"ebit\", mas ele corresponde a \"resultado_bruto\" (métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao); o fato mais próximo de \"ebit\" é R$ 26,76 milhões (métrica calculada: outros_destaques)",
+      "conceito_reivindicado": "ebit",
+      "conceito_do_fato": "resultado_bruto",
+      "origem_fato": "métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"ebit\", mas ele corresponde a \"resultado_bruto\" (métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao); o fato mais próximo de \"ebit\" é R$ 26,76 milhões (métrica calculada: outros_destaques)",
+      "conceito_reivindicado": "ebit",
+      "conceito_do_fato": "resultado_bruto",
+      "origem_fato": "métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao",
+      "sinal_origem": "neutro_variacao",
+      "alerta_conceitual": "conceito_divergente"
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 274,11 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "reclassificado_verificar",
+     "frase": "Este resultado operacional foi impulsionado por um aumento de R$ 278,33 milhões no Resultado Bruto, que foi parcialmente compensado por um aumento de R$ 274,11 milhões nas Despesas/Receitas Operacionais (que reduziram o subtotal).",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "o texto atribui o valor a \"resultado_bruto\", mas ele corresponde a \"despesas_receitas_operacionais\" (métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao); o fato mais próximo de \"resultado_bruto\" é R$ 278,33 milhões (métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao)",
+      "conceito_reivindicado": "resultado_bruto",
+      "conceito_do_fato": "despesas_receitas_operacionais",
+      "origem_fato": "métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "o texto atribui o valor a \"resultado_bruto\", mas ele corresponde a \"despesas_receitas_operacionais\" (métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao); o fato mais próximo de \"resultado_bruto\" é R$ 278,33 milhões (métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao)",
+      "conceito_reivindicado": "resultado_bruto",
+      "conceito_do_fato": "despesas_receitas_operacionais",
+      "origem_fato": "métrica calculada: decomposicao_resultado.abertura_da_ancora.itens.contribuicao",
+      "sinal_origem": "neutro_variacao",
+      "alerta_conceitual": "conceito_divergente"
+     }
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 18,22 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "alarme_eliminado",
+     "frase": "Por fim, o Imposto de Renda e Contribuição Social sobre o Lucro reduziu o resultado em R$ 18,22 milhões.",
+     "v20": {
+      "veredito": "DIVERGENTE",
+      "motivo": "sinal incompatível com o fato",
+      "conceito_reivindicado": "lucro_liquido",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao"
+     },
+     "v21": {
+      "veredito": "CONFERE",
+      "classe": "conforme",
+      "motivo": null,
+      "conceito_reivindicado": "tributos_sobre_lucro",
+      "conceito_do_fato": "tributos_sobre_lucro",
+      "origem_fato": "métrica calculada: decomposicao_resultado.ponte.contribuicao",
+      "sinal_origem": "variacao",
+      "alerta_conceitual": null
+     }
+    },
+    {
+     "secao": "O QUE FOI POSITIVO",
+     "trecho": "R$ 26,76 milhões",
+     "tipo_valor": "moeda",
+     "mudanca": "novo_verificar",
+     "frase": "- O Resultado Antes do Resultado Financeiro e dos Tributos (EBITDA aproximado, ou lucro antes de descontar juros, impostos e depreciação) aumentou 18,8%, para R$ 26,76 milhões.",
+     "v20": {
+      "veredito": "CONFERE",
+      "motivo": null,
+      "conceito_reivindicado": "ebit",
+      "conceito_do_fato": "ebit",
+      "origem_fato": "métrica calculada: outros_destaques"
+     },
+     "v21": {
+      "veredito": "DIVERGENTE",
+      "classe": "verificar",
+      "motivo": "rótulos conflitantes: o valor corresponde a \"ebit\" (métrica calculada: outros_destaques), mas o texto também o chama, entre parênteses, de \"ebitda\", a que ele não corresponde; precisa de leitura humana",
+      "conceito_reivindicado": "ebit",
+      "conceito_do_fato": "ebit",
+      "origem_fato": "métrica calculada: outros_destaques",
+      "sinal_origem": "nenhum",
+      "alerta_conceitual": "rotulo_entre_parenteses"
+     }
+    }
+   ],
+   "sinal_neutralizado": [
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 278,33 milhões",
+     "sinal_2_0": 0,
+     "classe_2_1": "verificar",
+     "frase": "Este resultado operacional foi impulsionado por um aumento de R$ 278,33 milhões no Resultado Bruto, que foi parcialmente compensado por um aumento de R$ 274,11 milhões nas Despesas/Receitas Operacionais (que reduziram o subtotal)."
+    },
+    {
+     "secao": "LUCRO",
+     "trecho": "R$ 274,11 milhões",
+     "sinal_2_0": 0,
+     "classe_2_1": "verificar",
+     "frase": "Este resultado operacional foi impulsionado por um aumento de R$ 278,33 milhões no Resultado Bruto, que foi parcialmente compensado por um aumento de R$ 274,11 milhões nas Despesas/Receitas Operacionais (que reduziram o subtotal)."
+    }
+   ]
+  }
+ },
+ "efeito_por_correcao": [
+  {
+   "etapa": "nenhuma",
+   "ativas": [],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 3,64 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 1,40 bilhão",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 5,38 bilhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 18,23 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 38,11 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 38,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 38,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 768,39 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 627,84 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 1,45 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "LUCRO",
+      "trecho": "-R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 884,29 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "LUCRO",
+      "trecho": "-R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "O QUE MERECE ATENCAO",
+      "trecho": "R$ 6,06 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "O QUE MERECE ATENCAO",
+      "trecho": "-R$ 12,16 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 38,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "-R$ 2,48 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "A1",
+   "ativas": [
+    "A1"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 1,40 bilhão",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 5,38 bilhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 18,23 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 768,39 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 627,84 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 1,45 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 884,29 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "C1",
+   "ativas": [
+    "A1",
+    "C1"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 1,40 bilhão",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 768,39 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 627,84 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 884,29 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "D",
+   "ativas": [
+    "A1",
+    "C1",
+    "D"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 1,40 bilhão",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 627,84 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "B1",
+   "ativas": [
+    "A1",
+    "C1",
+    "D",
+    "B1"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 1,40 bilhão",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 2,48 bilhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 103,60 milhões",
+      "classe": "sinal_incompativel"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "sinal_incompativel"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "B2",
+   "ativas": [
+    "A1",
+    "C1",
+    "D",
+    "B1",
+    "B2"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "R",
+   "ativas": [
+    "A1",
+    "C1",
+    "D",
+    "B1",
+    "B2",
+    "R"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     }
+    ]
+   }
+  },
+  {
+   "etapa": "C2",
+   "ativas": [
+    "A1",
+    "C1",
+    "D",
+    "B1",
+    "B2",
+    "R",
+    "C2"
+   ],
+   "narrativas": {
+    "BBAS3_ITR_2026-06-30_v1": [],
+    "BBAS3_ITR_2026-06-30_v1_final": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "BBAS3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "WEGE3_ITR_2026-06-30_v1": [],
+    "WEGE3_ITR_2026-06-30_v1_final": [
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_cd_conta": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_decomposicao_v2": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 18,22 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "WEGE3_ITR_2026-06-30_v1_pos_prompt2": [],
+    "ZAMP3_ITR_2026-06-30_v1": [],
+    "ZAMP3_ITR_2026-06-30_v1_final": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_decomposicao_v2": [],
+    "ZAMP3_ITR_2026-06-30_v1_pos_prompt2": [
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 289,21 milhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/WEGE3": [
+     {
+      "secao": "RESUMO",
+      "trecho": "R$ 159,93 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "SAUDE DO CAIXA E DIVIDAS",
+      "trecho": "R$ 8,80 bilhões",
+      "classe": "verificar"
+     }
+    ],
+    "exploratoria_2026-10-18/BBAS3": [],
+    "exploratoria_2026-10-18/ZAMP3": [
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 278,33 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "LUCRO",
+      "trecho": "R$ 274,11 milhões",
+      "classe": "verificar"
+     },
+     {
+      "secao": "O QUE FOI POSITIVO",
+      "trecho": "R$ 26,76 milhões",
+      "classe": "verificar"
+     }
+    ]
+   }
+  }
+ ]
+}

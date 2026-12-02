@@ -241,7 +241,7 @@ class TestFixturesReais(unittest.TestCase):
         self.assertEqual(e["passivos_arrendamento"], formatar_moeda(209956 + 674338))
         self.assertEqual(e["divida_bruta_com_arrendamentos"],
                          formatar_moeda(266761 + 1278313 + 209956 + 674338))
-        self.assertEqual(e["divida_liquida"], "R$ 1,18 bilhões")
+        self.assertEqual(e["divida_liquida"], "R$ 1,18 bilhão")      # concordância (A.2)
 
     def test_lwsa3_arrendamento_nao_e_recontado(self):
         m = self._metricas("LWSA3")

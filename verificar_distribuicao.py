@@ -6,7 +6,9 @@
 Confere, sem gravar nenhum arquivo:
   1. os SHA-256 registrados nos manifestos dos artefatos;
   2. a identidade dos estados de código em estados_avaliados/ e em modulos/ com as árvores
-     registradas em PROVENIENCIA.md (hash de árvore do Git, calculado aqui sem o Git);
+     registradas em PROVENIENCIA.md (hash de árvore do Git, calculado aqui sem o Git). Desde a
+     v1.1.0, o modulos/ da raiz traz o auditor 2.1, e o código de 777b256 a 29aa6b1 está em
+     estados_avaliados/777b256/modulos/;
   3. a árvore do primeiro commit público, quando o diretório .git está presente;
   4. o recálculo dos resumos e análises a partir dos artefatos congelados, com os scripts
      originais, sem alterá-los.
@@ -40,7 +42,11 @@ ESTADOS = {  # pasta -> árvore de modulos/ no commit correspondente do históri
     "estados_avaliados/183e69f/modulos": "6b23d723d03327e0942cbfe61e09748dd43f8b58",
     "estados_avaliados/e4d96e1/modulos": "f1dc75c68a6a74f29f27106aac5fbae03b124b98",
     "estados_avaliados/269f3f1/modulos": "2aa495241569c7dca97d117e62af5b47439673fd",
-    "modulos": "ed0f5af5b126287861a11d17cc9e56f79545f37c",  # 777b256 a 29aa6b1
+    # 777b256 a 29aa6b1: era o modulos/ da raiz até a v1.0.1; cópia preservada desde a v1.1.0
+    "estados_avaliados/777b256/modulos": "ed0f5af5b126287861a11d17cc9e56f79545f37c",
+    # modulos/ da raiz desde a v1.1.0: auditor 2.1 e concordância em formatar_moeda,
+    # posteriores às avaliações (avaliacao/reauditoria_auditor_21_2026-12-02/)
+    "modulos": "3563b870e3e4b6031ecdce561e833658ee692b9d",
 }
 ENV = {k: v for k, v in os.environ.items() if k not in ("GEMINI_API_KEY", "GOOGLE_API_KEY")}
 ENV["PYTHONIOENCODING"] = "utf-8"

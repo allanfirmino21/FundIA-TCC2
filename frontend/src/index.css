@@ -24,6 +24,8 @@
   --baixa-bg:   rgba(180, 35, 24, 0.09);
   --atencao:    #92400e;
   --atencao-bg: rgba(180, 83, 9, 0.10);
+  --verificar:    #7a5a00;               /* auditor 2.1: itens a verificar */
+  --verificar-bg: rgba(234, 179, 8, 0.18);
   --erro:       #b42318;
 
   --sombra: 0 1px 2px rgba(35, 40, 48, 0.05), 0 4px 18px rgba(35, 40, 48, 0.06);
@@ -55,6 +57,8 @@
   --baixa-bg:   rgba(248, 113, 113, 0.12);
   --atencao:    #fbbf24;
   --atencao-bg: rgba(251, 191, 36, 0.12);
+  --verificar:    #fde047;
+  --verificar-bg: rgba(253, 224, 71, 0.14);
   --erro:       #f87171;
 
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 18px rgba(0, 0, 0, 0.25);
@@ -400,6 +404,23 @@ code {
 .selo.ok     { color: var(--alta); background: var(--alta-bg); }
 .selo.alerta { color: var(--atencao); background: var(--atencao-bg); }
 .selo.falha  { color: var(--baixa); background: var(--baixa-bg); }
+/* Auditor 2.1: a cor é a da pior classe presente */
+.selo.verde    { color: var(--alta); background: var(--alta-bg); }
+.selo.amarelo  { color: var(--verificar); background: var(--verificar-bg); }
+.selo.laranja  { color: var(--atencao); background: var(--atencao-bg); }
+.selo.vermelho { color: var(--baixa); background: var(--baixa-bg); }
+.selo.neutro   { color: var(--texto-3); background: var(--cartao-2); }
+.selo-detalhe { font-weight: 500; opacity: 0.9; }
+.aviso-versao {
+  font-size: 12.5px;
+  color: var(--texto-2);
+  border-left: 3px solid var(--borda-2);
+  padding: 4px 0 4px 10px;
+  margin: 10px 0;
+}
+.contagens-auditoria { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.filtro-auditoria { font-size: 12.5px; color: var(--texto-2); margin: 4px 0 10px; }
+.filtro-auditoria label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
 /* Nota de escopo: o que a auditoria verifica e o que não verifica */
 .nota-escopo {
@@ -471,6 +492,14 @@ code {
 .veredito.v-DIVERGENTE     { color: var(--atencao); background: var(--atencao-bg); }
 .veredito.v-NAO_ENCONTRADO { color: var(--baixa); background: var(--baixa-bg); }
 .veredito.v-IGNORADO       { color: var(--texto-3); background: var(--cartao-2); }
+.veredito.c-conforme              { color: var(--alta); background: var(--alta-bg); }
+.veredito.c-verificar             { color: var(--verificar); background: var(--verificar-bg); }
+.veredito.c-nao_encontrado        { color: var(--baixa); background: var(--baixa-bg); }
+.veredito.c-sinal_incompativel,
+.veredito.c-valor_divergente,
+.veredito.c-fora_da_base_calculada,
+.veredito.c-direcao_incompativel  { color: var(--atencao); background: var(--atencao-bg); }
+.veredito.c-nao_aplicavel         { color: var(--texto-3); background: var(--cartao-2); }
 
 /* ── Ações / PDF ────────────────────────────────────────────────────────── */
 

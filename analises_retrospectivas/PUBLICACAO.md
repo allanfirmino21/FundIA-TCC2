@@ -49,9 +49,24 @@ módulos `modulos/extracao.py` e `modulos/metricas.py` do FundIA.
 
 ## Reprodução a partir da distribuição pública
 
-Pré-requisitos: um clone deste repositório (tag `v1.0.1` ou posterior, ou `v1.0.0` com esta pasta
-copiada) e o ambiente principal do projeto (`requirements.txt`). Os scripts leem os artefatos em
+Pré-requisitos: um clone deste repositório na tag `v1.0.1` (ou `v1.0.0` com esta pasta copiada)
+e o ambiente principal do projeto (`requirements.txt`). Os scripts leem os artefatos em
 `avaliacao/` e gravam só na pasta de saída indicada.
+
+**A partir da `v1.1.0`.** A correção da concordância em `formatar_moeda` (singular de 1,00 a 1,99)
+muda as cadeias das trilhas produzidas pelas cópias do auditor 2.0 desta pasta, que importam a
+função do repositório; os vereditos e os resumos não mudam, mas `reproduz_auditoria_congelada`
+deixa de ser `true` em quatro das seis narrativas. Os arquivos desta pasta não foram alterados.
+Para reproduzir a análise A1 na `v1.1.0` ou depois, use o invólucro que executa o script portável
+dentro da formatação histórica:
+
+```
+python -B avaliacao/reauditoria_auditor_21_2026-12-02/reproduzir_a1_formatacao_legada.py \
+    analises_retrospectivas <saida>
+```
+
+Em 02/12/2026, ele reproduziu as seis auditorias (`true` em todas) e o campo `narrativas` idêntico
+ao original. A contagem das justificativas não depende da formatação.
 
 ```
 git clone https://github.com/allanfirmino21/FundIA-TCC2

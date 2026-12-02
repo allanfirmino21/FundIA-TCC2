@@ -21,3 +21,6 @@ verificacao/**       -text
 # Análises retrospectivas publicadas em 01/12/2026: o MANIFESTO registra os SHA-256
 # dos bytes originais (a cópia do auditor tem CRLF).
 analises_retrospectivas/** -text
+# Reauditoria exploratória do auditor 2.1 (02/12/2026): o REGISTRO.md registra os
+# SHA-256 dos bytes versionados, como gravados (os JSON com CRLF, no Windows).
+avaliacao/reauditoria_auditor_21_2026-12-02/** -text

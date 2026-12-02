@@ -19,7 +19,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from modulos.extracao import extrair_documento  # noqa: E402
-from modulos.metricas import (calcular_metricas, formatar_moeda,  # noqa: E402
+from modulos.metricas import (calcular_metricas, formatacao_legada, formatar_moeda,  # noqa: E402
                               formatar_pct, interpretar_variacao_factual,
                               rotular_periodos, variacao_pct)
 
@@ -264,8 +264,9 @@ class TestDocumentosReais(unittest.TestCase):
                     a = json.load(f)["analise"]
                 secoes = extrair_documento(os.path.join(FIXTURES, f"{t}_ITR_2026-06-30_cd_conta.txt"))
                 dados = dict(a["dados_extraidos"])
-                dados["demonstracoes_resumidas"] = calcular_metricas(secoes)["demonstracoes_resumidas"]
-                novo = auditar_narrativa(a["secoes"], secoes, dados)
+                with formatacao_legada():          # cadeias como gravadas em 2026
+                    dados["demonstracoes_resumidas"] = calcular_metricas(secoes)["demonstracoes_resumidas"]
+                novo = auditar_narrativa(a["secoes"], secoes, dados, versao="2.0")
                 chave = lambda v: (v["secao"], v["trecho"], v["tipo"], v["veredito"])
                 self.assertEqual([chave(v) for v in novo["verificacoes"]],
                                  [chave(v) for v in a["auditoria"]["verificacoes"]])

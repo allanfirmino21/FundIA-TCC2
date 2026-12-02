@@ -13,6 +13,7 @@
 # (React, Streamlit, PDF) e o Prompt 2 continuam funcionando sem alteração.
 
 import re
+from contextlib import contextmanager
 from typing import List, Optional
 
 # Linha das tabelas da CVM: "[CD_CONTA] Nome da conta   VALOR  (anterior: VALOR)".
@@ -29,8 +30,62 @@ _RE_PERIODO = re.compile(r"(\d{4}-\d{2}-\d{2})")
 
 # ── Formatação (mesmo padrão canônico da normalização do Prompt 1) ───────────
 
+# Concordância (TCC 2, parecer de 30/11/2026, A.2): até a versão 2.0 do
+# auditor, a unidade saía sempre no plural ("R$ 1,05 bilhões") e, por
+# arredondamento, apareciam "R$ 1000,00 milhões" e "R$ 1000 mil". A forma
+# corrigida decide a unidade e o número pelo valor já arredondado: singular
+# quando a parte inteira exibida é 1 (1,00 a 1,99), plural nos demais casos.
+# A forma antiga continua disponível em formatar_moeda_legado, usada para
+# reproduzir as auditorias das versões 1.0 e 2.0 e, pelo contexto
+# formatacao_legada(), as métricas congeladas da validação manual.
+
+_UNIDADES = ((1e9, "trilhão", "trilhões"), (1e6, "bilhão", "bilhões"),
+             (1e3, "milhão", "milhões"))
+_FORMATO_LEGADO = False
+
+
 def formatar_moeda(valor_mil: Optional[float]) -> str:
-    """Formata um valor em R$ mil para o padrão canônico do sistema."""
+    """Formata um valor em R$ mil para o padrão canônico do sistema, com
+    concordância de número ("R$ 1,05 bilhão", "R$ 2,04 bilhões")."""
+    if _FORMATO_LEGADO:
+        return formatar_moeda_legado(valor_mil)
+    if valor_mil is None:
+        return "nao_disponivel"
+    a = abs(valor_mil)
+    # Escala pelo valor bruto; sobe uma escala quando o arredondamento chega a
+    # 1000 ("999,996 milhões" → "1,00 bilhão"; "999,6 mil" → "1,00 milhão").
+    escalas = ((1.0, "mil", "mil"),) + tuple(reversed(_UNIDADES))
+    i = max([k for k, (divisor, _, _) in enumerate(escalas) if a / divisor >= 1] or [0])
+    while True:
+        divisor, singular, plural = escalas[i]
+        numero = f"{a:.0f}" if i == 0 else f"{a / divisor:.2f}"
+        if float(numero) >= 1000 and i + 1 < len(escalas):
+            i += 1
+            continue
+        break
+    if i == 0:
+        s = "R$ " + numero + " mil"
+    else:
+        unidade = singular if numero.startswith("1.") else plural
+        s = "R$ " + numero.replace(".", ",") + " " + unidade
+    return ("-" + s) if valor_mil < 0 else s
+
+
+@contextmanager
+def formatacao_legada():
+    """Faz formatar_moeda devolver a forma anterior à correção A.2, para
+    reproduzir byte a byte as métricas gravadas nos artefatos congelados."""
+    global _FORMATO_LEGADO
+    anterior, _FORMATO_LEGADO = _FORMATO_LEGADO, True
+    try:
+        yield
+    finally:
+        _FORMATO_LEGADO = anterior
+
+
+def formatar_moeda_legado(valor_mil: Optional[float]) -> str:
+    """Forma de formatar_moeda até a versão 2.0 do auditor (unidade sempre no
+    plural). Preservada só para reprodução dos resultados históricos."""
     if valor_mil is None:
         return "nao_disponivel"
     negativo = valor_mil < 0

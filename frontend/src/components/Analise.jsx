@@ -104,6 +104,24 @@ const ROTULO_VEREDITO = {
   IGNORADO: '· ignorado',
 }
 
+// Auditor 2.1: classe de cada verificação (severidade). Respostas gravadas
+// por versões anteriores não têm "classe" e usam o rótulo do veredito.
+const ROTULO_CLASSE = {
+  conforme: '✔ confere',
+  verificar: '? a verificar',
+  nao_encontrado: '✕ não encontrado',
+  sinal_incompativel: '△ sinal incompatível',
+  valor_divergente: '△ valor divergente',
+  fora_da_base_calculada: '△ fora da base calculada',
+  direcao_incompativel: '△ direção incompatível',
+  nao_aplicavel: '· não aplicável',
+}
+// Ordem da tabela: primeiro o que pede leitura humana, depois as divergências.
+const ORDEM_CLASSE = {
+  verificar: 0, nao_encontrado: 1, sinal_incompativel: 2, valor_divergente: 2,
+  fora_da_base_calculada: 2, direcao_incompativel: 2, conforme: 3, nao_aplicavel: 4,
+}
+
 const SECAO_CURTA = {
   'RESUMO': 'Resumo',
   'O QUE A EMPRESA FATURA': 'Faturamento',
@@ -118,11 +136,14 @@ const SECAO_CURTA = {
 function exportarCsv(verificacoes, ticker, periodo) {
   const esc = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`
   const linhas = [
-    ['secao', 'numero_citado', 'tipo', 'veredito', 'motivo', 'conferido_contra', 'valor_na_fonte']
+    // Colunas novas (auditor 2.1) no fim: as anteriores não mudam de posição.
+    ['secao', 'numero_citado', 'tipo', 'veredito', 'motivo', 'conferido_contra', 'valor_na_fonte',
+      'classe', 'sinal_origem']
       .join(';'),
     ...verificacoes.map((v) => [
       esc(SECAO_CURTA[v.secao] || v.secao), esc(v.trecho), esc(v.tipo), esc(v.veredito),
       esc(v.motivo), esc(v.origem_fato), esc(v.fato_mais_proximo),
+      esc(v.classe), esc(v.sinal_origem),
     ].join(';')),
   ]
   const blob = new Blob(['﻿' + linhas.join('\n')], { type: 'text/csv;charset=utf-8' })
@@ -140,10 +161,23 @@ function exportarCsv(verificacoes, ticker, periodo) {
  * para o documento oficial e declaração explícita do escopo.
  */
 function Auditoria({ auditoria, linkCvm, ticker, periodo, tipoDoc }) {
+  const [mostrarTodos, setMostrarTodos] = useState(false)
   if (!auditoria?.resumo) return null
   const { resumo, verificacoes } = auditoria
-  const nivel = resumo.taxa_conformidade >= 99.9 ? 'ok'
+  // Auditor 2.1: selo calculado no backend (pior classe presente). Respostas
+  // gravadas por versões anteriores não têm "selo": mantêm a regra antiga de
+  // cores por taxa, com um aviso de versão.
+  const selo = resumo.selo
+  const versao = resumo.auditor?.versao
+  const nivelLegado = resumo.taxa_conformidade == null ? 'neutro'
+    : resumo.taxa_conformidade >= 99.9 ? 'ok'
     : resumo.taxa_conformidade >= 90 ? 'alerta' : 'falha'
+  const naoConforme = (v) => v.classe
+    ? !['conforme', 'nao_aplicavel'].includes(v.classe)
+    : !['CONFERE', 'IGNORADO'].includes(v.veredito)
+  const pendentes = verificacoes.filter(naoConforme)
+  const linhas = (mostrarTodos || pendentes.length === 0 ? [...verificacoes] : pendentes)
+    .sort((a, b) => (ORDEM_CLASSE[a.classe] ?? 3) - (ORDEM_CLASSE[b.classe] ?? 3))
 
   // Fonte primária de verdade: o Portal de Dados Abertos da CVM, de onde o
   // sistema baixa os CSVs. O link do portal RAD (visualizador de documentos)
@@ -155,10 +189,46 @@ function Auditoria({ auditoria, linkCvm, ticker, periodo, tipoDoc }) {
     <details className="cartao auditoria">
       <summary>
         <span><ShieldCheck size={18} /> Auditoria de fidelidade numérica</span>
-        <span className={`selo ${nivel}`}>
-          {resumo.conferem}/{resumo.total_numeros} números conferem · {resumo.taxa_conformidade}%
-        </span>
+        {selo ? (
+          <span className={`selo ${selo.nivel}`} title={selo.detalhe}>
+            {selo.titulo}
+            {selo.nivel !== 'verde' && selo.nivel !== 'neutro' && (
+              <span className="selo-detalhe">· {selo.detalhe}</span>
+            )}
+          </span>
+        ) : (
+          <span className={`selo ${nivelLegado}`}>
+            {resumo.conferem}/{resumo.total_numeros} números conferem · {resumo.taxa_conformidade}%
+          </span>
+        )}
       </summary>
+
+      {!selo && (
+        <p className="aviso-versao">
+          Auditoria registrada pela versão {versao || '1.0'} do auditor, anterior aos níveis de
+          severidade: as divergências não distinguem erro objetivo de associação conceitual que
+          precisa de leitura humana, e a cor segue a regra antiga (verde a partir de 99,9%).
+        </p>
+      )}
+
+      {selo && resumo.total_numeros > 0 && (
+        <div className="contagens-auditoria">
+          <span className="veredito c-conforme">{resumo.conferem} conferem</span>
+          {resumo.para_verificar > 0 && (
+            <span className="veredito c-verificar">{resumo.para_verificar} a verificar</span>
+          )}
+          {resumo.divergencias_objetivas > 0 && (
+            <span className="veredito c-sinal_incompativel">
+              {resumo.divergencias_objetivas} divergência{resumo.divergencias_objetivas > 1 ? 's' : ''}
+              {' '}objetiva{resumo.divergencias_objetivas > 1 ? 's' : ''}
+            </span>
+          )}
+          <span className="veredito c-nao_aplicavel">
+            {resumo.total_numeros} valores auditados ·{' '}
+            {String(resumo.taxa_conformidade).replace('.', ',')}% conferem
+          </span>
+        </div>
+      )}
 
       <p className="auditoria-explicacao">
         Cada valor citado na análise foi verificado automaticamente. A tabela
@@ -168,13 +238,19 @@ function Auditoria({ auditoria, linkCvm, ticker, periodo, tipoDoc }) {
       </p>
 
       <div className="nota-escopo">
-        <p><strong>O que este selo verifica:</strong> valores monetários (R$),
-        percentuais (%) e razões ("2,5 vezes") citados no texto, comparados com o
-        documento oficial da CVM e as métricas calculadas — incluindo o sinal
-        (lucro vs. prejuízo) e a direção dos verbos ("cresceu" vs. "caiu").</p>
-        <p><strong>O que ele não verifica:</strong> afirmações qualitativas
-        ("o trimestre foi desafiador"), números por extenso ("dobrou") e
-        interpretações. Esses continuam sendo responsabilidade do leitor.</p>
+        <p><strong>O que este selo verifica:</strong> cada valor monetário (R$), percentual (%)
+        e razão ("2,5 vezes") citado no texto é procurado no documento oficial da CVM e nas
+        métricas calculadas pelo sistema, com o sinal (lucro ou prejuízo) e a direção dos verbos
+        ("cresceu" ou "caiu"). Em valores monetários, o auditor também confere se o valor pertence
+        ao conceito a que o texto o atribui (receita, EBIT, dívida bruta...), mas só quando
+        reconhece o conceito numa lista fechada de termos.</p>
+        <p><strong>Itens "a verificar":</strong> o auditor encontrou indício de que o valor foi
+        associado ao conceito errado, mas a identificação automática do conceito pode falhar.
+        Esses itens <strong>não</strong> contam como conferidos e precisam de leitura humana.</p>
+        <p><strong>O que ele não verifica:</strong> se o valor é do período ou da base contábil
+        citados, se as métricas calculadas estão corretas, interpretações e causas, afirmações
+        qualitativas e números por extenso. Conferir com a fonte não equivale a uma análise
+        correta: o selo mostra de onde vêm os números, não que o texto esteja certo.</p>
       </div>
 
       <div className="auditoria-acoes">
@@ -200,6 +276,17 @@ function Auditoria({ auditoria, linkCvm, ticker, periodo, tipoDoc }) {
         </a>
       </div>
 
+      {pendentes.length > 0 && (
+        <p className="filtro-auditoria">
+          <label>
+            <input type="checkbox" checked={mostrarTodos}
+                   onChange={(e) => setMostrarTodos(e.target.checked)} />
+            Mostrar todos os {verificacoes.length} números (a tabela abre só com os
+            {' '}{pendentes.length} que não conferem)
+          </label>
+        </p>
+      )}
+
       <div className="tabela-scroll">
         <table className="tabela-auditoria">
           <thead>
@@ -211,7 +298,7 @@ function Auditoria({ auditoria, linkCvm, ticker, periodo, tipoDoc }) {
             </tr>
           </thead>
           <tbody>
-            {verificacoes.map((v, i) => (
+            {linhas.map((v, i) => (
               <tr key={i}>
                 <td><code>{v.trecho}</code></td>
                 <td>{SECAO_CURTA[v.secao] || v.secao}</td>
@@ -220,9 +307,15 @@ function Auditoria({ auditoria, linkCvm, ticker, periodo, tipoDoc }) {
                   {v.motivo && <span className="motivo"> · {v.motivo}</span>}
                 </td>
                 <td>
-                  <span className={`veredito v-${v.veredito}`}>
-                    {ROTULO_VEREDITO[v.veredito] || v.veredito}
-                  </span>
+                  {v.classe ? (
+                    <span className={`veredito c-${v.classe}`}>
+                      {ROTULO_CLASSE[v.classe] || v.classe}
+                    </span>
+                  ) : (
+                    <span className={`veredito v-${v.veredito}`}>
+                      {ROTULO_VEREDITO[v.veredito] || v.veredito}
+                    </span>
+                  )}
                 </td>
               </tr>
             ))}

@@ -33,11 +33,36 @@
 #      ZAMP3, "Resultado Antes do Resultado Financeiro e dos Tributos ... foi
 #      de R$ 289,21 milhões" dava CONFERE porque 289,21 existe — como EBITDA.
 #      Desligável (verificar_conceito=False) para reproduzir a versão 1.0.
+#
+# Versão 2.1 (TCC 2, parecer de 30/11/2026, A.1; diagnóstico e adendo em
+# redacao_tcc2/relatorios/DIAGNOSTICO_V6_ETAPA3.md). Iteração exploratória
+# posterior à avaliação, motivada pelos falsos alarmes da 2.0:
+#   A1. "Imposto de Renda e Contribuição Social sobre o Lucro" é um conceito
+#       único (o "Lucro" do fim do nome deixa de virar lucro líquido).
+#   B1. "positivo"/"positiva" são marcadores de sinal, como "negativo".
+#   B2. Variação antes de um valor monetário: o verbo ou substantivo de
+#       variação dá o sinal quando o referente é o resultado ("reduziu o
+#       resultado em R$ X"); variação sem direção ou de outra conta deixa o
+#       sinal neutro. Cada moeda registra a origem do sinal (sinal_origem).
+#   C1. Expressões do léxico com parêntese ("Aumento (Redução) de Caixa") não
+#       são apagadas com os parênteses explicativos.
+#   D.  Rótulo depois do valor pode vir entre crases ou aspas.
+#   C2. Rótulo entre parênteses de outro conceito, quando o valor corresponde
+#       a só um dos dois rótulos: o valor vai a "verificar".
+#   R.  Enumeração com "respectivamente": valor que não corresponde ao rótulo
+#       mais próximo, mas a outro rótulo da frase, vai a "verificar".
+#   Cada verificação ganha "classe" (conforme, nao_encontrado,
+#   sinal_incompativel, valor_divergente, fora_da_base_calculada,
+#   direcao_incompativel, verificar, nao_aplicavel), e o resumo, contagens e
+#   o selo. Itens a verificar têm veredito DIVERGENTE e não contam como
+#   conformes. As versões 1.0 e 2.0 continuam reproduzíveis por
+#   auditar_narrativa(..., versao="1.0" | "2.0"), com a formatação monetária
+#   anterior à correção A.2 (formatar_moeda_legado).
 
 import re
-from typing import List, Optional
+from typing import Callable, List, Optional
 
-from modulos.metricas import formatar_moeda, variacao_pct
+from modulos.metricas import formatar_moeda, formatar_moeda_legado, variacao_pct
 
 # ── Regex de tokens numéricos na narrativa ────────────────────────────────────
 
@@ -136,6 +161,111 @@ def _direcao_contexto(texto: str, inicio: int, janela: int = 60) -> int:
     return direcao
 
 
+# ── Sinal na versão 2.1 (B1 e B2) ─────────────────────────────────────────────
+#
+# B1: "positivo"/"positiva" passam a ser marcadores positivos.
+# B2: uma construção de variação imediatamente antes do valor decide o sinal
+# antes dos marcadores de nível (lucro, prejuízo...):
+#   - verbo transitivo com objeto de resultado ("reduziu o resultado em R$ X",
+#     "aumentou o lucro em", "reduziu o prejuízo em", com inversão): sinal do verbo;
+#   - verbo intransitivo ("que diminuiu em R$ X") ou substantivo ("queda de
+#     R$ X", "um aumento de R$ X"): sinal do verbo se o referente for o
+#     resultado (lucro/prejuízo, caixa, "resultado", "subtotal"); se o
+#     referente for outra conta (despesas, imposto, receita...), neutro, porque
+#     o valor pode ser a variação da conta ou a sua contribuição, de sinais
+#     opostos;
+#   - "variação (do lucro...) em/de R$ X", sem direção: neutro.
+# O sinal neutro aceita fato de qualquer sinal: é perda de verificação,
+# registrada em sinal_origem = "neutro_variacao".
+
+_MARCA_POS_21 = _MARCA_POS + ("positivo", "positiva")
+_DIRECAO_VERBO = {
+    **{v: +1 for v in ("aumentou", "aumentaram", "elevou", "elevaram", "cresceu", "cresceram",
+                       "subiu", "subiram", "avançou", "avançaram", "elevou-se")},
+    **{v: -1 for v in ("reduziu", "reduziram", "diminuiu", "diminuíram", "caiu", "caíram",
+                       "recuou", "recuaram", "reduziu-se", "encolheu")},
+}
+_DIRECAO_SUBST = {
+    **{s: +1 for s in ("aumento", "alta", "crescimento", "elevação", "avanço")},
+    **{s: -1 for s in ("queda", "redução", "diminuição", "baixa", "retração", "recuo")},
+}
+_RE_TRANSITIVO = re.compile(
+    r"\b(reduziu|reduziram|diminuiu|diminuíram|aumentou|aumentaram|elevou|elevaram)\s+"
+    r"(?:o|a)\s+(resultado|lucro|prejuízo|subtotal)(?:\s+(?:final|líquido|do período))?"
+    r"\s+em\s*$")
+_RE_INTRANSITIVO = re.compile(
+    r"\b(" + "|".join(sorted(_DIRECAO_VERBO, key=len, reverse=True)) + r")\s+(?:em\s+)?$")
+_RE_SUBSTANTIVO = re.compile(
+    r"\b(" + "|".join(sorted(_DIRECAO_SUBST, key=len, reverse=True)) + r")\s+de\s+$")
+_RE_VARIACAO_SEM_DIRECAO = re.compile(r"\bvaria[çc][ãa]o\b[^.;!?]{0,40}?\s(?:em|de)\s+$")
+_RE_PREPOSICAO_DEPOIS = re.compile(r"\s*(?:em|no|na|nos|nas|de|do|da|dos|das)\s+[`\"'“”‘’]?")
+_RE_PALAVRA_RESULTADO = re.compile(
+    r"\b(resultado|subtotal)\b(?!\s+(?:bruto|financeiro|operacional|antes|líquido))")
+
+
+def _referente_antes(texto: str, ini_frase: int, pos: int) -> Optional[tuple]:
+    """(conceito ou palavra, trecho) do último referente antes de pos na mesma frase."""
+    trecho = _apagar_parenteses_21(texto[ini_frase:pos], _LEXICO_21)
+    itens = [(a, c, trecho[a:b]) for a, b, c in _achar_conceitos_spans(trecho, _LEXICO_21)]
+    ocupados = [(a, b) for a, b, _ in _achar_conceitos_spans(trecho, _LEXICO_21)]
+    itens += [(m.start(), m.group(1).lower(), m.group(0)) for m in _RE_PALAVRA_RESULTADO.finditer(trecho)
+              if not any(a <= m.start() < b for a, b in ocupados)]
+    return max(itens)[1:] if itens else None
+
+
+def _e_resultado(ref: Optional[tuple]) -> Optional[int]:
+    """+1 ou -1 (com inversão por prejuízo/perda) se o referente for o resultado; None se não."""
+    if ref is None:
+        return None
+    conceito, trecho = ref
+    if conceito in _REFERENTES_RESULTADO or conceito in ("resultado", "subtotal"):
+        return -1 if re.search(r"preju|perda", trecho, re.IGNORECASE) else +1
+    return None
+
+
+def _sinal_contexto_21(texto: str, inicio: int, fim: int, janela: int = 45) -> tuple:
+    """(sinal, origem) reivindicados para o valor monetário em texto[inicio:fim]."""
+    trecho = texto[max(0, inicio - janela):inicio].lower()
+    ini_frase = _inicio_da_frase(texto, inicio)
+    base = max(0, inicio - janela)
+
+    m = _RE_TRANSITIVO.search(trecho)
+    if m:
+        direcao = _DIRECAO_VERBO[m.group(1)]
+        return (-direcao if m.group(2) == "prejuízo" else direcao), "variacao"
+
+    m = _RE_INTRANSITIVO.search(trecho) or _RE_SUBSTANTIVO.search(trecho)
+    if m:
+        palavra = m.group(1)
+        direcao = _DIRECAO_VERBO.get(palavra) or _DIRECAO_SUBST.get(palavra)
+        ref = None
+        if palavra in _DIRECAO_SUBST:
+            d = _RE_PREPOSICAO_DEPOIS.match(texto, fim)
+            if d:
+                seguinte = _achar_conceitos_spans(texto[d.end():d.end() + 60], _LEXICO_21)
+                palavra_res = _RE_PALAVRA_RESULTADO.match(texto[d.end():d.end() + 60].lower())
+                if seguinte and seguinte[0][0] == 0:
+                    a, b, c = seguinte[0]
+                    ref = (c, texto[d.end() + a:d.end() + b])
+                elif palavra_res:
+                    ref = (palavra_res.group(1), palavra_res.group(0))
+        if ref is None:
+            ref = _referente_antes(texto, ini_frase, base + m.start())
+        polaridade = _e_resultado(ref)
+        if polaridade is None:
+            return 0, "neutro_variacao"
+        return direcao * polaridade, "variacao"
+
+    trecho_n = re.sub(r"varia[çc][ãa]o\s+(negativ|positiv)\w*", " ", trecho)
+    if _RE_VARIACAO_SEM_DIRECAO.search(trecho_n):
+        return 0, "neutro_variacao"
+    pos_neg = _mais_proximo_no_trecho(trecho_n, _MARCA_NEG)
+    pos_pos = _mais_proximo_no_trecho(trecho_n, _MARCA_POS_21)
+    if pos_neg < 0 and pos_pos < 0:
+        return 0, "nenhum"
+    return (-1 if pos_neg > pos_pos else +1), "marcador"
+
+
 # ── Conceito: léxico fechado ──────────────────────────────────────────────────
 #
 # O mesmo léxico classifica o que a narrativa diz ("o EBITDA foi de R$ X") e
@@ -155,6 +285,13 @@ AUDITOR_METODOLOGIA = {
            "valor a um conceito do léxico e a fonte tem fatos desse conceito, o "
            "valor precisa corresponder a um deles",
 }
+VERSAO_ATUAL = "2.1"
+AUDITOR_METODOLOGIA_21 = (
+    "existência do valor na fonte, com sinal e direção do verbo; em valores "
+    "monetários, o par conceito + valor, com o conceito reconhecido por um léxico "
+    "fechado; associações conceituais duvidosas (conceito divergente, rótulo entre "
+    "parênteses conflitante, enumeração com 'respectivamente') vão a 'verificar' e "
+    "não contam como conformes")
 
 _LEXICO_CONCEITOS = [
     ("ebitda", r"\bebitda\b|lucro antes de juros, impostos, depreciação"),
@@ -204,6 +341,21 @@ _LEXICO_CONCEITOS = [
 ]
 _LEXICO_CONCEITOS = [(c, re.compile(p, re.IGNORECASE)) for c, p in _LEXICO_CONCEITOS]
 
+# Léxico da versão 2.1: só duas entradas mudam (A1 e as variantes de C1).
+_SUBSTITUICOES_21 = {
+    "tributos_sobre_lucro": r"imposto de renda(?: e contribuição social)?(?: sobre o lucro)?"
+                            r"|tributos sobre o lucro",
+    "variacao_caixa": r"aumento ?/? ?\((?:redução|diminuição)\) d[eo] caixa"
+                      r"|variação (?:líquida )?d[eo] caixa",
+}
+_LEXICO_21 = [(c, re.compile(_SUBSTITUICOES_21[c], re.IGNORECASE) if c in _SUBSTITUICOES_21 else r)
+              for c, r in _LEXICO_CONCEITOS]
+
+# Conceitos de palavra genérica, que não contam como rótulo entre parênteses (C2).
+_CONCEITOS_GENERICOS = {"lucro_liquido", "receita", "caixa"}
+# Referentes de resultado para a direção da variação (B2).
+_REFERENTES_RESULTADO = {"lucro_liquido", "caixa", "variacao_caixa"}
+
 # Campos das métricas calculadas com conceito fixo. Os demais campos com
 # valores em R$ (outros_destaques, advertencias) são frases: o conceito de
 # cada valor é extraído como o de uma frase da narrativa.
@@ -227,25 +379,80 @@ _RE_FIM_FRASE = re.compile(r"(?<!\d)[.;!?\n](?!\d)")
 _RE_ROTULO_DEPOIS = re.compile(r"\s*(?:em|de)\s+([^.;!?\n(),]{0,40})")
 _RE_PARENTESE = re.compile(r"\([^()]*\)")
 _RE_PREFIXO_CODIGO = re.compile(r"^\[\d+(?:\.\d+)*\]\s+")
+# D (2.1): o rótulo depois do valor pode abrir com crase ou aspas.
+_RE_ROTULO_DEPOIS_21 = re.compile(r"\s*(?:em|de)\s+[`\"'“”‘’]?([^.;!?\n(),]{0,40})")
 
 
-def _achar_conceitos(texto: str) -> list:
+def _achar_conceitos_spans(texto: str, lexico=None) -> list:
+    """[(início, fim, conceito)] em ordem de posição, sem sobreposição; em
+    disputa pelo mesmo trecho vence o conceito que vem antes no léxico."""
+    ocupados = []
+    for conceito, regex in (lexico or _LEXICO_CONCEITOS):
+        for m in regex.finditer(texto):
+            if any(m.start() < fim and ini < m.end() for ini, fim, _ in ocupados):
+                continue
+            ocupados.append((m.start(), m.end(), conceito))
+    return sorted(ocupados)
+
+
+def _achar_conceitos(texto: str, lexico=None) -> list:
     """[(posição, conceito)] em ordem de posição, sem sobreposição; em disputa
     pelo mesmo trecho vence o conceito que vem antes no léxico."""
-    ocupados, achados = [], []
-    for conceito, regex in _LEXICO_CONCEITOS:
-        for m in regex.finditer(texto):
-            if any(m.start() < fim and ini < m.end() for ini, fim in ocupados):
-                continue
-            ocupados.append((m.start(), m.end()))
-            achados.append((m.start(), conceito))
-    return sorted(achados)
+    return [(ini, c) for ini, _, c in _achar_conceitos_spans(texto, lexico)]
 
 
-def _conceito_do_nome(nome: str) -> Optional[str]:
+def _conceito_do_nome(nome: str, lexico=None) -> Optional[str]:
     """Conceito de um nome de conta ("[3.05] Resultado Antes do...") ou None."""
-    achados = _achar_conceitos(_RE_PREFIXO_CODIGO.sub("", nome))
+    achados = _achar_conceitos(_RE_PREFIXO_CODIGO.sub("", nome), lexico)
     return achados[0][1] if achados else None
+
+
+def _inicio_da_frase(texto: str, inicio: int) -> int:
+    return max((m.end() for m in _RE_FIM_FRASE.finditer(texto, 0, inicio)), default=0)
+
+
+def _apagar_parenteses_21(trecho: str, lexico) -> str:
+    """Apaga parênteses fechados (explicações), preservando os que fazem parte
+    de uma expressão do léxico ("Aumento (Redução) de Caixa", C1). Depois,
+    descarta o que vem antes de um ')' solto (parêntese aberto antes do trecho)."""
+    protegidos = [(m.start(), m.end()) for _, rx in lexico if r"\(" in rx.pattern
+                  for m in rx.finditer(trecho)]
+
+    def dentro(i, j):
+        return any(a <= i and j <= b for a, b in protegidos)
+
+    trecho = _RE_PARENTESE.sub(
+        lambda m: m.group(0) if dentro(m.start(), m.end()) else " " * len(m.group(0)), trecho)
+    soltos = [i for i, ch in enumerate(trecho) if ch == ")" and not dentro(i, i + 1)]
+    return (" " * (soltos[-1] + 1) + trecho[soltos[-1] + 1:]) if soltos else trecho
+
+
+def _parenteses_fechados(trecho: str, lexico) -> list:
+    """Conteúdos dos parênteses fechados do trecho que não fazem parte de uma
+    expressão do léxico."""
+    protegidos = [(m.start(), m.end()) for _, rx in lexico if r"\(" in rx.pattern
+                  for m in rx.finditer(trecho)]
+    return [m.group(0)[1:-1] for m in _RE_PARENTESE.finditer(trecho)
+            if not any(a <= m.start() and m.end() <= b for a, b in protegidos)]
+
+
+def _conceito_reivindicado_21(texto: str, inicio: int, fim: int) -> Optional[str]:
+    """Versão 2.1 de _conceito_reivindicado: léxico 2.1 (A1, C1), rótulo
+    depois do valor entre crases ou aspas (D) e parênteses do léxico
+    preservados (C1). O restante é igual ao da 2.0."""
+    depois = _RE_ROTULO_DEPOIS_21.match(texto, fim)
+    if depois:
+        achados = _achar_conceitos(depois.group(1), _LEXICO_21)
+        if achados and achados[0][0] <= 12:
+            return achados[0][1]
+    ini = _inicio_da_frase(texto, inicio)
+    abre = texto.rfind("(", ini, inicio)
+    if abre > texto.rfind(")", ini, inicio):
+        trecho = texto[abre + 1:inicio]
+    else:
+        trecho = _apagar_parenteses_21(texto[ini:inicio], _LEXICO_21)
+    achados = _achar_conceitos(trecho, _LEXICO_21)
+    return achados[-1][1] if achados else None
 
 
 def _conceito_reivindicado(texto: str, inicio: int, fim: int) -> Optional[str]:
@@ -287,7 +494,7 @@ def _fatos_do_documento(secoes_doc: List) -> tuple:
     return [(v, o) for v, o, _ in moedas], pcts
 
 
-def _fatos_do_documento_com_conceito(secoes_doc: List) -> tuple:
+def _fatos_do_documento_com_conceito(secoes_doc: List, lexico=None) -> tuple:
     """Como _fatos_do_documento, com moedas (valor, origem, conceito): o
     conceito vem do nome da conta."""
     moedas, pcts = [], []
@@ -297,7 +504,7 @@ def _fatos_do_documento_com_conceito(secoes_doc: List) -> tuple:
             if not m:
                 continue
             nome = m.group(1).strip()
-            conceito = _conceito_do_nome(nome)
+            conceito = _conceito_do_nome(nome, lexico)
             atual, anterior = float(m.group(2)), float(m.group(3))
             if atual != 0:
                 moedas.append((atual, f'documento CVM: "{nome}" = {_fmt_mil(atual)} (R$ mil)',
@@ -323,7 +530,7 @@ def _fatos_dos_dados(dados: dict) -> tuple:
     return [(v, o) for v, o, _ in moedas], pcts, razoes, reais
 
 
-def _fatos_dos_dados_com_conceito(dados: dict) -> tuple:
+def _fatos_dos_dados_com_conceito(dados: dict, v21: bool = False) -> tuple:
     """Como _fatos_dos_dados, com moedas (valor, origem, conceito). O conceito
     vem do campo (receita_principal, endividamento.divida_bruta...), do nome da
     conta nos itens de demonstracoes_resumidas ou, nos campos em texto livre
@@ -335,7 +542,8 @@ def _fatos_dos_dados_com_conceito(dados: dict) -> tuple:
             origem = f"métrica calculada: {caminho}" if caminho else "métrica calculada"
             for m in _RE_MOEDA.finditer(obj):
                 v = _moeda_para_mil(_num_br(m.group(2)), m.group(3))
-                c = conceito or _conceito_reivindicado(obj, m.start(), m.end())
+                c = conceito or (_conceito_reivindicado_21 if v21 else _conceito_reivindicado)(
+                    obj, m.start(), m.end())
                 moedas.append((-v if m.group(1) else v, origem, c))
             sem_moeda = _RE_MOEDA.sub(" ", obj)
             for m in _RE_REAIS.finditer(sem_moeda):
@@ -350,7 +558,7 @@ def _fatos_dos_dados_com_conceito(dados: dict) -> tuple:
                 _varrer(x, caminho, conceito)
         elif isinstance(obj, dict):
             if isinstance(obj.get("conta"), str):
-                conceito = _conceito_do_nome(obj["conta"])
+                conceito = _conceito_do_nome(obj["conta"], _LEXICO_21 if v21 else None)
             for k, x in obj.items():
                 c = (_CONCEITO_POR_BLOCO.get(k) if not caminho else None) \
                     or _CONCEITO_POR_CAMPO.get(k) or conceito
@@ -378,12 +586,14 @@ def _match_moeda(valor_mil: float, sinal: int, fatos: list) -> tuple:
     return veredito, motivo, (fato[0] if fato else None), (fato[1] if fato else None)
 
 
-def _match_moeda_fato(valor_mil: float, sinal: int, fatos: list) -> tuple:
+def _match_moeda_fato(valor_mil: float, sinal: int, fatos: list,
+                      fmt: Callable = formatar_moeda_legado) -> tuple:
     """Como _match_moeda, devolvendo a tupla inteira do fato escolhido
-    ((valor, origem) ou (valor, origem, conceito)).
+    ((valor, origem) ou (valor, origem, conceito)). fmt é a forma canônica
+    usada na comparação por arredondamento (a legada reproduz 1.0 e 2.0).
     Retorna (veredito, motivo, fato)."""
     def _bate(v, f, rel):
-        return rel <= 0.005 or formatar_moeda(abs(v)) == formatar_moeda(abs(f))
+        return rel <= 0.005 or fmt(abs(v)) == fmt(abs(f))
 
     melhor = melhor_ok = None            # tupla do fato
     rel_melhor = rel_ok = float("inf")
@@ -470,26 +680,205 @@ def _conferir_conceito(texto, m, valor_mil, sinal, veredito, motivo, fato, fatos
             motivo = (f'o texto atribui o valor a "{reivindicado}", mas ele corresponde a '
                       f'"{fato[2] or "fato sem conceito identificado"}" ({fato[1]}); '
                       f'o fato mais próximo de "{reivindicado}" é '
-                      f'{formatar_moeda(fato_c[0])} ({fato_c[1]})')
+                      f'{formatar_moeda_legado(fato_c[0])} ({fato_c[1]})')
     extra = {"conceito_reivindicado": reivindicado,
              "conceito_do_fato": fato[2] if fato is not None else None,
              "verificacao_conceitual": situacao}
     return veredito, motivo, fato, extra
 
 
+# C2: um parêntese conta como rótulo alternativo só quando começa pelo nome de
+# um conceito específico ("(EBITDA aproximado, ...)", "(liquidez total)").
+# Glosas definicionais ("(receitas financeiras ... menos despesas
+# financeiras)", "(dívida bruta menos o dinheiro disponível)") e explicações
+# que não começam por um conceito não contam.
+_RE_GLOSA_FORMULA = re.compile(r"\b(?:menos|mais)\b|[+−]|\s-\s", re.IGNORECASE)
+
+
+def _conceitos_entre_parenteses(texto: str, inicio: int, ini_seg: int) -> list:
+    """Rótulos alternativos (C2) entre parênteses fechados de ini_seg até o valor."""
+    achados = []
+    for conteudo in _parenteses_fechados(texto[ini_seg:inicio], _LEXICO_21):
+        if _RE_GLOSA_FORMULA.search(conteudo):
+            continue
+        limpo = conteudo.lstrip(" `\"'“”‘’")
+        conceitos = _achar_conceitos(limpo, _LEXICO_21)
+        if not conceitos or conceitos[0][0] > 0:
+            continue
+        c = conceitos[0][1]
+        if c not in _CONCEITOS_GENERICOS and c not in achados:
+            achados.append(c)
+    return achados
+
+
+_RE_ENTRE_VALORES = re.compile(r"\s*(?:,\s*(?:e\s+)?|e\s+)$")
+_RE_RESPECTIVAMENTE = re.compile(r"\s*,?\s*respectivamente\b", re.IGNORECASE)
+
+
+def _enumeracao_ambigua(texto, m, ini_frase, reivindicado, valor_mil, sinal, fatos, fmt):
+    """R: o valor faz parte de uma enumeração "R$ X e R$ Y, respectivamente";
+    devolve o outro rótulo listado antes do grupo ao qual o valor corresponde
+    (ou None). Os rótulos são procurados entre o valor anterior ao grupo e o
+    primeiro valor do grupo, na mesma frase."""
+    moedas = list(_RE_MOEDA.finditer(texto))
+    i = next((k for k, x in enumerate(moedas) if x.start() == m.start()), None)
+    if i is None:
+        return None
+    a = b = i
+    while a > 0 and _RE_ENTRE_VALORES.fullmatch(texto[moedas[a - 1].end():moedas[a].start()]):
+        a -= 1
+    while b + 1 < len(moedas) and _RE_ENTRE_VALORES.fullmatch(
+            texto[moedas[b].end():moedas[b + 1].start()]):
+        b += 1
+    if a == b or not _RE_RESPECTIVAMENTE.match(texto, moedas[b].end()):
+        return None
+    ini = max(ini_frase, moedas[a - 1].end() if a > 0 else 0)
+    trecho = _apagar_parenteses_21(texto[ini:moedas[a].start()], _LEXICO_21)
+    for _, c in reversed(_achar_conceitos(trecho, _LEXICO_21)):
+        if c == reivindicado:
+            continue
+        do_c = [f for f in fatos if f[2] == c]
+        if do_c and _match_moeda_fato(valor_mil, sinal, do_c, fmt)[0] == "CONFERE":
+            return c
+    return None
+
+
+def _conferir_conceito_21(texto, m, valor_mil, sinal, veredito, motivo, fato, fatos, fmt,
+                          ini_seg) -> tuple:
+    """
+    Versão 2.1 do par conceito + valor. Como na 2.0, só atua sobre um valor
+    cuja existência, magnitude e sinal conferem (CONFERE); divergências
+    objetivas ficam como estão. Acrescenta a classe "verificar" (via
+    alerta_conceitual) para: conceito divergente; enumeração com
+    "respectivamente" (R); rótulo entre parênteses de outro conceito quando o
+    valor corresponde a só um dos dois rótulos (C2).
+    Retorna (veredito, motivo, fato, campos extras da verificação).
+    """
+    reivindicado = _conceito_reivindicado_21(texto, m.start(), m.end())
+    do_conceito = [f for f in fatos if f[2] == reivindicado] if reivindicado else []
+    alerta = None
+    if reivindicado is None:
+        situacao = "conceito_nao_identificado"
+    elif not do_conceito:
+        situacao = "conceito_sem_fato_na_fonte"
+    else:
+        situacao = "verificado"
+        v_c, _, fato_c = _match_moeda_fato(valor_mil, sinal, do_conceito, fmt)
+        if v_c == "CONFERE":
+            veredito, motivo, fato = v_c, None, fato_c
+        elif veredito == "CONFERE":
+            veredito = "DIVERGENTE"
+            outro = _enumeracao_ambigua(texto, m, _inicio_da_frase(texto, m.start()),
+                                        reivindicado, valor_mil, sinal, fatos, fmt)
+            if outro:
+                alerta = "enumeracao"
+                motivo = (f'enumeração com "respectivamente": o rótulo mais próximo é '
+                          f'"{reivindicado}", mas o valor corresponde a "{outro}", outro rótulo da '
+                          f'frase ({fato[1]}); a associação entre rótulos e valores não foi '
+                          f'verificada e precisa de leitura humana')
+            else:
+                alerta = "conceito_divergente"
+                motivo = (f'o texto atribui o valor a "{reivindicado}", mas ele corresponde a '
+                          f'"{fato[2] or "fato sem conceito identificado"}" ({fato[1]}); '
+                          f'o fato mais próximo de "{reivindicado}" é '
+                          f'{fmt(fato_c[0])} ({fato_c[1]})')
+    if reivindicado and (veredito == "CONFERE" or alerta == "conceito_divergente"):
+        for c in _conceitos_entre_parenteses(texto, m.start(), ini_seg):
+            if c == reivindicado:
+                continue
+            do_c = [f for f in fatos if f[2] == c]
+            if not do_c:
+                continue
+            ok_par = _match_moeda_fato(valor_mil, sinal, do_c, fmt)[0] == "CONFERE"
+            ok_rei = veredito == "CONFERE"
+            if ok_par == ok_rei:
+                continue
+            if ok_rei:
+                veredito = "DIVERGENTE"
+                motivo = (f'rótulos conflitantes: o valor corresponde a "{reivindicado}" '
+                          f'({fato[1]}), mas o texto também o chama, entre parênteses, de '
+                          f'"{c}", a que ele não corresponde; precisa de leitura humana')
+            else:
+                motivo += (f'; o rótulo entre parênteses ("{c}") corresponde ao valor, e a '
+                           f'associação precisa de leitura humana')
+            alerta = "rotulo_entre_parenteses"
+            break
+    extra = {"conceito_reivindicado": reivindicado,
+             "conceito_do_fato": fato[2] if fato is not None else None,
+             "verificacao_conceitual": situacao,
+             "alerta_conceitual": alerta}
+    return veredito, motivo, fato, extra
+
+
+_CLASSES_OBJETIVAS = ("nao_encontrado", "sinal_incompativel", "valor_divergente",
+                      "fora_da_base_calculada", "direcao_incompativel")
+
+
+def _classe(v: dict) -> str:
+    """Classe da verificação na versão 2.1 (severidade para o selo)."""
+    veredito, motivo = v["veredito"], v.get("motivo") or ""
+    if veredito == "IGNORADO":
+        return "nao_aplicavel"
+    if veredito == "CONFERE":
+        return "conforme"
+    if veredito == "NAO_ENCONTRADO":
+        return "nao_encontrado"
+    if v.get("alerta_conceitual"):
+        return "verificar"
+    if motivo.startswith("sinal incompatível"):
+        return "sinal_incompativel"
+    if motivo.startswith("direção do verbo"):
+        return "direcao_incompativel"
+    if motivo.startswith("não consta nas métricas"):
+        return "fora_da_base_calculada"
+    return "valor_divergente"
+
+
+def _selo(total: int, conferem: int, objetivas: int, verificar: int, nao_encontrados: int) -> dict:
+    """Nível e textos do selo da 2.1: a cor é a da pior classe presente."""
+    if total == 0:
+        return {"nivel": "neutro", "titulo": "Nenhum valor auditável no texto",
+                "detalhe": "a narrativa não cita valores que o auditor reconheça"}
+    titulo = f"{conferem} de {total} valores conferem com a fonte"
+    if objetivas == 0 and verificar == 0:
+        return {"nivel": "verde",
+                "titulo": (f"Todos os {total} valores verificados conferem com a fonte"
+                           if total > 1 else "O valor verificado confere com a fonte"),
+                "detalhe": "sem divergências nem itens a verificar"}
+    pend = f"{verificar} a verificar por um leitor"
+    if objetivas == 0:
+        return {"nivel": "amarelo", "titulo": titulo, "detalhe": pend}
+    nivel = "vermelho" if nao_encontrados > 0 or objetivas / total > 0.10 else "laranja"
+    detalhe = f"{objetivas} " + ("divergência objetiva" if objetivas == 1 else "divergências objetivas")
+    if verificar:
+        detalhe += " · " + pend
+    return {"nivel": nivel, "titulo": titulo, "detalhe": detalhe}
+
+
 # ── Auditoria principal ───────────────────────────────────────────────────────
 
 def auditar_narrativa(secoes_narrativa: dict, secoes_doc: List, dados: dict,
-                      verificar_conceito: bool = True) -> dict:
+                      verificar_conceito: bool = True, versao: Optional[str] = None) -> dict:
     """
     Confere cada número citado nas seções da narrativa contra a base de fatos.
     Retorna {"verificacoes": [...], "resumo": {...}}. Cada verificação carrega
     a origem do fato usado (linha do documento CVM ou métrica calculada).
-    verificar_conceito=False reproduz a versão 1.0 do auditor (só existência
-    do valor), usada nos experimentos anteriores à validação manual do TCC 2.
+
+    versao: "1.0", "2.0" ou "2.1". Sem versao, verificar_conceito=True usa a
+    versão atual (2.1) e verificar_conceito=False reproduz a 1.0 (só
+    existência do valor), usada nos experimentos anteriores à validação
+    manual do TCC 2. As versões 1.0 e 2.0 reproduzem as trilhas gravadas,
+    inclusive a formatação monetária anterior à correção A.2.
     """
-    doc_moedas, doc_pcts = _fatos_do_documento_com_conceito(secoes_doc)
-    dd_moedas, dd_pcts, dd_razoes, dd_reais = _fatos_dos_dados_com_conceito(dados)
+    if versao is None:
+        versao = VERSAO_ATUAL if verificar_conceito else "1.0"
+    if versao not in ("1.0", "2.0", "2.1"):
+        raise ValueError(f"versão do auditor desconhecida: {versao!r}")
+    verificar_conceito = versao != "1.0"
+    v21 = versao == "2.1"
+    fmt = formatar_moeda if v21 else formatar_moeda_legado
+    doc_moedas, doc_pcts = _fatos_do_documento_com_conceito(secoes_doc, _LEXICO_21 if v21 else None)
+    dd_moedas, dd_pcts, dd_razoes, dd_reais = _fatos_dos_dados_com_conceito(dados, v21)
     fatos_conceito = doc_moedas + dd_moedas
     fatos_moedas = [(v, o) for v, o, _ in fatos_conceito]
 
@@ -515,16 +904,28 @@ def auditar_narrativa(secoes_narrativa: dict, secoes_doc: List, dados: dict,
             continue
 
         # 1. Moedas com unidade — magnitude + sinal reivindicado (+ conceito)
+        fim_anterior = 0
         for m in _RE_MOEDA.finditer(texto):
             valor_mil = _moeda_para_mil(_num_br(m.group(2)), m.group(3))
-            sinal = -1 if m.group(1) else _sinal_contexto(texto, m.start())
-            veredito, motivo, fato = _match_moeda_fato(valor_mil, sinal, fatos_conceito)
+            if v21:
+                sinal, origem_sinal = ((-1, "explicito") if m.group(1)
+                                       else _sinal_contexto_21(texto, m.start(), m.end()))
+            else:
+                sinal = -1 if m.group(1) else _sinal_contexto(texto, m.start())
+            veredito, motivo, fato = _match_moeda_fato(valor_mil, sinal, fatos_conceito, fmt)
             extra = None
-            if verificar_conceito:
+            if v21:
+                ini_seg = max(_inicio_da_frase(texto, m.start()), fim_anterior)
+                veredito, motivo, fato, extra = _conferir_conceito_21(
+                    texto, m, valor_mil, sinal, veredito, motivo, fato, fatos_conceito, fmt,
+                    ini_seg)
+                extra = {"sinal_origem": origem_sinal, **extra}
+            elif verificar_conceito:
                 veredito, motivo, fato, extra = _conferir_conceito(
                     texto, m, valor_mil, sinal, veredito, motivo, fato, fatos_conceito)
+            fim_anterior = m.end()
             _registrar(nome_secao, m.group(0).strip(), "moeda", veredito, motivo,
-                       formatar_moeda(fato[0]) if fato is not None else None,
+                       fmt(fato[0]) if fato is not None else None,
                        fato[1] if fato is not None else None, extra)
 
         # 2. Valores "R$ X" sem unidade — contexto didático por R$ 100
@@ -555,7 +956,7 @@ def auditar_narrativa(secoes_narrativa: dict, secoes_doc: List, dados: dict,
             if fato_mil is not None and rel_mil <= 0.005:
                 _registrar(nome_secao, m.group(0).strip(), "reais", "DIVERGENTE",
                            "valor em R$ mil citado sem conversão de escala",
-                           formatar_moeda(fato_mil), origem_mil)
+                           fmt(fato_mil), origem_mil)
             else:
                 _registrar(nome_secao, m.group(0).strip(), "reais", "NAO_ENCONTRADO", None,
                            f"R$ {fato}".replace(".", ",") if fato is not None else None, origem)
@@ -584,6 +985,9 @@ def auditar_narrativa(secoes_narrativa: dict, secoes_doc: List, dados: dict,
                        f"{fato} vezes".replace(".", ",") if fato is not None else None, origem)
 
     # ── Resumo ──
+    if v21:
+        for v in verificacoes:
+            v["classe"] = _classe(v)
     contadas = [v for v in verificacoes if v["veredito"] != "IGNORADO"]
     conferem = sum(1 for v in contadas if v["veredito"] == "CONFERE")
     resumo = {
@@ -595,9 +999,10 @@ def auditar_narrativa(secoes_narrativa: dict, secoes_doc: List, dados: dict,
         "escopo": "Verifica valores monetários, percentuais e razões citados no texto, "
                   "com sinal e direção. Não verifica afirmações qualitativas nem números "
                   "por extenso.",
-        "auditor": {"versao": AUDITOR_VERSAO[verificar_conceito],
+        "auditor": {"versao": versao,
                     "verificar_conceito": verificar_conceito,
-                    "metodologia": AUDITOR_METODOLOGIA[verificar_conceito]},
+                    "metodologia": (AUDITOR_METODOLOGIA_21 if v21
+                                    else AUDITOR_METODOLOGIA[verificar_conceito])},
     }
     if verificar_conceito:
         moedas = [v for v in contadas if v["tipo"] == "moeda"]
@@ -615,4 +1020,31 @@ def auditar_narrativa(secoes_narrativa: dict, secoes_doc: List, dados: dict,
                             "(valor individual citado como consolidado); percentuais e "
                             "razões seguem só a verificação de existência",
         }
+    if v21:
+        por_classe = {}
+        for v in verificacoes:
+            por_classe[v["classe"]] = por_classe.get(v["classe"], 0) + 1
+        objetivas = sum(por_classe.get(c, 0) for c in _CLASSES_OBJETIVAS)
+        verificar = por_classe.get("verificar", 0)
+        vc = resumo["verificacao_conceitual"]
+        moedas = [v for v in contadas if v["tipo"] == "moeda"]
+        alertas = [v.get("alerta_conceitual") for v in moedas]
+        vc["divergencias_de_conceito"] = verificar
+        vc["alertas_conceituais"] = {a: alertas.count(a) for a in
+                                     ("conceito_divergente", "rotulo_entre_parenteses", "enumeracao")}
+        vc["sinal_origem"] = {o: sum(1 for v in moedas if v["sinal_origem"] == o) for o in
+                              ("explicito", "variacao", "neutro_variacao", "marcador", "nenhum")}
+        resumo.update({
+            "divergencias_objetivas": objetivas,
+            "para_verificar":         verificar,
+            "nao_aplicaveis":         por_classe.get("nao_aplicavel", 0),
+            "por_classe":             por_classe,
+            "selo": _selo(len(contadas), conferem, objetivas, verificar,
+                          por_classe.get("nao_encontrado", 0)),
+        })
+        resumo["escopo"] = ("Verifica valores monetários, percentuais e razões citados no texto, "
+                            "com sinal e direção; em valores monetários, também o conceito, quando "
+                            "reconhecido pelo léxico. Itens a verificar não contam como conformes. "
+                            "Não verifica período, base contábil, correção das métricas calculadas, "
+                            "interpretação causal, afirmações qualitativas nem números por extenso.")
     return {"verificacoes": verificacoes, "resumo": resumo}

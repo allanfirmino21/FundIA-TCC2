@@ -6,6 +6,11 @@
 # Resultado Financeiro e dos Tributos" (EBIT, R$ 26,76 milhões), e a versão
 # 1.0 do auditor deu CONFERE porque o valor existe na fonte.
 #
+# Desde a versão 2.1 (02/12/2026), o padrão de auditar_narrativa é a 2.1;
+# este arquivo continua fixando o comportamento da 2.0 e passa versao="2.0"
+# nas chamadas que antes usavam o padrão. Os testes da 2.1 estão em
+# tests/test_auditoria_21.py.
+#
 # Execução (na raiz do projeto):
 #   python -m unittest tests.test_auditoria_conceito -v
 
@@ -52,7 +57,7 @@ class _Base(unittest.TestCase):
 
     def moeda(self, frase, verificar_conceito=True):
         res = auditar_narrativa({"TESTE": frase}, self.secoes, self.analise["dados_extraidos"],
-                                verificar_conceito=verificar_conceito)
+                                versao="2.0" if verificar_conceito else "1.0")
         moedas = [v for v in res["verificacoes"] if v["tipo"] == "moeda"]
         self.assertEqual(len(moedas), 1, frase)
         return moedas[0]
@@ -107,7 +112,8 @@ class TestErroPlantadoZAMP3(_Base):
                            "foi de R$ 289,21 milhões.", "ebitda")
 
     def test_reauditoria_da_narrativa_muda_so_esse_numero(self):
-        novo = auditar_narrativa(self.analise["secoes"], self.secoes, self.analise["dados_extraidos"])
+        novo = auditar_narrativa(self.analise["secoes"], self.secoes, self.analise["dados_extraidos"],
+                                 versao="2.0")
         mudancas = [(a["trecho"], a["veredito"], b["veredito"])
                     for a, b in zip(self.congelada["verificacoes"], novo["verificacoes"])
                     if a["veredito"] != b["veredito"]]
@@ -271,7 +277,8 @@ class TestComparabilidade(unittest.TestCase):
         for pasta in PASTAS:
             analise, secoes, _ = _artefatos(pasta)
             args = (analise["secoes"], secoes, analise["dados_extraidos"])
-            v1, v2 = auditar_narrativa(*args, verificar_conceito=False), auditar_narrativa(*args)
+            v1, v2 = (auditar_narrativa(*args, verificar_conceito=False),
+                      auditar_narrativa(*args, versao="2.0"))
             self.assertEqual(len(v1["verificacoes"]), len(v2["verificacoes"]))
             for a, b in zip(v1["verificacoes"], v2["verificacoes"]):
                 if b["tipo"] != "moeda" or b["verificacao_conceitual"] != "verificado":
@@ -282,14 +289,16 @@ class TestComparabilidade(unittest.TestCase):
         mudancas = []
         for pasta in PASTAS:
             analise, secoes, congelada = _artefatos(pasta)
-            v2 = auditar_narrativa(analise["secoes"], secoes, analise["dados_extraidos"])
+            v2 = auditar_narrativa(analise["secoes"], secoes, analise["dados_extraidos"],
+                                   versao="2.0")
             mudancas += [(pasta, b["trecho"]) for a, b in zip(congelada["verificacoes"], v2["verificacoes"])
                          if a["veredito"] != b["veredito"]]
         self.assertEqual(mudancas, [("ZAMP3_ITR_2026-06-30_v1_pos_prompt2", "R$ 289,21 milhões")])
 
     def test_resumo_registra_versao_e_cobertura(self):
         analise, secoes, _ = _artefatos("ZAMP3_ITR_2026-06-30_v1_pos_prompt2")
-        r = auditar_narrativa(analise["secoes"], secoes, analise["dados_extraidos"])["resumo"]
+        r = auditar_narrativa(analise["secoes"], secoes, analise["dados_extraidos"],
+                              versao="2.0")["resumo"]
         self.assertEqual(r["auditor"]["versao"], "2.0")
         self.assertTrue(r["auditor"]["verificar_conceito"])
         c = r["verificacao_conceitual"]
@@ -306,7 +315,8 @@ class TestComparabilidade(unittest.TestCase):
         # Banco: EBITDA é nao_aplicavel, não há fato de EBITDA na fonte.
         analise, secoes, _ = _artefatos("BBAS3_ITR_2026-06-30_v1_pos_prompt2")
         frase = {"T": "O EBITDA foi de R$ 6,36 bilhões."}
-        v2 = auditar_narrativa(frase, secoes, analise["dados_extraidos"])["verificacoes"][0]
+        v2 = auditar_narrativa(frase, secoes, analise["dados_extraidos"],
+                               versao="2.0")["verificacoes"][0]
         v1 = auditar_narrativa(frase, secoes, analise["dados_extraidos"],
                                verificar_conceito=False)["verificacoes"][0]
         self.assertEqual(v2["verificacao_conceitual"], "conceito_sem_fato_na_fonte")

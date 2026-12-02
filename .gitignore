@@ -96,3 +96,7 @@ redacao_tcc2/
 /auditoria_execucao_*/
 /Auditoria_FundIA_*.pdf
 /CONCLUSOES_CONSOLIDADAS_AUDITORIAS_FUNDIA.md
+
+# Página construída da conferência offline do auditor 2.1 (reconstruível com
+# npx vite build --config vite.offline.config.js, em frontend/)
+avaliacao/reauditoria_auditor_21_2026-12-02/interface/build/

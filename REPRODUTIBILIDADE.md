@@ -1,7 +1,7 @@
 # Guia de reprodutibilidade do FundIA (TCC 2)
 
 Este guia liga cada avaliação do TCC 2 ao estado do código em que ela foi executada, aos scripts
-e procedimentos usados e aos artefatos preservados. Ele segue o Quadro [m3] do trabalho
+e procedimentos usados e aos artefatos preservados. Ele segue o Quadro D.1 do trabalho
 ("Versões do sistema usadas em cada avaliação").
 
 **Commits citados.** Os identificadores de commit deste guia (como `75dbfc4`) pertencem ao
@@ -17,8 +17,14 @@ histórico de desenvolvimento, publicado desde 01/12/2026 nos ramos `historico-d
   executada no estado vigente naquele momento (seção 2).
 - **`f41137d` é a versão documentada.** É o estado representado na Figura 1 do TCC 2. Nele, o
   código do sistema (`modulos/`, `api.py`, `app.py`, `config.py`, `frontend/`) é idêntico ao do
-  commit `777b256` (27/09/2026), a última alteração de código. Os commits seguintes alteram
-  apenas scripts de avaliação, artefatos e documentação.
+  commit `777b256` (27/09/2026), a última alteração de código das avaliações. Os commits
+  seguintes do histórico alteram apenas scripts de avaliação, artefatos e documentação.
+- **A versão padrão do auditor mudou na `v1.1.0`.** Desde então, `auditar_narrativa` usa o
+  auditor 2.1 quando nenhuma versão é indicada, e `formatar_moeda` escreve o singular de 1,00 a
+  1,99. Protocolos históricos que chamam o auditor pela versão padrão (como
+  `avaliacao/experimento_flash_pro.py`) devem ser reproduzidos nos estados correspondentes
+  (tabela ao fim da seção 2), ou com `versao="1.0"` ou `"2.0"`, e não com a versão mais recente.
+  As versões 1.0 e 2.0 reproduzem as trilhas gravadas, inclusive a formatação anterior.
 - **Artefatos congelados.** As saídas das avaliações estão versionadas, a maioria com SHA-256
   registrado. Em 20/11/2026, os hashes conferiram com os arquivos:
   - 100 em `avaliacao/ragas/coleta_tcc2/SHA256_COLETA.txt`;
@@ -42,7 +48,7 @@ histórico de desenvolvimento, publicado desde 01/12/2026 nos ramos `historico-d
 | Validação manual, terceira rodada (4.2) | `c5f4464`, com alterações não versionadas depois registradas no commit `269f3f1`; versão 3 da instrução | 2.0 | Gemini 2.5 Flash | idem | idem | `avaliacao/validacao_manual/*_v1_pos_decomposicao_v2/`; `avaliacao/validacao_manual/RELATORIO_correcao_causalidade.md` |
 | Respostas diretas, protocolo RAGAS (4.5) | Sistema em `777b256`; executor da coleta em `fb13ba8`; protocolo pré-registrado em `b17ea73`; conjunto de avaliação congelado em `a3f424f` | não se aplica | Gemini 2.5 Flash na resposta e como juiz | ITR de 30/06/2026, versão mais recente de cada companhia | `avaliacao/ragas/coletar_respostas_tcc2.py`; `avaliacao/ragas/avaliar_respostas_tcc2.py`; `avaliacao/ragas/exatidao.py`; `avaliacao/ragas/comportamento.py` | `avaliacao/ragas/dataset_tcc2.json`; `avaliacao/ragas/coleta_tcc2/`; `avaliacao/ragas/avaliacao_tcc2/` |
 | Execução exploratória (4.2.2) | `8bf3994` | 2.0 | Gemini 2.5 Flash | ITR de 30/06/2026, versão 1 | Execução avulsa, fora de protocolo | `avaliacao/execucao_exploratoria_2026-10-18/` |
-| Demonstração funcional da aplicação web (3.1.5 e 4.1) | `f41137d`, sem alteração de código | 2.0 | Gemini 2.5 Flash | ITR de 30/09/2026 da WEGE3, versão 1 (o mais recente na data) | `api.py` e `frontend/`; capturas por `capturar_telas.py` | `avaliacao/demonstracao_web_2026-11-11/` |
+| Demonstração funcional da aplicação web (3.1.2 e 4.1) | `f41137d`, sem alteração de código | 2.0 | Gemini 2.5 Flash | ITR de 30/09/2026 da WEGE3, versão 1 (o mais recente na data) | `api.py` e `frontend/`; capturas por `capturar_telas.py` | `avaliacao/demonstracao_web_2026-11-11/` |
 
 **Versões da instrução de redação** (`PROMPT_NARRATIVA`, em `modulos/prompt2.py`)
 
@@ -62,7 +68,8 @@ ao longo do histórico; cada estado é representado pelo seu `modulos/`.
 | `183e69f` e `504ce6d` | `estados_avaliados/183e69f/modulos/` |
 | `e4d96e1` e `c5f4464` | `estados_avaliados/e4d96e1/modulos/` |
 | `269f3f1` | `estados_avaliados/269f3f1/modulos/` |
-| `777b256` em diante (inclui `8bf3994` e `f41137d`) | `modulos/` da raiz |
+| `777b256` em diante (inclui `8bf3994` e `f41137d`) | `estados_avaliados/777b256/modulos/` (até a `v1.0.1`, `modulos/` da raiz) |
+| `v1.1.0` (auditor 2.1, posterior às avaliações) | `modulos/` da raiz |
 
 ## 3. Detalhes por avaliação
 
@@ -193,7 +200,11 @@ resultados, estão em `analises_retrospectivas/` desde 01/12/2026:
   congeladas da avaliação RAGAS.
 
 Nenhuma das duas chama API. Os originais estão preservados byte a byte, com o manifesto; as
-instruções de reprodução estão em `analises_retrospectivas/PUBLICACAO.md`.
+instruções de reprodução estão em `analises_retrospectivas/PUBLICACAO.md`. Desde a `v1.1.0`, a
+reauditoria contrafactual exige o checkout da `v1.0.1` ou o invólucro
+`avaliacao/reauditoria_auditor_21_2026-12-02/reproduzir_a1_formatacao_legada.py`: as cópias do
+auditor 2.0 importam `formatar_moeda` do repositório, e a forma corrigida muda as cadeias das
+trilhas, sem mudar vereditos.
 
 ### 3.8 Histórico de desenvolvimento
 
@@ -212,6 +223,31 @@ imprimir o SHA-256 registrado em `execucao.json` da terceira rodada (`83eac381�
 ao GitHub, o bundle da release `v1.0.1` permite as mesmas conferências (`PROVENIENCIA.md`,
 seção 1).
 
+### 3.9 Avaliação exploratória do auditor 2.1 (v1.1.0)
+
+Avaliação posterior às avaliações do TCC 2, sobre narrativas já conhecidas, feita depois que os
+casos motivaram as correções; não é validação independente. Protocolo e critérios foram fixados
+antes da implementação. Pasta: `avaliacao/reauditoria_auditor_21_2026-12-02/` (o `REGISTRO.md`
+traz os SHA-256 dos insumos e dos resultados). Na raiz do repositório:
+
+```
+python -B avaliacao/reauditoria_auditor_21_2026-12-02/reauditar.py
+python -B avaliacao/reauditoria_auditor_21_2026-12-02/experimentos_sinteticos.py
+```
+
+Resultado esperado em `resultado_reauditoria.json`: as 19 auditorias congeladas reproduzidas com
+a versão gravada (1.0 ou 2.0); nas seis narrativas da segunda e da terceira rodadas, 15 dos 17
+falsos alarmes da 2.0 eliminados por correções de detecção e 2 encaminhados como "a verificar"
+(conformes de 274/291 para 289/291); nenhuma divergência objetiva nova nas 19 narrativas. Em
+`resultado_experimentos_sinteticos.json`: 123 de 400 valores monetários aceitos nas três versões,
+num desenho que não exercita as regras novas de conceito e de sinal. Os campos de data e de
+SHA-256 do código podem diferir.
+
+A interface foi conferida offline, com respostas gravadas e sem API: em `frontend/`,
+`npx vite build --config vite.offline.config.js` reconstrói a página (não versionada) em
+`interface/build/`, e `python -B avaliacao/reauditoria_auditor_21_2026-12-02/interface/capturar.py`
+refaz as capturas com um navegador Chromium (variável `FUNDIA_NAVEGADOR`).
+
 ## 4. Verificações que não exigem rede nem chave
 
 `python verificar_distribuicao.py` reúne as conferências abaixo, exceto os testes unitários, e
@@ -222,13 +258,15 @@ acesso à rede pelos scripts. A mesma bateria tinha sido executada em 21/11/2026
 do histórico de desenvolvimento, com os mesmos resultados. Em 01/12/2026, na preparação da
 `v1.0.1`, ela foi repetida com os mesmos resultados (395 testes sem falhas, 6 pulados; 18/18
 conferências do verificador), e as duas análises de `analises_retrospectivas/` reproduziram os
-resultados esperados (seção 3.7).
+resultados esperados (seção 3.7). Em 02/12/2026, na preparação da `v1.1.0`, a cópia de trabalho
+teve 432 testes executados (424 aprovados, 6 pulados, 2 com falha esperada) e 19/19 conferências do
+verificador, que passou a incluir `estados_avaliados/777b256/`.
 
 | Verificação | Comando | Resultado em 22/11/2026 |
 |---|---|---|
-| Testes unitários | `python -m unittest discover -s tests` | 395 testes, sem falhas (6 pulados) |
+| Testes unitários | `python -m unittest discover -s tests` | 395 testes, sem falhas (6 pulados); na `v1.1.0`, 432 executados: 424 aprovados, 6 pulados, 2 com falha esperada |
 | Hashes dos artefatos | `python verificar_distribuicao.py` | Coleta RAGAS 100/100, validação manual 16/16, execução exploratória 7/7, demonstração web 11/11; resultados RAGAS brutos e anotações 392/392 |
-| Estados de código | idem | As cinco pastas de `estados_avaliados/` e o `modulos/` da raiz coincidem com as árvores registradas em `PROVENIENCIA.md` |
+| Estados de código | idem | As cinco pastas de `estados_avaliados/` e o `modulos/` da raiz coincidem com as árvores registradas em `PROVENIENCIA.md`; desde a `v1.1.0`, seis pastas, com `777b256/`, e o `modulos/` do auditor 2.1 |
 | Primeiro commit público | idem | Árvore `21306229abad…`, idêntica à do último commit do histórico de desenvolvimento |
 | Falso positivo do auditor (TCC 1) | idem, ou `python avaliacao/testar_falso_positivo_auditor.py` | Controle 9/9; falso positivo de 0/400 em percentuais e 123/400 (30,8%) em moedas, idêntico ao arquivado em `avaliacao/resultado_falso_positivo_2026-07-19.txt` |
 | Frases plantadas (TCC 1) | idem, ou `python avaliacao/testar_auditor_plantado.py` | 5/5 frases com o veredito esperado |

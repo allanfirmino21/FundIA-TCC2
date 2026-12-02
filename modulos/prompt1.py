@@ -11,6 +11,7 @@ import os
 from google import genai
 from google.genai import types as genai_types
 from config import MODELO_LLM, MAX_TOKENS_EXTRACAO
+from modulos.metricas import formatar_moeda
 
 # ── Prompt ────────────────────────────────────────────────────────────────────
 
@@ -190,11 +191,9 @@ def _reformatar_moeda(m: re.Match) -> str:
         milhoes = numero
     else:  # mil
         milhoes = numero / 1000
-    if milhoes >= 1000:
-        return "R$ " + f"{milhoes / 1000:.2f}".replace(".", ",") + " bilhões"
-    if milhoes >= 1:
-        return "R$ " + f"{milhoes:.2f}".replace(".", ",") + " milhões"
-    return "R$ " + f"{milhoes * 1000:.0f}" + " mil"
+    # Mesma forma canônica das métricas, com concordância (parecer de
+    # 30/11/2026, A.2): "R$ 1,66 bilhão", "R$ 9,47 bilhões".
+    return formatar_moeda(milhoes * 1000)
 
 
 def _normalizar_valores(obj):
