@@ -1,0 +1,78 @@
+{
+  "executado_em_utc": "2026-12-04T19:25:09+00:00",
+  "navegador": "Microsoft Edge 158.0.4370.45",
+  "pillow": "11.0.0",
+  "python": "3.12.6",
+  "resposta": "bbas3_r3_v21",
+  "largura_css": 1280,
+  "escala": 2,
+  "capturas": {
+    "bbas3_topo_janela.png": {
+      "parametros_url": {
+        "r": "bbas3_r3_v21"
+      },
+      "janela_css": [
+        1280,
+        560
+      ],
+      "dimensoes_px": [
+        2560,
+        1120
+      ],
+      "sha256": "6e86c51e2cff574da9e242d29f4d4c493f969a14073526a6b9147e9357aab45c"
+    },
+    "bbas3_pagina_integral.png": {
+      "parametros_url": {
+        "r": "bbas3_r3_v21"
+      },
+      "janela_css": [
+        1280,
+        4600
+      ],
+      "altura_original_px": 9200,
+      "altura_final_px": 8997,
+      "dimensoes_px": [
+        2560,
+        8997
+      ],
+      "sha256": "063c16dad83b9a58725f32d779c4ed0d0dcad067968a06ce755285edf6b79ebd"
+    },
+    "bbas3_painel_auditoria.png": {
+      "parametros_url": {
+        "r": "bbas3_r3_v21",
+        "so": "auditoria"
+      },
+      "janela_css": [
+        1280,
+        3200
+      ],
+      "altura_original_px": 6400,
+      "altura_final_px": 4921,
+      "dimensoes_px": [
+        2560,
+        4921
+      ],
+      "sha256": "c3e8f17f7d086f69b1a049c94b02fcbe65b8f0d830095828ecf8549af1d2f78b"
+    },
+    "figura_monografia_bbas3.png": {
+      "origem": "bbas3_topo_janela.png",
+      "recorte_css": [
+        36,
+        40,
+        1244,
+        536
+      ],
+      "recorte_px": [
+        72,
+        80,
+        2488,
+        1072
+      ],
+      "dimensoes_px": [
+        2416,
+        992
+      ],
+      "sha256": "ecac243020a3b244e1a929bd058cfe31c23563facdc9e63ae44b8706d8286d61"
+    }
+  }
+}

@@ -30,3 +30,6 @@ avaliacao/recalculo_independente_c11_2026-12/** -text
 # Custo estimado de redação no Flash × Pro (A.4, Etapa 5.2, 04/12/2026): o manifesto
 # SHA256_MANIFESTO.txt registra os bytes exatos dos arquivos.
 avaliacao/custo_flash_pro_2026-12/** -text
+# Demonstração bancária offline (A.3, Etapa 5.3, 04/12/2026): o manifesto SHA256_MANIFESTO.txt
+# registra os bytes exatos dos arquivos, inclusive as capturas.
+avaliacao/demonstracao_bancaria_2026-12/** -text

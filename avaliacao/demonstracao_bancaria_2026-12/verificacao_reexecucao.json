@@ -1,0 +1,277 @@
+{
+  "executado_em_utc": "2026-12-04T19:27:57+00:00",
+  "narrativa_historica": {
+    "pasta": "avaliacao/validacao_manual/BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2",
+    "inicio_utc": "2026-09-27T01:11:53.651612+00:00",
+    "fim_utc": "2026-09-27T01:13:24.659208+00:00",
+    "horario_de_brasilia": "26/09/2026, 22h11 a 22h13 (UTC-3)",
+    "modelo_pedido": "gemini-2.5-flash",
+    "modelo_devolvido": "não registrado",
+    "git_commit": "c5f44643880e191472155a2d4b5821265a32c6d4",
+    "diff_pendente_sha256": "83eac381f0fbee163c0784002a743ce2632490a75699fa35a737bddf3f851f96"
+  },
+  "hashes_artefatos_historicos": {
+    "validacao_manual/BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2/BBAS3_ITR_2026-06-30.txt": {
+      "sha256": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8",
+      "registrado": "96c321232278beb5eb5a4eff167b5cedf76611b55e47f8ccb62c6c051c96bde8",
+      "registro": "BBAS3_ITR_2026-06-30.txt.sha256 e execucao.json (fonte_sha256)",
+      "confere": true
+    },
+    "validacao_manual/BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2/resultado_analisar.json": {
+      "sha256": "36c60292341c91d0f77388907969049c1535888a849c40656f216033d5cc2d28",
+      "registrado": "36c60292341c91d0f77388907969049c1535888a849c40656f216033d5cc2d28",
+      "registro": "validacao_manual/RELATORIO_correcao_causalidade.md",
+      "confere": true
+    },
+    "validacao_manual/BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2/narrativa.md": {
+      "sha256": "5f2ce482ae87d9e2df7f115849a52f4274627b920c0fb36d5b324c0c9401e9eb",
+      "registrado": "5f2ce482ae87d9e2df7f115849a52f4274627b920c0fb36d5b324c0c9401e9eb",
+      "registro": "validacao_manual/RELATORIO_correcao_causalidade.md",
+      "confere": true
+    },
+    "validacao_manual/BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2/auditoria.json": {
+      "sha256": "1afb01486944bbfcef5a5088fae78f66165799872c450390c9d400d50d4becb4",
+      "registrado": "1afb01486944bbfcef5a5088fae78f66165799872c450390c9d400d50d4becb4",
+      "registro": "validacao_manual/RELATORIO_correcao_causalidade.md",
+      "confere": true
+    },
+    "validacao_manual/BBAS3_ITR_2026-06-30_v1_pos_decomposicao_v2/execucao.json": {
+      "sha256": "71b86bb157a7157f681d7be57d7577844fadfba1012e4a96c543821cbcdb5af1",
+      "registrado": "71b86bb157a7157f681d7be57d7577844fadfba1012e4a96c543821cbcdb5af1",
+      "registro": "validacao_manual/RELATORIO_correcao_causalidade.md",
+      "confere": true
+    },
+    "reauditoria_auditor_21_2026-12-02/interface/respostas/bbas3_r3_v21.json": {
+      "sha256": "8dffc00a3a97a778d81e85a5d872bbdab8ff14d0e008323831c0c0a732c742d2",
+      "registrado": "8dffc00a3a97a778d81e85a5d872bbdab8ff14d0e008323831c0c0a732c742d2",
+      "registro": "reauditoria .../REGISTRO.md",
+      "confere": true
+    }
+  },
+  "resposta_offline_mesma_base_da_terceira_rodada": {
+    "dados_extraidos_iguais": true,
+    "secoes_iguais": true
+  },
+  "metricas_diferencas": [
+    {
+      "campo": "decomposicao_resultado.abertura_da_ancora.itens[0].contribuicao",
+      "gravado": "+R$ 1,50 bilhões",
+      "reexecutado": "+R$ 1,50 bilhão",
+      "valor_gravado": 1500000000.0,
+      "valor_reexecutado": 1500000000.0,
+      "mesmo_valor_numerico": true,
+      "tipo": "concordancia de numero (correcao A.2)"
+    },
+    {
+      "campo": "decomposicao_resultado.ponte[0].contribuicao",
+      "gravado": "+R$ 1,08 bilhões",
+      "reexecutado": "+R$ 1,08 bilhão",
+      "valor_gravado": 1080000000.0,
+      "valor_reexecutado": 1080000000.0,
+      "mesmo_valor_numerico": true,
+      "tipo": "concordancia de numero (correcao A.2)"
+    },
+    {
+      "campo": "decomposicao_resultado.ponte[0].valor_anterior",
+      "gravado": "R$ 1,64 bilhões",
+      "reexecutado": "R$ 1,64 bilhão",
+      "valor_gravado": 1640000000.0,
+      "valor_reexecutado": 1640000000.0,
+      "mesmo_valor_numerico": true,
+      "tipo": "concordancia de numero (correcao A.2)"
+    },
+    {
+      "campo": "decomposicao_resultado.resultado.variacao_absoluta",
+      "gravado": "-R$ 1,40 bilhões",
+      "reexecutado": "-R$ 1,40 bilhão",
+      "valor_gravado": -1400000000.0,
+      "valor_reexecutado": -1400000000.0,
+      "mesmo_valor_numerico": true,
+      "tipo": "concordancia de numero (correcao A.2)"
+    },
+    {
+      "campo": "demonstracoes_resumidas.fluxo_de_caixa[2].valor_anterior",
+      "gravado": "-R$ 1,29 bilhões",
+      "reexecutado": "-R$ 1,29 bilhão",
+      "valor_gravado": -1290000000.0,
+      "valor_reexecutado": -1290000000.0,
+      "mesmo_valor_numerico": true,
+      "tipo": "concordancia de numero (correcao A.2)"
+    },
+    {
+      "campo": "demonstracoes_resumidas.resultado[4].valor_anterior",
+      "gravado": "R$ 1,64 bilhões",
+      "reexecutado": "R$ 1,64 bilhão",
+      "valor_gravado": 1640000000.0,
+      "valor_reexecutado": 1640000000.0,
+      "mesmo_valor_numerico": true,
+      "tipo": "concordancia de numero (correcao A.2)"
+    }
+  ],
+  "cartoes_exibidos": {
+    "receita_principal.descricao": {
+      "gravado": "Receitas de Intermediação Financeira",
+      "reexecutado": "Receitas de Intermediação Financeira",
+      "igual": true
+    },
+    "receita_principal.valor_atual": {
+      "gravado": "R$ 160,75 bilhões",
+      "reexecutado": "R$ 160,75 bilhões",
+      "igual": true
+    },
+    "receita_principal.valor_anterior": {
+      "gravado": "R$ 149,25 bilhões",
+      "reexecutado": "R$ 149,25 bilhões",
+      "igual": true
+    },
+    "receita_principal.variacao_pct": {
+      "gravado": "+7,7%",
+      "reexecutado": "+7,7%",
+      "igual": true
+    },
+    "lucro_liquido.valor_atual": {
+      "gravado": "R$ 6,36 bilhões",
+      "reexecutado": "R$ 6,36 bilhões",
+      "igual": true
+    },
+    "lucro_liquido.valor_anterior": {
+      "gravado": "R$ 7,76 bilhões",
+      "reexecutado": "R$ 7,76 bilhões",
+      "igual": true
+    },
+    "lucro_liquido.variacao_pct": {
+      "gravado": "-18,0%",
+      "reexecutado": "-18,0%",
+      "igual": true
+    },
+    "endividamento.depositos": {
+      "gravado": "R$ 954,02 bilhões",
+      "reexecutado": "R$ 954,02 bilhões",
+      "igual": true
+    },
+    "endividamento.depositos_anterior": {
+      "gravado": "R$ 897,94 bilhões",
+      "reexecutado": "R$ 897,94 bilhões",
+      "igual": true
+    },
+    "endividamento.variacao_depositos_pct": {
+      "gravado": "+6,2%",
+      "reexecutado": "+6,2%",
+      "igual": true
+    },
+    "endividamento.divida_liquida": {
+      "gravado": "nao_aplicavel",
+      "reexecutado": "nao_aplicavel",
+      "igual": true
+    },
+    "endividamento.captacao_mercado_aberto": {
+      "gravado": "R$ 845,41 bilhões",
+      "reexecutado": "R$ 845,41 bilhões",
+      "igual": true
+    },
+    "ebitda.valor_atual": {
+      "gravado": "nao_aplicavel",
+      "reexecutado": "nao_aplicavel",
+      "igual": true
+    },
+    "ebitda.variacao_pct": {
+      "gravado": null,
+      "reexecutado": null,
+      "igual": true
+    },
+    "ebitda.valor_anterior": {
+      "gravado": null,
+      "reexecutado": null,
+      "igual": true
+    }
+  },
+  "auditorias": {
+    "historica_2_0_gravada": {
+      "versao": "2.0",
+      "conferem": 43,
+      "total_numeros": 48,
+      "divergentes": 5,
+      "nao_encontrados": 0,
+      "verificar": null,
+      "selo": null
+    },
+    "auditoria_json_igual_a_resposta_historica": true,
+    "reexecucao_2_0": {
+      "versao": "2.0",
+      "conferem": 43,
+      "total_numeros": 48,
+      "divergentes": 5,
+      "nao_encontrados": 0,
+      "verificar": null,
+      "selo": null,
+      "verificacoes_iguais": true,
+      "resumo_igual": true,
+      "auditoria_identica": true
+    },
+    "reauditoria_2_1_gravada_em_02_12": {
+      "versao": "2.1",
+      "conferem": 48,
+      "total_numeros": 48,
+      "divergentes": 0,
+      "nao_encontrados": 0,
+      "verificar": null,
+      "selo": "verde"
+    },
+    "reexecucao_2_1": {
+      "versao": "2.1",
+      "conferem": 48,
+      "total_numeros": 48,
+      "divergentes": 0,
+      "nao_encontrados": 0,
+      "verificar": null,
+      "selo": "verde",
+      "verificacoes_iguais": true,
+      "resumo_igual": true,
+      "auditoria_identica": true
+    },
+    "reexecucao_2_1_com_metricas_reexecutadas": {
+      "versao": "2.1",
+      "conferem": 48,
+      "total_numeros": 48,
+      "divergentes": 0,
+      "nao_encontrados": 0,
+      "verificar": null,
+      "selo": "verde",
+      "verificacoes_iguais_a_2_1_gravada": true
+    }
+  },
+  "versoes": {
+    "git_head": "ec632c2ce444b82edbef42cb4be81f1539873d64",
+    "git_describe": "ec632c2",
+    "modulos_frontend_config_sem_alteracao_local": true,
+    "codigo_sha256": {
+      "modulos/extracao.py": "29b0ca4bab74d37d06c81ede58c35fc0c97ec0657045db70a97a6a4be4bed1e7",
+      "modulos/metricas.py": "7cd6dfc8538594c35f59f43b56f7aee7bc325a6eb360553ccc286a8a72b48fde",
+      "modulos/auditoria.py": "e71e2023d831be7661059f3ca211cf1138164ede3e7e78efdfcb8dfb5fff1e77",
+      "frontend/src/components/Analise.jsx": "de950c34fc4e17d968152569d2198a35d65e26def67faca008448f328d30cb14",
+      "frontend/src/offline.jsx": "68a72e769a707b0847fc5e90a1c4096ea575c134125460f4c8fd1c2436ce4b51",
+      "frontend/offline.html": "8a38f084eca955dff2ef9c208ab9972859154b14a36f6273be842be412322c30",
+      "frontend/vite.offline.config.js": "213a8fd26f8a49f16581f79dcba376e9bba1e44f9953f7f04e804ac28df0298c"
+    },
+    "python": "3.12.6",
+    "pacotes_python": {
+      "pdfplumber": "0.11.9",
+      "pillow": "11.0.0"
+    },
+    "node": "v20.16.0",
+    "pacotes_node": {
+      "vite": "8.1.3",
+      "react": "19.2.7",
+      "react-dom": "19.2.7",
+      "@vitejs/plugin-react": "6.0.3",
+      "lucide-react": "1.24.0"
+    },
+    "build_sha256": {
+      "build/assets/offline-B-uUxlIb.js": "58748e2c5f953eae1133d31fa7b8194ca27930e5bd21407843a00a7731521b05",
+      "build/assets/offline-CE2Hd5T4.css": "6d4ca380c686d4d616e43e61f7fed92520cb546692e18804c5fefd82623fcc8d",
+      "build/offline.html": "4362dfc38d04d84285fd515586a65528a19b2da395b217ae7c310117c6ca790d"
+    }
+  },
+  "falhas": [],
+  "situacao": "CONFERE"
+}
