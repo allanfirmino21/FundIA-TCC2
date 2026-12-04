@@ -1,0 +1,154 @@
+empresa;ocorrencia;secao;literal;id_afirmacao;situacao;contexto
+WEGE3;01;RESUMO;R$ 3,23 bilhões;W01a;mapeada;A WEG S.A. (WEGE3) apresentou um lucro de [[R$ 3,23 bilhões]] no 1º semestre (6 meses acumulados) de 
+WEGE3;02;RESUMO;3,1%;W01c;mapeada;ses acumulados) de 2026, encerrado em 30/06/2026, o que representa uma queda de [[3,1%]] em comparação com o 1º semestre (6 mese
+WEGE3;03;RESUMO;R$ 159,93 milhões;W05;mapeada;ltado Antes do Resultado Financeiro e dos Tributos`, que reduziu o resultado em [[R$ 159,93 milhões]], apesar de ter sido parcialmente compen
+WEGE3;04;RESUMO;R$ 18,22 milhões;W07;mapeada;to de Renda e Contribuição Social sobre o Lucro`, que aumentaram o resultado em [[R$ 18,22 milhões]] e R$ 38,11 milhões, respectivamente. O 
+WEGE3;05;RESUMO;R$ 38,11 milhões;W09;mapeada;ibuição Social sobre o Lucro`, que aumentaram o resultado em R$ 18,22 milhões e [[R$ 38,11 milhões]], respectivamente. O principal ponto de 
+WEGE3;06;O QUE A EMPRESA FATURA;R$ 19,61 bilhões;W02a;mapeada; e/ou Serviços`. No 1º semestre (6 meses acumulados) de 2026, a empresa faturou [[R$ 19,61 bilhões]]. Esse valor representa uma diminuição d
+WEGE3;07;O QUE A EMPRESA FATURA;3,3%;W02c;mapeada;26, a empresa faturou R$ 19,61 bilhões. Esse valor representa uma diminuição de [[3,3%]] em comparação com o 1º semestre (6 mese
+WEGE3;08;O QUE A EMPRESA FATURA;R$ 20,29 bilhões;W02b;mapeada;paração com o 1º semestre (6 meses acumulados) de 2025, quando a receita foi de [[R$ 20,29 bilhões]]. Para a WEG, essa receita é o dinheiro 
+WEGE3;09;LUCRO;R$ 3,23 bilhões;W01a;mapeada;No 1º semestre (6 meses acumulados) de 2026, a WEG S.A. registrou um lucro de [[R$ 3,23 bilhões]]. Em comparação com o 1º semestre (6 mes
+WEGE3;10;LUCRO;R$ 3,33 bilhões;W01b;mapeada;omparação com o 1º semestre (6 meses acumulados) de 2025, quando o lucro foi de [[R$ 3,33 bilhões]], o lucro caiu 3,1%. Isso significa que,
+WEGE3;11;LUCRO;3,1%;W01c;mapeada; meses acumulados) de 2025, quando o lucro foi de R$ 3,33 bilhões, o lucro caiu [[3,1%]]. Isso significa que, a cada R$ 100 que 
+WEGE3;12;LUCRO;R$ 100;;recurso_didatico_fora_do_inventario;o o lucro foi de R$ 3,33 bilhões, o lucro caiu 3,1%. Isso significa que, a cada [[R$ 100]] que a empresa faturou, sobraram R$ 16,4
+WEGE3;13;LUCRO;R$ 16,45;W03;mapeada;ro caiu 3,1%. Isso significa que, a cada R$ 100 que a empresa faturou, sobraram [[R$ 16,45]] de lucro.
+WEGE3;14;LUCRO;R$ 103,60 milhões;W04;mapeada;A variação do lucro em [[R$ 103,60 milhões]] (de R$ 3,33 bilhões para R$ 3,23 bilhõe
+WEGE3;15;LUCRO;R$ 3,33 bilhões;W01b;mapeada;A variação do lucro em R$ 103,60 milhões (de [[R$ 3,33 bilhões]] para R$ 3,23 bilhões) pode ser explicad
+WEGE3;16;LUCRO;R$ 3,23 bilhões;W01a;mapeada;A variação do lucro em R$ 103,60 milhões (de R$ 3,33 bilhões para [[R$ 3,23 bilhões]]) pode ser explicada da seguinte forma:
+WEGE3;17;LUCRO;R$ 159,93 milhões;W05;mapeada;`Resultado Antes do Resultado Financeiro e dos Tributos` reduziu o resultado em [[R$ 159,93 milhões]]. Essa parcela foi impactada pela diminu
+WEGE3;18;LUCRO;R$ 383,21 milhões;W06a;mapeada;,93 milhões. Essa parcela foi impactada pela diminuição do `Resultado Bruto` em [[R$ 383,21 milhões]], que reduziu o subtotal, e pela redução
+WEGE3;19;LUCRO;R$ 223,28 milhões;W06b;mapeada; que reduziu o subtotal, e pela redução das `Despesas/Receitas Operacionais` em [[R$ 223,28 milhões]], que aumentou o subtotal.
+WEGE3;20;LUCRO;R$ 18,22 milhões;W07;mapeada;eiras, como juros, variação cambial e outros encargos)` aumentou o resultado em [[R$ 18,22 milhões]].
+WEGE3;21;LUCRO;R$ 3,87 bilhões;W08a;mapeada;*   Após essas contas, o `Resultado Antes dos Tributos sobre o Lucro` foi de [[R$ 3,87 bilhões]], uma diminuição de R$ 141,71 milhões em
+WEGE3;22;LUCRO;R$ 141,71 milhões;W08b;mapeada;ado Antes dos Tributos sobre o Lucro` foi de R$ 3,87 bilhões, uma diminuição de [[R$ 141,71 milhões]] em relação ao período anterior.
+WEGE3;23;LUCRO;R$ 38,11 milhões;W09;mapeada; `Imposto de Renda e Contribuição Social sobre o Lucro` aumentou o resultado em [[R$ 38,11 milhões]].
+WEGE3;24;SAÚDE DO CAIXA E DÍVIDAS;R$ 8,80 bilhões;W10a;mapeada;A WEG S.A. possui uma posição financeira robusta. A empresa tinha [[R$ 8,80 bilhões]] em liquidez total (dinheiro disponível,
+WEGE3;25;SAÚDE DO CAIXA E DÍVIDAS;R$ 7,75 bilhões;W10b;mapeada;hões em liquidez total (dinheiro disponível, que inclui caixa e equivalentes de [[R$ 7,75 bilhões]], e aplicações financeiras de curto praz
+WEGE3;26;SAÚDE DO CAIXA E DÍVIDAS;R$ 1,05 bilhões;W10c;mapeada;a e equivalentes de R$ 7,75 bilhões, e aplicações financeiras de curto prazo de [[R$ 1,05 bilhões]]) em 30/06/2026. Esse valor de caixa e e
+WEGE3;27;SAÚDE DO CAIXA E DÍVIDAS;23,1%;W11;mapeada; de R$ 1,05 bilhões) em 30/06/2026. Esse valor de caixa e equivalentes aumentou [[23,1%]] em relação a 31/12/2025.
+WEGE3;28;SAÚDE DO CAIXA E DÍVIDAS;R$ 5,07 bilhões;W12a;mapeada;Em relação às dívidas, a `dívida bruta` da empresa era de [[R$ 5,07 bilhões]] em 30/06/2026, o que representa um aume
+WEGE3;29;SAÚDE DO CAIXA E DÍVIDAS;10,4%;W12c;mapeada;da empresa era de R$ 5,07 bilhões em 30/06/2026, o que representa um aumento de [[10,4%]] em comparação com os R$ 4,59 bilhões re
+WEGE3;30;SAÚDE DO CAIXA E DÍVIDAS;R$ 4,59 bilhões;W12b;mapeada;ilhões em 30/06/2026, o que representa um aumento de 10,4% em comparação com os [[R$ 4,59 bilhões]] registrados em 31/12/2025. Além disso, 
+WEGE3;31;SAÚDE DO CAIXA E DÍVIDAS;R$ 768,39 milhões;W13a;mapeada;ção com os R$ 4,59 bilhões registrados em 31/12/2025. Além disso, a empresa tem [[R$ 768,39 milhões]] em `passivos de arrendamento` (compromi
+WEGE3;32;SAÚDE DO CAIXA E DÍVIDAS;R$ 5,83 bilhões;W13b;mapeada;os). Incluindo esses arrendamentos, a `dívida bruta com arrendamentos` totaliza [[R$ 5,83 bilhões]].
+WEGE3;33;SAÚDE DO CAIXA E DÍVIDAS;R$ 3,73 bilhões;W14;mapeada;A `dívida líquida` da WEG S.A. é negativa em [[R$ 3,73 bilhões]], o que significa que a empresa tem mais
+WEGE3;34;SAÚDE DO CAIXA E DÍVIDAS;R$ 2,45 bilhões;WC1a;mapeada;lisando os fluxos de dinheiro, o `Caixa Líquido Atividades Operacionais` foi de [[R$ 2,45 bilhões]], um aumento de 24,6% em relação ao 1º s
+WEGE3;35;SAÚDE DO CAIXA E DÍVIDAS;24,6%;WC1b;mapeada;o `Caixa Líquido Atividades Operacionais` foi de R$ 2,45 bilhões, um aumento de [[24,6%]] em relação ao 1º semestre (6 meses acum
+WEGE3;36;SAÚDE DO CAIXA E DÍVIDAS;-R$ 1,42 bilhões;WC2;mapeada; de 2025. O `Caixa Líquido Atividades de Investimento` ficou mais negativo, com [[-R$ 1,42 bilhões]]. Já o `Caixa Líquido Atividades de Fina
+WEGE3;37;SAÚDE DO CAIXA E DÍVIDAS;R$ 627,84 milhões;WC3;mapeada;íquido Atividades de Financiamento` passou de negativo para positivo, atingindo [[R$ 627,84 milhões]]. No geral, o `Aumento (Redução) de Caix
+WEGE3;38;SAÚDE DO CAIXA E DÍVIDAS;R$ 1,45 bilhões;WC4;mapeada;ixa e Equivalentes` passou de negativo para positivo, totalizando um aumento de [[R$ 1,45 bilhões]] no período.
+WEGE3;39;O QUE FOI POSITIVO;R$ 3,73 bilhões;W14;mapeada;a mantém uma forte posição de caixa líquido, com a `dívida líquida` negativa em [[R$ 3,73 bilhões]].
+WEGE3;40;O QUE FOI POSITIVO;8,8%;WC5b;mapeada;- O `Patrimônio Líquido` cresceu [[8,8%]], atingindo R$ 20,19 bilhões.
+WEGE3;41;O QUE FOI POSITIVO;R$ 20,19 bilhões;WC5a;mapeada;- O `Patrimônio Líquido` cresceu 8,8%, atingindo [[R$ 20,19 bilhões]].
+WEGE3;42;O QUE FOI POSITIVO;9,4%;WC6b;mapeada;- O `Ativo Total` aumentou [[9,4%]], chegando a R$ 46,67 bilhões.
+WEGE3;43;O QUE FOI POSITIVO;R$ 46,67 bilhões;WC6a;mapeada;- O `Ativo Total` aumentou 9,4%, chegando a [[R$ 46,67 bilhões]].
+WEGE3;44;O QUE MERECE ATENÇÃO;3,3%;W02c;mapeada;- A `Receita de Venda de Bens e/ou Serviços` diminuiu [[3,3%]], totalizando R$ 19,61 bilhões.
+WEGE3;45;O QUE MERECE ATENÇÃO;R$ 19,61 bilhões;W02a;mapeada;- A `Receita de Venda de Bens e/ou Serviços` diminuiu 3,3%, totalizando [[R$ 19,61 bilhões]].
+WEGE3;46;O QUE MERECE ATENÇÃO;3,1%;W01c;mapeada;- O `Lucro/Prejuízo Consolidado do Período` caiu [[3,1%]], para R$ 3,23 bilhões.
+WEGE3;47;O QUE MERECE ATENÇÃO;R$ 3,23 bilhões;W01a;mapeada;- O `Lucro/Prejuízo Consolidado do Período` caiu 3,1%, para [[R$ 3,23 bilhões]].
+WEGE3;48;O QUE MERECE ATENÇÃO;5,7%;W15b;mapeada;- O `Resultado Bruto` diminuiu [[5,7%]], atingindo R$ 6,37 bilhões.
+WEGE3;49;O QUE MERECE ATENÇÃO;R$ 6,37 bilhões;W15a;mapeada;- O `Resultado Bruto` diminuiu 5,7%, atingindo [[R$ 6,37 bilhões]].
+WEGE3;50;O QUE MERECE ATENÇÃO;10,4%;W12c;mapeada;- A `dívida bruta` da empresa aumentou [[10,4%]], para R$ 5,07 bilhões.
+WEGE3;51;O QUE MERECE ATENÇÃO;R$ 5,07 bilhões;W12a;mapeada;- A `dívida bruta` da empresa aumentou 10,4%, para [[R$ 5,07 bilhões]].
+BBAS3;01;RESUMO;R$ 6,36 bilhões;B01a;mapeada;O Banco do Brasil S.A. registrou um lucro de [[R$ 6,36 bilhões]] no 1º semestre (6 meses acumulados) de 
+BBAS3;02;RESUMO;18,0%;B01c;mapeada;ses acumulados) de 2026, encerrado em 30/06/2026, o que representa uma queda de [[18,0%]] em comparação com o 1º semestre (6 mese
+BBAS3;03;RESUMO;R$ 2,48 bilhões;B05;mapeada;mposto de Renda e Contribuição Social sobre o Lucro, que reduziu o resultado em [[R$ 2,48 bilhões]], apesar do Resultado antes dos Tributos
+BBAS3;04;RESUMO;R$ 1,08 bilhão;B03;mapeada; do Resultado antes dos Tributos sobre o Lucro ter contribuído positivamente em [[R$ 1,08 bilhão]]. A diminuição do caixa líquido das ativ
+BBAS3;05;O QUE A EMPRESA FATURA;R$ 160,75 bilhões;B06a;mapeada;e investimentos. No 1º semestre (6 meses acumulados) de 2026, a empresa faturou [[R$ 160,75 bilhões]] com essas atividades. Esse valor repres
+BBAS3;06;O QUE A EMPRESA FATURA;7,7%;B06b;mapeada;rou R$ 160,75 bilhões com essas atividades. Esse valor representa um aumento de [[7,7%]] em relação ao 1º semestre (6 meses acum
+BBAS3;07;LUCRO;R$ 6,36 bilhões;B01a;mapeada;(6 meses acumulados) de 2026, o Banco do Brasil S.A. obteve um lucro líquido de [[R$ 6,36 bilhões]]. Esse resultado representa uma queda de
+BBAS3;08;LUCRO;18,0%;B01c;mapeada;eve um lucro líquido de R$ 6,36 bilhões. Esse resultado representa uma queda de [[18,0%]] em comparação com o lucro de R$ 7,76 bi
+BBAS3;09;LUCRO;R$ 7,76 bilhões;B01b;mapeada;hões. Esse resultado representa uma queda de 18,0% em comparação com o lucro de [[R$ 7,76 bilhões]] registrado no 1º semestre (6 meses acum
+BBAS3;10;LUCRO;R$ 100;;recurso_didatico_fora_do_inventario;no 1º semestre (6 meses acumulados) de 2025. Em termos de rentabilidade, a cada [[R$ 100]] de receita, sobraram R$ 3,96 de lucro.
+BBAS3;11;LUCRO;R$ 3,96;B07;mapeada;ulados) de 2025. Em termos de rentabilidade, a cada R$ 100 de receita, sobraram [[R$ 3,96]] de lucro.
+BBAS3;12;LUCRO;R$ 1,40 bilhão;B02;mapeada;A variação do lucro líquido, que diminuiu em [[R$ 1,40 bilhão]], pode ser explicada da seguinte forma:
+BBAS3;13;LUCRO;R$ 1,08 bilhão;B03;mapeada;*   O Resultado antes dos Tributos sobre o Lucro aumentou o resultado em [[R$ 1,08 bilhão]]. Esse aumento foi formado pelo Resultad
+BBAS3;14;LUCRO;R$ 1,50 bilhão;B04a;mapeada;do pelo Resultado Bruto de Intermediação Financeira, que aumentou o subtotal em [[R$ 1,50 bilhão]], e pelas Outras Despesas e Receitas Ope
+BBAS3;15;LUCRO;R$ 417,26 milhões;B04b;mapeada;o, e pelas Outras Despesas e Receitas Operacionais, que reduziram o subtotal em [[R$ 417,26 milhões]].
+BBAS3;16;LUCRO;R$ 2,48 bilhões;B05;mapeada;  O Imposto de Renda e Contribuição Social sobre o Lucro reduziu o resultado em [[R$ 2,48 bilhões]].
+BBAS3;17;SAÚDE DO CAIXA E DÍVIDAS;R$ 65,02 bilhões;B10a;mapeada;caixa e aplicações financeiras de curto prazo (Caixa e Equivalentes), totalizou [[R$ 65,02 bilhões]] em 30/06/2026, um aumento de 9,0% em re
+BBAS3;18;SAÚDE DO CAIXA E DÍVIDAS;9,0%;B10b;mapeada;(Caixa e Equivalentes), totalizou R$ 65,02 bilhões em 30/06/2026, um aumento de [[9,0%]] em relação a 31/12/2025.
+BBAS3;19;SAÚDE DO CAIXA E DÍVIDAS;R$ 954,02 bilhões;B11a;mapeada;s de clientes, que são uma importante fonte de recursos para o banco, atingiram [[R$ 954,02 bilhões]], um aumento de 6,2% em comparação com 3
+BBAS3;20;SAÚDE DO CAIXA E DÍVIDAS;6,2%;B11b;mapeada;ante fonte de recursos para o banco, atingiram R$ 954,02 bilhões, um aumento de [[6,2%]] em comparação com 31/12/2025. A captaçã
+BBAS3;21;SAÚDE DO CAIXA E DÍVIDAS;16,3%;B12b;mapeada; 6,2% em comparação com 31/12/2025. A captação no mercado aberto também cresceu [[16,3%]], chegando a R$ 845,41 bilhões.
+BBAS3;22;SAÚDE DO CAIXA E DÍVIDAS;R$ 845,41 bilhões;B12a;mapeada;o com 31/12/2025. A captação no mercado aberto também cresceu 16,3%, chegando a [[R$ 845,41 bilhões]].
+BBAS3;23;SAÚDE DO CAIXA E DÍVIDAS;53,0%;B13c;mapeada;ão aos fluxos de dinheiro, o Caixa Líquido das Atividades Operacionais diminuiu [[53,0%]], totalizando R$ 34,04 bilhões no 1º sem
+BBAS3;24;SAÚDE DO CAIXA E DÍVIDAS;R$ 34,04 bilhões;B13a;mapeada;nheiro, o Caixa Líquido das Atividades Operacionais diminuiu 53,0%, totalizando [[R$ 34,04 bilhões]] no 1º semestre de 2026, em comparação c
+BBAS3;25;SAÚDE DO CAIXA E DÍVIDAS;R$ 72,35 bilhões;B13b;mapeada;u 53,0%, totalizando R$ 34,04 bilhões no 1º semestre de 2026, em comparação com [[R$ 72,35 bilhões]] no mesmo período do ano anterior. O Cai
+BBAS3;26;SAÚDE DO CAIXA E DÍVIDAS;-R$ 81,64 bilhões;BC1a;mapeada;r. O Caixa Líquido Atividades de Investimento ficou menos negativo, passando de [[-R$ 81,64 bilhões]] para -R$ 18,70 bilhões. Já o Caixa Líqu
+BBAS3;27;SAÚDE DO CAIXA E DÍVIDAS;-R$ 18,70 bilhões;BC1b;mapeada;idades de Investimento ficou menos negativo, passando de -R$ 81,64 bilhões para [[-R$ 18,70 bilhões]]. Já o Caixa Líquido Atividades de Finan
+BBAS3;28;SAÚDE DO CAIXA E DÍVIDAS;-R$ 1,29 bilhão;BC2a;mapeada;bilhões. Já o Caixa Líquido Atividades de Financiamento ficou mais negativo, de [[-R$ 1,29 bilhão]] para -R$ 6,98 bilhões. No geral, o Aume
+BBAS3;29;SAÚDE DO CAIXA E DÍVIDAS;-R$ 6,98 bilhões;BC2b;mapeada;íquido Atividades de Financiamento ficou mais negativo, de -R$ 1,29 bilhão para [[-R$ 6,98 bilhões]]. No geral, o Aumento (Redução) de Caixa
+BBAS3;30;SAÚDE DO CAIXA E DÍVIDAS;R$ 5,38 bilhões;B14a;mapeada;aixa e Equivalentes passou de negativo para positivo, registrando um aumento de [[R$ 5,38 bilhões]] no período, enquanto no ano anterior ha
+BBAS3;31;SAÚDE DO CAIXA E DÍVIDAS;R$ 18,23 bilhões;B14b;mapeada; R$ 5,38 bilhões no período, enquanto no ano anterior havia sido uma redução de [[R$ 18,23 bilhões]].
+BBAS3;32;O QUE FOI POSITIVO;7,7%;B06b;mapeada;- As Receitas de Intermediação Financeira aumentaram [[7,7%]], atingindo R$ 160,75 bilhões.
+BBAS3;33;O QUE FOI POSITIVO;R$ 160,75 bilhões;B06a;mapeada;- As Receitas de Intermediação Financeira aumentaram 7,7%, atingindo [[R$ 160,75 bilhões]].
+BBAS3;34;O QUE FOI POSITIVO;3,1%;B08b;mapeada;- O Resultado Bruto de Intermediação Financeira aumentou [[3,1%]], chegando a R$ 49,46 bilhões.
+BBAS3;35;O QUE FOI POSITIVO;R$ 49,46 bilhões;B08a;mapeada;- O Resultado Bruto de Intermediação Financeira aumentou 3,1%, chegando a [[R$ 49,46 bilhões]].
+BBAS3;36;O QUE FOI POSITIVO;9,0%;B10b;mapeada;- O Caixa e Equivalentes aumentou [[9,0%]], totalizando R$ 65,02 bilhões.
+BBAS3;37;O QUE FOI POSITIVO;R$ 65,02 bilhões;B10a;mapeada;- O Caixa e Equivalentes aumentou 9,0%, totalizando [[R$ 65,02 bilhões]].
+BBAS3;38;O QUE FOI POSITIVO;6,2%;B11b;mapeada;- Os Depósitos de clientes cresceram [[6,2%]], alcançando R$ 954,02 bilhões.
+BBAS3;39;O QUE FOI POSITIVO;R$ 954,02 bilhões;B11a;mapeada;- Os Depósitos de clientes cresceram 6,2%, alcançando [[R$ 954,02 bilhões]].
+BBAS3;40;O QUE FOI POSITIVO;16,3%;B12b;mapeada;- A Captação no mercado aberto cresceu [[16,3%]], chegando a R$ 845,41 bilhões.
+BBAS3;41;O QUE FOI POSITIVO;R$ 845,41 bilhões;B12a;mapeada;- A Captação no mercado aberto cresceu 16,3%, chegando a [[R$ 845,41 bilhões]].
+BBAS3;42;O QUE MERECE ATENÇÃO;18,0%;B01c;mapeada;- O Lucro Líquido Consolidado do Período caiu [[18,0%]], totalizando R$ 6,36 bilhões.
+BBAS3;43;O QUE MERECE ATENÇÃO;R$ 6,36 bilhões;B01a;mapeada;- O Lucro Líquido Consolidado do Período caiu 18,0%, totalizando [[R$ 6,36 bilhões]].
+BBAS3;44;O QUE MERECE ATENÇÃO;9,9%;B09b;mapeada;- As Despesas de Intermediação Financeira ficaram mais negativas, aumentando [[9,9%]] para -R$ 111,28 bilhões.
+BBAS3;45;O QUE MERECE ATENÇÃO;-R$ 111,28 bilhões;B09a;mapeada;spesas de Intermediação Financeira ficaram mais negativas, aumentando 9,9% para [[-R$ 111,28 bilhões]].
+BBAS3;46;O QUE MERECE ATENÇÃO;1,4%;B15b;mapeada;lor que pertence aos donos da empresa após descontar todas as dívidas) diminuiu [[1,4%]], para R$ 190,77 bilhões.
+BBAS3;47;O QUE MERECE ATENÇÃO;R$ 190,77 bilhões;B15a;mapeada;tence aos donos da empresa após descontar todas as dívidas) diminuiu 1,4%, para [[R$ 190,77 bilhões]].
+BBAS3;48;O QUE MERECE ATENÇÃO;53,0%;B13c;mapeada;- O Caixa Líquido das Atividades Operacionais diminuiu [[53,0%]], para R$ 34,04 bilhões.
+BBAS3;49;O QUE MERECE ATENÇÃO;R$ 34,04 bilhões;B13a;mapeada;- O Caixa Líquido das Atividades Operacionais diminuiu 53,0%, para [[R$ 34,04 bilhões]].
+ZAMP3;01;RESUMO;-R$ 154,68 milhões;Z01a;mapeada;A ZAMP SA registrou um prejuízo de [[-R$ 154,68 milhões]] no 1º semestre (6 meses acumulados) de 
+ZAMP3;02;RESUMO;1,3 vezes;Z01c;mapeada;eses acumulados) de 2026, encerrado em 30/06/2026, o que representa um prejuízo [[1,3 vezes]] maior em comparação com o mesmo período
+ZAMP3;03;O QUE A EMPRESA FATURA;R$ 2,72 bilhões;Z02a;mapeada;nte pela venda de bens e/ou serviços. No 1º semestre de 2026, a empresa faturou [[R$ 2,72 bilhões]]. Esse valor representa um aumento de 11
+ZAMP3;04;O QUE A EMPRESA FATURA;11,2%;Z02c;mapeada;de 2026, a empresa faturou R$ 2,72 bilhões. Esse valor representa um aumento de [[11,2%]] em comparação com o 1º semestre de 2025
+ZAMP3;05;O QUE A EMPRESA FATURA;R$ 2,44 bilhões;Z02b;mapeada;mento de 11,2% em comparação com o 1º semestre de 2025, quando a receita foi de [[R$ 2,44 bilhões]]. Esse faturamento é o dinheiro que a em
+ZAMP3;06;LUCRO;-R$ 154,68 milhões;Z01a;mapeada;A ZAMP SA registrou um prejuízo de [[-R$ 154,68 milhões]] no 1º semestre de 2026. Isso significa 
+ZAMP3;07;LUCRO;R$ 100;;recurso_didatico_fora_do_inventario;ejuízo de -R$ 154,68 milhões no 1º semestre de 2026. Isso significa que, a cada [[R$ 100]] de receita, a empresa teve uma perda de
+ZAMP3;08;LUCRO;R$ 5,69;Z03;mapeada;2026. Isso significa que, a cada R$ 100 de receita, a empresa teve uma perda de [[R$ 5,69]]. O prejuízo ficou 1,3 vezes maior em re
+ZAMP3;09;LUCRO;1,3 vezes;Z01c;mapeada;a cada R$ 100 de receita, a empresa teve uma perda de R$ 5,69. O prejuízo ficou [[1,3 vezes]] maior em relação ao 1º semestre de 2025
+ZAMP3;10;LUCRO;-R$ 116,01 milhões;Z01b;mapeada;cou 1,3 vezes maior em relação ao 1º semestre de 2025, quando o prejuízo foi de [[-R$ 116,01 milhões]].
+ZAMP3;11;LUCRO;+R$ 4,22 milhões;Z04d;mapeada; (que mostra o desempenho das operações principais) contribuiu positivamente em [[+R$ 4,22 milhões]], aumentando o resultado.
+ZAMP3;12;LUCRO;-R$ 24,68 milhões;Z06a;mapeada;"ceiras, como juros, variação cambial e outros encargos)"" reduziu o resultado em [[-R$ 24,68 milhões]]."
+ZAMP3;13;LUCRO;-R$ 142,52 milhões;Z07a;mapeada;"al e outros encargos)"", o ""Resultado Antes dos Tributos sobre o Lucro"" ficou em [[-R$ 142,52 milhões]], comparado a -R$ 122,07 milhões no perí"
+ZAMP3;14;LUCRO;-R$ 122,07 milhões;Z07b;mapeada;"tado Antes dos Tributos sobre o Lucro"" ficou em -R$ 142,52 milhões, comparado a [[-R$ 122,07 milhões]] no período anterior."
+ZAMP3;15;LUCRO;-R$ 18,22 milhões;Z08c;mapeada;"o ""Imposto de Renda e Contribuição Social sobre o Lucro"" reduziu o resultado em [[-R$ 18,22 milhões]]."
+ZAMP3;16;LUCRO;R$ 22,53 milhões;Z04a;mapeada;"O ""Resultado Antes do Resultado Financeiro e dos Tributos"" aumentou de [[R$ 22,53 milhões]] para R$ 26,76 milhões. Isso ocorreu por"
+ZAMP3;17;LUCRO;R$ 26,76 milhões;Z04b;mapeada;"Antes do Resultado Financeiro e dos Tributos"" aumentou de R$ 22,53 milhões para [[R$ 26,76 milhões]]. Isso ocorreu porque o ""Resultado Bruto"
+ZAMP3;18;LUCRO;+R$ 278,33 milhões;Z05a;mapeada;" porque o ""Resultado Bruto"" (receita menos custo dos bens/serviços) aumentou em [[+R$ 278,33 milhões]], enquanto as ""Despesas/Receitas Operaci"
+ZAMP3;19;LUCRO;-R$ 274,11 milhões;Z05b;mapeada;"Despesas/Receitas Operacionais"" ficaram mais negativas, reduzindo o subtotal em [[-R$ 274,11 milhões]]."
+ZAMP3;20;SAÚDE DO CAIXA E DÍVIDAS;R$ 368,55 milhões;Z11;mapeada;A empresa tinha [[R$ 368,55 milhões]] em liquidez total (dinheiro disponível,
+ZAMP3;21;SAÚDE DO CAIXA E DÍVIDAS;34,9%;Z12c;mapeada; no final do 1º semestre de 2026. O caixa e equivalentes, especificamente, caiu [[34,9%]], de R$ 208,26 milhões em 31/12/2025 par
+ZAMP3;22;SAÚDE DO CAIXA E DÍVIDAS;R$ 208,26 milhões;Z12a;mapeada;do 1º semestre de 2026. O caixa e equivalentes, especificamente, caiu 34,9%, de [[R$ 208,26 milhões]] em 31/12/2025 para R$ 135,65 milhões.
+ZAMP3;23;SAÚDE DO CAIXA E DÍVIDAS;R$ 135,65 milhões;Z12b;mapeada;ivalentes, especificamente, caiu 34,9%, de R$ 208,26 milhões em 31/12/2025 para [[R$ 135,65 milhões]].
+ZAMP3;24;SAÚDE DO CAIXA E DÍVIDAS;R$ 1,55 bilhões;Z13a;mapeada;A dívida bruta da empresa (empréstimos e financiamentos) foi de [[R$ 1,55 bilhões]], um aumento de 22,9% em relação a 31/12
+ZAMP3;25;SAÚDE DO CAIXA E DÍVIDAS;22,9%;Z13c;mapeada;da empresa (empréstimos e financiamentos) foi de R$ 1,55 bilhões, um aumento de [[22,9%]] em relação a 31/12/2025, quando era de 
+ZAMP3;26;SAÚDE DO CAIXA E DÍVIDAS;R$ 1,26 bilhões;Z13b;mapeada; de R$ 1,55 bilhões, um aumento de 22,9% em relação a 31/12/2025, quando era de [[R$ 1,26 bilhões]]. A dívida líquida (dívida bruta menos o
+ZAMP3;27;SAÚDE DO CAIXA E DÍVIDAS;R$ 679,53 milhões;Z14a;mapeada;ilhões. A dívida líquida (dívida bruta menos o dinheiro disponível) aumentou de [[R$ 679,53 milhões]] em 31/12/2025 para R$ 1,18 bilhões, um 
+ZAMP3;28;SAÚDE DO CAIXA E DÍVIDAS;R$ 1,18 bilhões;Z14b;mapeada;a menos o dinheiro disponível) aumentou de R$ 679,53 milhões em 31/12/2025 para [[R$ 1,18 bilhões]], um crescimento significativo.
+ZAMP3;29;SAÚDE DO CAIXA E DÍVIDAS;R$ 884,29 milhões;Z15a;mapeada;"Além disso, a ZAMP SA possui [[R$ 884,29 milhões]] em ""passivos de arrendamento"" (compromi"
+ZAMP3;30;SAÚDE DO CAIXA E DÍVIDAS;R$ 2,43 bilhões;Z15b;mapeada;ontratados). Incluindo esses compromissos, a dívida bruta total da empresa é de [[R$ 2,43 bilhões]], e a dívida líquida total com arrendame
+ZAMP3;31;SAÚDE DO CAIXA E DÍVIDAS;R$ 2,06 bilhões;Z15c;mapeada;a empresa é de R$ 2,43 bilhões, e a dívida líquida total com arrendamentos é de [[R$ 2,06 bilhões]]. Na prática, isso significa que a empre
+ZAMP3;32;O QUE FOI POSITIVO;11,2%;Z02c;mapeada;"- A ""Receita de Venda de Bens e/ou Serviços"" aumentou [[11,2%]], atingindo R$ 2,72 bilhões."
+ZAMP3;33;O QUE FOI POSITIVO;R$ 2,72 bilhões;Z02a;mapeada;"- A ""Receita de Venda de Bens e/ou Serviços"" aumentou 11,2%, atingindo [[R$ 2,72 bilhões]]."
+ZAMP3;34;O QUE FOI POSITIVO;17,7%;Z10b;mapeada;"- O ""Resultado Bruto"" (receita menos custo dos bens/serviços) aumentou [[17,7%]], chegando a R$ 1,85 bilhões."
+ZAMP3;35;O QUE FOI POSITIVO;R$ 1,85 bilhões;Z10a;mapeada;"ltado Bruto"" (receita menos custo dos bens/serviços) aumentou 17,7%, chegando a [[R$ 1,85 bilhões]]."
+ZAMP3;36;O QUE FOI POSITIVO;18,8%;Z04c;mapeada;"Antes do Resultado Financeiro e dos Tributos"" (desempenho operacional) aumentou [[18,8%]], para R$ 26,76 milhões."
+ZAMP3;37;O QUE FOI POSITIVO;R$ 26,76 milhões;Z04b;mapeada;"ultado Financeiro e dos Tributos"" (desempenho operacional) aumentou 18,8%, para [[R$ 26,76 milhões]]."
+ZAMP3;38;O QUE FOI POSITIVO;21,4%;Z09b;mapeada;"- As ""Receitas Financeiras"" aumentaram [[21,4%]], para R$ 40,32 milhões."
+ZAMP3;39;O QUE FOI POSITIVO;R$ 40,32 milhões;Z09a;mapeada;"- As ""Receitas Financeiras"" aumentaram 21,4%, para [[R$ 40,32 milhões]]."
+ZAMP3;40;O QUE MERECE ATENÇÃO;33,3%;Z01d;mapeada;- O prejuízo da empresa aumentou [[33,3%]], passando de -R$ 116,01 milhões para -R
+ZAMP3;41;O QUE MERECE ATENÇÃO;-R$ 116,01 milhões;Z01b;mapeada;- O prejuízo da empresa aumentou 33,3%, passando de [[-R$ 116,01 milhões]] para -R$ 154,68 milhões.
+ZAMP3;42;O QUE MERECE ATENÇÃO;-R$ 154,68 milhões;Z01a;mapeada;- O prejuízo da empresa aumentou 33,3%, passando de -R$ 116,01 milhões para [[-R$ 154,68 milhões]].
+ZAMP3;43;O QUE MERECE ATENÇÃO;17,1%;Z06c;mapeada;" juros, variação cambial e outros encargos)"" ficou mais negativo, aumentando em [[17,1%]] para -R$ 169,28 milhões."
+ZAMP3;44;O QUE MERECE ATENÇÃO;-R$ 169,28 milhões;Z06b;mapeada;"iação cambial e outros encargos)"" ficou mais negativo, aumentando em 17,1% para [[-R$ 169,28 milhões]]."
+ZAMP3;45;O QUE MERECE ATENÇÃO;R$ 6,06 milhões;Z08a;mapeada;"to de Renda e Contribuição Social sobre o Lucro"" passou de um valor positivo de [[R$ 6,06 milhões]] para um valor negativo de -R$ 12,16 mil"
+ZAMP3;46;O QUE MERECE ATENÇÃO;-R$ 12,16 milhões;Z08b;mapeada;"Lucro"" passou de um valor positivo de R$ 6,06 milhões para um valor negativo de [[-R$ 12,16 milhões]]."
+ZAMP3;47;O QUE MERECE ATENÇÃO;22,9%;Z13c;mapeada;- A dívida bruta da empresa aumentou [[22,9%]], para R$ 1,55 bilhões, e a dívida líqui
+ZAMP3;48;O QUE MERECE ATENÇÃO;R$ 1,55 bilhões;Z13a;mapeada;- A dívida bruta da empresa aumentou 22,9%, para [[R$ 1,55 bilhões]], e a dívida líquida aumentou de R$ 679,
+ZAMP3;49;O QUE MERECE ATENÇÃO;R$ 679,53 milhões;Z14a;mapeada;da empresa aumentou 22,9%, para R$ 1,55 bilhões, e a dívida líquida aumentou de [[R$ 679,53 milhões]] para R$ 1,18 bilhões.
+ZAMP3;50;O QUE MERECE ATENÇÃO;R$ 1,18 bilhões;Z14b;mapeada;9%, para R$ 1,55 bilhões, e a dívida líquida aumentou de R$ 679,53 milhões para [[R$ 1,18 bilhões]].
+ZAMP3;51;O QUE MERECE ATENÇÃO;34,9%;Z12c;mapeada;- O caixa e equivalentes caiu [[34,9%]], de R$ 208,26 milhões para R$ 135,65 mi
+ZAMP3;52;O QUE MERECE ATENÇÃO;R$ 208,26 milhões;Z12a;mapeada;- O caixa e equivalentes caiu 34,9%, de [[R$ 208,26 milhões]] para R$ 135,65 milhões.
+ZAMP3;53;O QUE MERECE ATENÇÃO;R$ 135,65 milhões;Z12b;mapeada;- O caixa e equivalentes caiu 34,9%, de R$ 208,26 milhões para [[R$ 135,65 milhões]].

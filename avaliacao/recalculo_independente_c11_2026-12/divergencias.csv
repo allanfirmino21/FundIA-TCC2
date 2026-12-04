@@ -1,0 +1,2 @@
+id;empresa;indicador;descricao;literal_citado;P;A1;A2;valor_integral;classe_operacional;procedimento_arredondamento;coincidencias;atributos_detalhe;ocorrencias
+Z04d;ZAMP3;Z04;Contribuição do resultado antes do resultado financeiro e dos tributos;+R$ 4,22 milhões;4.23;4.22;4.23;4225000.0000000000;DIV_ARREDONDAMENTO;A1 truncamento;;valor > 0: sim;1

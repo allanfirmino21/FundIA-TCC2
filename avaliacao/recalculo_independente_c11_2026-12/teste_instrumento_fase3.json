@@ -1,0 +1,61 @@
+{
+  "casos": [
+    {
+      "id": "W01a",
+      "simula": "lucro do período anterior citado como atual",
+      "esperada": "DIV_PERIODO",
+      "obtida": "DIV_PERIODO",
+      "ok": true
+    },
+    {
+      "id": "W07",
+      "simula": "resultado financeiro da DRE individual (erro da rodada inicial)",
+      "esperada": "DIV_BASE",
+      "obtida": "DIV_BASE",
+      "ok": true
+    },
+    {
+      "id": "W10a",
+      "simula": "liquidez com 1.01.01.02 somada (erro da rodada inicial)",
+      "esperada": "DIV_CONCEITUAL",
+      "obtida": "DIV_CONCEITUAL",
+      "ok": true
+    },
+    {
+      "id": "Z06b",
+      "simula": "sinal invertido",
+      "esperada": "DIV_SINAL_DIRECAO",
+      "obtida": "DIV_SINAL_DIRECAO",
+      "ok": true
+    },
+    {
+      "id": "W05",
+      "simula": "verbo de direção contrário",
+      "esperada": "DIV_SINAL_DIRECAO",
+      "obtida": "DIV_SINAL_DIRECAO",
+      "ok": true
+    },
+    {
+      "id": "B15a",
+      "simula": "uma unidade abaixo, reproduzida por truncamento (A1)",
+      "esperada": "DIV_ARREDONDAMENTO",
+      "obtida": "DIV_ARREDONDAMENTO",
+      "ok": true
+    },
+    {
+      "id": "WC1a",
+      "simula": "valor sem coincidência",
+      "esperada": "DIV_NUMERICA",
+      "obtida": "DIV_NUMERICA",
+      "ok": true
+    },
+    {
+      "id": "Z01a",
+      "simula": "controle sem alteração",
+      "esperada": "CONFERE",
+      "obtida": "CONFERE",
+      "ok": true
+    }
+  ],
+  "todos_ok": true
+}

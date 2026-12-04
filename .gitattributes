@@ -24,3 +24,6 @@ analises_retrospectivas/** -text
 # Reauditoria exploratória do auditor 2.1 (02/12/2026): o REGISTRO.md registra os
 # SHA-256 dos bytes versionados, como gravados (os JSON com CRLF, no Windows).
 avaliacao/reauditoria_auditor_21_2026-12-02/** -text
+# Recálculo independente das métricas da terceira rodada (C.1.1, Etapa 5.1, 03/12/2026):
+# os manifestos SHA256_*.txt registram os bytes exatos dos arquivos.
+avaliacao/recalculo_independente_c11_2026-12/** -text

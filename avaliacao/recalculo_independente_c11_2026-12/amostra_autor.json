@@ -1,0 +1,795 @@
+{
+  "semente": 20261204,
+  "regra": "random.Random(20261204).sample(sorted(indicadores), 5), empresas na ordem WEGE3, BBAS3, ZAMP3, mesmo gerador",
+  "empresas": {
+    "WEGE3": {
+      "espaco_amostral": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "WC1",
+        "WC2",
+        "WC3",
+        "WC4",
+        "WC5",
+        "WC6"
+      ],
+      "sorteados": [
+        "WC1",
+        "W01",
+        "W12",
+        "W03",
+        "W07"
+      ],
+      "itens": [
+        {
+          "indicador": "WC1",
+          "afirmacoes": [
+            {
+              "id": "WC1a",
+              "descricao": "Caixa líquido das atividades operacionais 1S26",
+              "formula": "DFC(6.01,S26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 29,
+              "contas": [
+                {
+                  "referencia": "DFC(6.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DFC_MI_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 6.01",
+                  "ds_conta": "Caixa Líquido Atividades Operacionais"
+                }
+              ]
+            },
+            {
+              "id": "WC1b",
+              "descricao": "Variação do caixa operacional",
+              "formula": "PCT(DFC(6.01,S26),DFC(6.01,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 30,
+              "contas": [
+                {
+                  "referencia": "DFC(6.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DFC_MI_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 6.01",
+                  "ds_conta": "Caixa Líquido Atividades Operacionais"
+                },
+                {
+                  "referencia": "DFC(6.01,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DFC_MI_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 6.01",
+                  "ds_conta": "Caixa Líquido Atividades Operacionais"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "W01",
+          "afirmacoes": [
+            {
+              "id": "W01a",
+              "descricao": "Lucro consolidado 1S26",
+              "formula": "DRE(3.11,S26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 2,
+              "contas": [
+                {
+                  "referencia": "DRE(3.11,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.11",
+                  "ds_conta": "Lucro/Prejuízo Consolidado do Período"
+                }
+              ]
+            },
+            {
+              "id": "W01b",
+              "descricao": "Lucro consolidado 1S25",
+              "formula": "DRE(3.11,S25)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 3,
+              "contas": [
+                {
+                  "referencia": "DRE(3.11,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.11",
+                  "ds_conta": "Lucro/Prejuízo Consolidado do Período"
+                }
+              ]
+            },
+            {
+              "id": "W01c",
+              "descricao": "Variação do lucro consolidado 1S26 x 1S25",
+              "formula": "PCT(DRE(3.11,S26),DRE(3.11,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 4,
+              "contas": [
+                {
+                  "referencia": "DRE(3.11,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.11",
+                  "ds_conta": "Lucro/Prejuízo Consolidado do Período"
+                },
+                {
+                  "referencia": "DRE(3.11,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.11",
+                  "ds_conta": "Lucro/Prejuízo Consolidado do Período"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "W12",
+          "afirmacoes": [
+            {
+              "id": "W12a",
+              "descricao": "Dívida bruta 30/06/2026",
+              "formula": "BPP(2.01.04,J26)+BPP(2.02.01,J26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 21,
+              "contas": [
+                {
+                  "referencia": "BPP(2.01.04,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 2.01.04",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                },
+                {
+                  "referencia": "BPP(2.02.01,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 2.02.01",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                }
+              ]
+            },
+            {
+              "id": "W12b",
+              "descricao": "Dívida bruta 31/12/2025",
+              "formula": "BPP(2.01.04,D25)+BPP(2.02.01,D25)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 22,
+              "contas": [
+                {
+                  "referencia": "BPP(2.01.04,D25)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_FIM_EXERC = 2025-12-31; CD_CONTA = 2.01.04",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                },
+                {
+                  "referencia": "BPP(2.02.01,D25)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_FIM_EXERC = 2025-12-31; CD_CONTA = 2.02.01",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                }
+              ]
+            },
+            {
+              "id": "W12c",
+              "descricao": "Variação da dívida bruta",
+              "formula": "PCT(BPP(2.01.04,J26)+BPP(2.02.01,J26),BPP(2.01.04,D25)+BPP(2.02.01,D25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 23,
+              "contas": [
+                {
+                  "referencia": "BPP(2.01.04,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 2.01.04",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                },
+                {
+                  "referencia": "BPP(2.02.01,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 2.02.01",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                },
+                {
+                  "referencia": "BPP(2.01.04,D25)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_FIM_EXERC = 2025-12-31; CD_CONTA = 2.01.04",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                },
+                {
+                  "referencia": "BPP(2.02.01,D25)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_FIM_EXERC = 2025-12-31; CD_CONTA = 2.02.01",
+                  "ds_conta": "Empréstimos e Financiamentos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "W03",
+          "afirmacoes": [
+            {
+              "id": "W03",
+              "descricao": "Lucro por R$ 100 de receita 1S26",
+              "formula": "100*DRE(3.11,S26)/DRE(3.01,S26)",
+              "unidade": "R$",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 8,
+              "contas": [
+                {
+                  "referencia": "DRE(3.11,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.11",
+                  "ds_conta": "Lucro/Prejuízo Consolidado do Período"
+                },
+                {
+                  "referencia": "DRE(3.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.01",
+                  "ds_conta": "Receita de Venda de Bens e/ou Serviços"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "W07",
+          "afirmacoes": [
+            {
+              "id": "W07",
+              "descricao": "Contribuição do resultado financeiro consolidado",
+              "formula": "DRE(3.06,S26)-DRE(3.06,S25)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 13,
+              "contas": [
+                {
+                  "referencia": "DRE(3.06,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                },
+                {
+                  "referencia": "DRE(3.06,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 5410; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "BBAS3": {
+      "espaco_amostral": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "BC1",
+        "BC2"
+      ],
+      "sorteados": [
+        "B06",
+        "B04",
+        "B09",
+        "B14",
+        "B15"
+      ],
+      "itens": [
+        {
+          "indicador": "B06",
+          "afirmacoes": [
+            {
+              "id": "B06a",
+              "descricao": "Receitas de intermediação financeira 1S26",
+              "formula": "DRE(3.01,S26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 46,
+              "contas": [
+                {
+                  "referencia": "DRE(3.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.01",
+                  "ds_conta": "Receitas de Intermediação Financeira"
+                }
+              ]
+            },
+            {
+              "id": "B06b",
+              "descricao": "Variação das receitas de intermediação",
+              "formula": "PCT(DRE(3.01,S26),DRE(3.01,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 47,
+              "contas": [
+                {
+                  "referencia": "DRE(3.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.01",
+                  "ds_conta": "Receitas de Intermediação Financeira"
+                },
+                {
+                  "referencia": "DRE(3.01,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.01",
+                  "ds_conta": "Receitas de Intermediação Financeira"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "B04",
+          "afirmacoes": [
+            {
+              "id": "B04a",
+              "descricao": "Variação do resultado bruto de intermediação (abertura do subtotal)",
+              "formula": "DRE(3.03,S26)-DRE(3.03,S25)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 43,
+              "contas": [
+                {
+                  "referencia": "DRE(3.03,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.03",
+                  "ds_conta": "Resultado Bruto de Intermediação Financeira"
+                },
+                {
+                  "referencia": "DRE(3.03,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.03",
+                  "ds_conta": "Resultado Bruto de Intermediação Financeira"
+                }
+              ]
+            },
+            {
+              "id": "B04b",
+              "descricao": "Variação de Outras Despesas e Receitas Operacionais (abertura do subtotal)",
+              "formula": "DRE(3.04,S26)-DRE(3.04,S25)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 44,
+              "contas": [
+                {
+                  "referencia": "DRE(3.04,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.04",
+                  "ds_conta": "Outras Despesas e Receitas Operacionais"
+                },
+                {
+                  "referencia": "DRE(3.04,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.04",
+                  "ds_conta": "Outras Despesas e Receitas Operacionais"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "B09",
+          "afirmacoes": [
+            {
+              "id": "B09a",
+              "descricao": "Despesas de intermediação financeira 1S26",
+              "formula": "DRE(3.02,S26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 51,
+              "contas": [
+                {
+                  "referencia": "DRE(3.02,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.02",
+                  "ds_conta": "Despesas de Intermediação Financeira"
+                }
+              ]
+            },
+            {
+              "id": "B09b",
+              "descricao": "Variação da magnitude das despesas de intermediação",
+              "formula": "PCTM(DRE(3.02,S26),DRE(3.02,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 52,
+              "contas": [
+                {
+                  "referencia": "DRE(3.02,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.02",
+                  "ds_conta": "Despesas de Intermediação Financeira"
+                },
+                {
+                  "referencia": "DRE(3.02,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.02",
+                  "ds_conta": "Despesas de Intermediação Financeira"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "B14",
+          "afirmacoes": [
+            {
+              "id": "B14a",
+              "descricao": "Aumento (redução) de caixa e equivalentes 1S26",
+              "formula": "DFC(6.05,S26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 62,
+              "contas": [
+                {
+                  "referencia": "DFC(6.05,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DFC_MI_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 6.05",
+                  "ds_conta": "Aumento (Redução) de Caixa e Equivalentes"
+                }
+              ]
+            },
+            {
+              "id": "B14b",
+              "descricao": "Aumento (redução) de caixa e equivalentes 1S25",
+              "formula": "DFC(6.05,S25)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 63,
+              "contas": [
+                {
+                  "referencia": "DFC(6.05,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DFC_MI_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 6.05",
+                  "ds_conta": "Aumento (Redução) de Caixa e Equivalentes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "B15",
+          "afirmacoes": [
+            {
+              "id": "B15a",
+              "descricao": "Patrimônio líquido consolidado 30/06/2026",
+              "formula": "BPP(2.07,J26)",
+              "unidade": "bi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 64,
+              "contas": [
+                {
+                  "referencia": "BPP(2.07,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 2.07",
+                  "ds_conta": "Patrimônio Líquido Consolidado"
+                }
+              ]
+            },
+            {
+              "id": "B15b",
+              "descricao": "Variação do patrimônio líquido consolidado",
+              "formula": "PCT(BPP(2.07,J26),BPP(2.07,D25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 65,
+              "contas": [
+                {
+                  "referencia": "BPP(2.07,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 2.07",
+                  "ds_conta": "Patrimônio Líquido Consolidado"
+                },
+                {
+                  "referencia": "BPP(2.07,D25)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPP_con_2026.csv",
+                  "filtros": "CD_CVM = 1023; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_FIM_EXERC = 2025-12-31; CD_CONTA = 2.07",
+                  "ds_conta": "Patrimônio Líquido Consolidado"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ZAMP3": {
+      "espaco_amostral": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z05",
+        "Z06",
+        "Z07",
+        "Z08",
+        "Z09",
+        "Z10",
+        "Z11",
+        "Z12",
+        "Z13",
+        "Z14",
+        "Z15"
+      ],
+      "sorteados": [
+        "Z04",
+        "Z06",
+        "Z03",
+        "Z09",
+        "Z11"
+      ],
+      "itens": [
+        {
+          "indicador": "Z04",
+          "afirmacoes": [
+            {
+              "id": "Z04a",
+              "descricao": "Resultado antes do resultado financeiro e dos tributos 1S25",
+              "formula": "DRE(3.05,S25)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 78,
+              "contas": [
+                {
+                  "referencia": "DRE(3.05,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.05",
+                  "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos"
+                }
+              ]
+            },
+            {
+              "id": "Z04b",
+              "descricao": "Resultado antes do resultado financeiro e dos tributos 1S26",
+              "formula": "DRE(3.05,S26)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 79,
+              "contas": [
+                {
+                  "referencia": "DRE(3.05,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.05",
+                  "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos"
+                }
+              ]
+            },
+            {
+              "id": "Z04c",
+              "descricao": "Variação do resultado antes do resultado financeiro e dos tributos",
+              "formula": "PCT(DRE(3.05,S26),DRE(3.05,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 80,
+              "contas": [
+                {
+                  "referencia": "DRE(3.05,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.05",
+                  "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos"
+                },
+                {
+                  "referencia": "DRE(3.05,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.05",
+                  "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos"
+                }
+              ]
+            },
+            {
+              "id": "Z04d",
+              "descricao": "Contribuição do resultado antes do resultado financeiro e dos tributos",
+              "formula": "DRE(3.05,S26)-DRE(3.05,S25)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 81,
+              "contas": [
+                {
+                  "referencia": "DRE(3.05,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.05",
+                  "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos"
+                },
+                {
+                  "referencia": "DRE(3.05,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.05",
+                  "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "Z06",
+          "afirmacoes": [
+            {
+              "id": "Z06a",
+              "descricao": "Contribuição do resultado financeiro",
+              "formula": "DRE(3.06,S26)-DRE(3.06,S25)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 84,
+              "contas": [
+                {
+                  "referencia": "DRE(3.06,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                },
+                {
+                  "referencia": "DRE(3.06,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                }
+              ]
+            },
+            {
+              "id": "Z06b",
+              "descricao": "Resultado financeiro 1S26",
+              "formula": "DRE(3.06,S26)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 85,
+              "contas": [
+                {
+                  "referencia": "DRE(3.06,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                }
+              ]
+            },
+            {
+              "id": "Z06c",
+              "descricao": "Variação da magnitude do resultado financeiro negativo",
+              "formula": "PCTM(DRE(3.06,S26),DRE(3.06,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 86,
+              "contas": [
+                {
+                  "referencia": "DRE(3.06,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                },
+                {
+                  "referencia": "DRE(3.06,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.06",
+                  "ds_conta": "Resultado Financeiro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "Z03",
+          "afirmacoes": [
+            {
+              "id": "Z03",
+              "descricao": "Perda por R$ 100 de receita 1S26",
+              "formula": "100*DRE(3.11,S26)/DRE(3.01,S26)",
+              "unidade": "R$",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 77,
+              "contas": [
+                {
+                  "referencia": "DRE(3.11,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.11",
+                  "ds_conta": "Lucro/Prejuízo Consolidado do Período"
+                },
+                {
+                  "referencia": "DRE(3.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.01",
+                  "ds_conta": "Receita de Venda de Bens e/ou Serviços"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "Z09",
+          "afirmacoes": [
+            {
+              "id": "Z09a",
+              "descricao": "Receitas financeiras 1S26",
+              "formula": "DRE(3.06.01,S26)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 92,
+              "contas": [
+                {
+                  "referencia": "DRE(3.06.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.06.01",
+                  "ds_conta": "Receitas Financeiras"
+                }
+              ]
+            },
+            {
+              "id": "Z09b",
+              "descricao": "Variação das receitas financeiras",
+              "formula": "PCT(DRE(3.06.01,S26),DRE(3.06.01,S25))",
+              "unidade": "%",
+              "casas": "1",
+              "linha_na_aba_Recalculo": 93,
+              "contas": [
+                {
+                  "referencia": "DRE(3.06.01,S26)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_INI_EXERC = 2026-01-01, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 3.06.01",
+                  "ds_conta": "Receitas Financeiras"
+                },
+                {
+                  "referencia": "DRE(3.06.01,S25)",
+                  "arquivo_no_zip": "itr_cia_aberta_DRE_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = PENÚLTIMO, DT_INI_EXERC = 2025-01-01, DT_FIM_EXERC = 2025-06-30; CD_CONTA = 3.06.01",
+                  "ds_conta": "Receitas Financeiras"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indicador": "Z11",
+          "afirmacoes": [
+            {
+              "id": "Z11",
+              "descricao": "Liquidez total 30/06/2026",
+              "formula": "BPA(1.01.01,J26)+BPA(1.01.02,J26)",
+              "unidade": "mi",
+              "casas": "2",
+              "linha_na_aba_Recalculo": 96,
+              "contas": [
+                {
+                  "referencia": "BPA(1.01.01,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPA_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 1.01.01",
+                  "ds_conta": "Caixa e Equivalentes de Caixa"
+                },
+                {
+                  "referencia": "BPA(1.01.02,J26)",
+                  "arquivo_no_zip": "itr_cia_aberta_BPA_con_2026.csv",
+                  "filtros": "CD_CVM = 24317; DT_REFER = 2026-06-30; VERSAO = 1; ORDEM_EXERC = ÚLTIMO, DT_FIM_EXERC = 2026-06-30; CD_CONTA = 1.01.02",
+                  "ds_conta": "Aplicações Financeiras"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

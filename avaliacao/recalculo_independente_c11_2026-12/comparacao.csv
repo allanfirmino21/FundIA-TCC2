@@ -1,0 +1,107 @@
+id;empresa;indicador;bloco;descricao;literal_citado;valor_citado;unidade;casas;modo;valor_integral;P;A1;A2;confere_P;confere_A1;confere_A2;atributos;atributos_ok;atributos_detalhe;classe_operacional;procedimento_arredondamento;coincidencias;ocorrencias
+W01a;WEGE3;W01;nucleo;Lucro consolidado 1S26;R$ 3,23 bilhões;3.23;bi;2;S;3226245000.0000000000;3.23;3.22;n/a;True;False;False;;True;;CONFERE;;;4
+W01b;WEGE3;W01;nucleo;Lucro consolidado 1S25;R$ 3,33 bilhões;3.33;bi;2;S;3329842000.0000000000;3.33;3.32;n/a;True;False;False;;True;;CONFERE;;;2
+W01c;WEGE3;W01;nucleo;Variação do lucro consolidado 1S26 x 1S25;3,1%;3.1;%;1;M;-3.11116863803147416604151187954263295375576378699049384325142;-3.1;-3.1;-3.0;True;True;False;queda: valor<0;True;valor < 0: sim;CONFERE;;;3
+W02a;WEGE3;W02;nucleo;Receita 1S26;R$ 19,61 bilhões;19.61;bi;2;S;19611868000.0000000000;19.61;19.61;n/a;True;True;False;;True;;CONFERE;;;2
+W02b;WEGE3;W02;nucleo;Receita 1S25;R$ 20,29 bilhões;20.29;bi;2;S;20285798000.0000000000;20.29;20.28;n/a;True;False;False;;True;;CONFERE;;;1
+W02c;WEGE3;W02;nucleo;Variação da receita;3,3%;3.3;%;1;M;-3.32217643101839030438930723849266368520479204219622023249960;-3.3;-3.3;-3.4;True;True;False;diminuição: valor<0;True;valor < 0: sim;CONFERE;;;2
+W03;WEGE3;W03;nucleo;Lucro por R$ 100 de receita 1S26;R$ 16,45;16.45;R$;2;S;16.4504727443607105656636073626438848150517839504120668158688;16.45;16.45;16.47;True;True;False;;True;;CONFERE;;;1
+W04;WEGE3;W04;nucleo;Variação absoluta do lucro;R$ 103,60 milhões;103.60;mi;2;M;-103597000.0000000000;-103.60;-103.59;-103.59;True;False;False;de 3,33 para 3,23 bi: valor<0;True;valor < 0: sim;CONFERE;;;1
+W05;WEGE3;W05;nucleo;Contribuição do resultado antes do resultado financeiro e dos tributos;R$ 159,93 milhões;159.93;mi;2;M;-159934000.0000000000;-159.93;-159.93;-159.93;True;True;True;reduziu o resultado: valor<0;True;valor < 0: sim;CONFERE;;;2
+W06a;WEGE3;W06;nucleo;Variação do resultado bruto (abertura do subtotal);R$ 383,21 milhões;383.21;mi;2;M;-383210000.0000000000;-383.21;-383.21;-383.21;True;True;True;diminuição, reduziu o subtotal: valor<0;True;valor < 0: sim;CONFERE;;;1
+W06b;WEGE3;W06;nucleo;Variação de Despesas/Receitas Operacionais (abertura do subtotal);R$ 223,28 milhões;223.28;mi;2;M;223276000.0000000000;223.28;223.27;223.27;True;False;False;redução das despesas, aumentou o subtotal: valor>0;True;valor > 0: sim;CONFERE;;;1
+W07;WEGE3;W07;nucleo;Contribuição do resultado financeiro consolidado;R$ 18,22 milhões;18.22;mi;2;M;18224000.0000000000;18.22;18.22;18.22;True;True;True;aumentou o resultado: valor>0;True;valor > 0: sim;CONFERE;;;2
+W08a;WEGE3;W08;nucleo;Resultado antes dos tributos 1S26;R$ 3,87 bilhões;3.87;bi;2;S;3871214000.0000000000;3.87;3.87;n/a;True;True;False;;True;;CONFERE;;;1
+W08b;WEGE3;W08;nucleo;Variação do resultado antes dos tributos;R$ 141,71 milhões;141.71;mi;2;M;-141710000.0000000000;-141.71;-141.71;-141.71;True;True;True;diminuição: valor<0;True;valor < 0: sim;CONFERE;;;1
+W09;WEGE3;W09;nucleo;Contribuição do IR/CS;R$ 38,11 milhões;38.11;mi;2;M;38113000.0000000000;38.11;38.11;38.11;True;True;True;aumentou o resultado: valor>0;True;valor > 0: sim;CONFERE;;;2
+W10a;WEGE3;W10;nucleo;Liquidez total 30/06/2026;R$ 8,80 bilhões;8.80;bi;2;S;8801142000.0000000000;8.80;8.80;8.80;True;True;True;;True;;CONFERE;;;1
+W10b;WEGE3;W10;nucleo;Caixa e equivalentes 30/06/2026;R$ 7,75 bilhões;7.75;bi;2;S;7750256000.0000000000;7.75;7.75;n/a;True;True;False;;True;;CONFERE;;;1
+W10c;WEGE3;W10;nucleo;Aplicações financeiras de curto prazo 30/06/2026;R$ 1,05 bilhões;1.05;bi;2;S;1050886000.0000000000;1.05;1.05;n/a;True;True;False;;True;;CONFERE;;;1
+W11;WEGE3;W11;nucleo;Variação do caixa e equivalentes 30/06/2026 x 31/12/2025;23,1%;23.1;%;1;M;23.0883580047194488110692642163945736185416083670637233586035;23.1;23.0;23.0;True;False;False;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+W12a;WEGE3;W12;nucleo;Dívida bruta 30/06/2026;R$ 5,07 bilhões;5.07;bi;2;S;5066346000.0000000000;5.07;5.06;5.06;True;False;False;;True;;CONFERE;;;2
+W12b;WEGE3;W12;nucleo;Dívida bruta 31/12/2025;R$ 4,59 bilhões;4.59;bi;2;S;4590822000.0000000000;4.59;4.59;4.59;True;True;True;;True;;CONFERE;;;1
+W12c;WEGE3;W12;nucleo;Variação da dívida bruta;10,4%;10.4;%;1;M;10.3581450119390383682922143354719481609175873078938804423260;10.4;10.3;10.2;True;False;False;aumento: valor>0;True;valor > 0: sim;CONFERE;;;2
+W13a;WEGE3;W13;nucleo;Passivos de arrendamento 30/06/2026;R$ 768,39 milhões;768.39;mi;2;S;768389000.0000000000;768.39;768.38;768.39;True;False;True;;True;;CONFERE;;;1
+W13b;WEGE3;W13;nucleo;Dívida bruta com arrendamentos 30/06/2026;R$ 5,83 bilhões;5.83;bi;2;S;5834735000.0000000000;5.83;5.83;5.82;True;True;False;;True;;CONFERE;;;1
+W14;WEGE3;W14;nucleo;Dívida líquida 30/06/2026;R$ 3,73 bilhões;3.73;bi;2;M;-3734796000.0000000000;-3.73;-3.73;-3.74;True;True;False;negativa: valor<0;True;valor < 0: sim;CONFERE;;;2
+W15a;WEGE3;W15;nucleo;Resultado bruto 1S26;R$ 6,37 bilhões;6.37;bi;2;S;6368391000.0000000000;6.37;6.36;n/a;True;False;False;;True;;CONFERE;;;1
+W15b;WEGE3;W15;nucleo;Variação do resultado bruto;5,7%;5.7;%;1;M;-5.67583896027031218225129121226209901918078393554358440316600;-5.7;-5.6;-5.6;True;False;False;diminuiu: valor<0;True;valor < 0: sim;CONFERE;;;1
+WC1a;WEGE3;WC1;complementar;Caixa líquido das atividades operacionais 1S26;R$ 2,45 bilhões;2.45;bi;2;S;2451238000.0000000000;2.45;2.45;n/a;True;True;False;;True;;CONFERE;;;1
+WC1b;WEGE3;WC1;complementar;Variação do caixa operacional;24,6%;24.6;%;1;M;24.6279193327384720199100590031242929666547185975509000455043;24.6;24.6;24.4;True;True;False;aumento: valor>0;True;valor > 0: sim;CONFERE;;;1
+WC2;WEGE3;WC2;complementar;Caixa líquido das atividades de investimento 1S26;-R$ 1,42 bilhões;-1.42;bi;2;S;-1416824000.0000000000;-1.42;-1.41;n/a;True;False;False;ficou mais negativo: DFC(6.02,S26)<DFC(6.02,S25)<0;True;DFC(6.02,S26) < DFC(6.02,S25): sim | DFC(6.02,S25) < 0: sim;CONFERE;;;1
+WC3;WEGE3;WC3;complementar;Caixa líquido das atividades de financiamento 1S26;R$ 627,84 milhões;627.84;mi;2;S;627839000.0000000000;627.84;627.83;n/a;True;False;False;passou de negativo para positivo: DFC(6.03,S25)<0 e DFC(6.03,S26)>0;True;DFC(6.03,S25) < 0: sim | DFC(6.03,S26) > 0: sim;CONFERE;;;1
+WC4;WEGE3;WC4;complementar;Aumento (redução) de caixa e equivalentes 1S26;R$ 1,45 bilhões;1.45;bi;2;S;1453758000.0000000000;1.45;1.45;n/a;True;True;False;passou de negativo para positivo: DFC(6.05,S25)<0 e DFC(6.05,S26)>0;True;DFC(6.05,S25) < 0: sim | DFC(6.05,S26) > 0: sim;CONFERE;;;1
+WC5a;WEGE3;WC5;complementar;Patrimônio líquido consolidado 30/06/2026;R$ 20,19 bilhões;20.19;bi;2;S;20191394000.0000000000;20.19;20.19;n/a;True;True;False;;True;;CONFERE;;;1
+WC5b;WEGE3;WC5;complementar;Variação do patrimônio líquido consolidado;8,8%;8.8;%;1;M;8.82874933084911178371749726895887990986432433492923439652238;8.8;8.8;8.8;True;True;True;cresceu: valor>0;True;valor > 0: sim;CONFERE;;;1
+WC6a;WEGE3;WC6;complementar;Ativo total 30/06/2026;R$ 46,67 bilhões;46.67;bi;2;S;46666431000.0000000000;46.67;46.66;n/a;True;False;False;;True;;CONFERE;;;1
+WC6b;WEGE3;WC6;complementar;Variação do ativo total;9,4%;9.4;%;1;M;9.42994060503650718501077382288158784270992422798154908086593;9.4;9.4;9.4;True;True;True;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+B01a;BBAS3;B01;nucleo;Lucro consolidado 1S26;R$ 6,36 bilhões;6.36;bi;2;S;6362961000.0000000000;6.36;6.36;n/a;True;True;False;;True;;CONFERE;;;3
+B01b;BBAS3;B01;nucleo;Lucro consolidado 1S25;R$ 7,76 bilhões;7.76;bi;2;S;7760116000.0000000000;7.76;7.76;n/a;True;True;False;;True;;CONFERE;;;1
+B01c;BBAS3;B01;nucleo;Variação do lucro consolidado;18,0%;18.0;%;1;M;-18.0043056057409451095834134438196542422819452698902954543463;-18.0;-18.0;-18.0;True;True;True;queda: valor<0;True;valor < 0: sim;CONFERE;;;3
+B02;BBAS3;B02;nucleo;Variação absoluta do lucro;R$ 1,40 bilhão;1.40;bi;2;M;-1397155000.0000000000;-1.40;-1.39;-1.40;True;False;True;diminuiu: valor<0;True;valor < 0: sim;CONFERE;;;1
+B03;BBAS3;B03;nucleo;Contribuição do resultado antes dos tributos;R$ 1,08 bilhão;1.08;bi;2;M;1081757000.0000000000;1.08;1.08;1.09;True;True;False;contribuiu positivamente, aumentou o resultado: valor>0;True;valor > 0: sim;CONFERE;;;2
+B04a;BBAS3;B04;nucleo;Variação do resultado bruto de intermediação (abertura do subtotal);R$ 1,50 bilhão;1.50;bi;2;M;1499014000.0000000000;1.50;1.49;1.50;True;False;True;aumentou o subtotal: valor>0;True;valor > 0: sim;CONFERE;;;1
+B04b;BBAS3;B04;nucleo;Variação de Outras Despesas e Receitas Operacionais (abertura do subtotal);R$ 417,26 milhões;417.26;mi;2;M;-417257000.0000000000;-417.26;-417.25;-417.25;True;False;False;reduziram o subtotal: valor<0;True;valor < 0: sim;CONFERE;;;1
+B05;BBAS3;B05;nucleo;Contribuição do IR/CS;R$ 2,48 bilhões;2.48;bi;2;M;-2478912000.0000000000;-2.48;-2.47;-2.48;True;False;True;reduziu o resultado: valor<0;True;valor < 0: sim;CONFERE;;;2
+B06a;BBAS3;B06;nucleo;Receitas de intermediação financeira 1S26;R$ 160,75 bilhões;160.75;bi;2;S;160747114000.0000000000;160.75;160.74;n/a;True;False;False;;True;;CONFERE;;;2
+B06b;BBAS3;B06;nucleo;Variação das receitas de intermediação;7,7%;7.7;%;1;M;7.70140368302265292301061936145810178372069717981608504418996;7.7;7.7;7.7;True;True;True;aumento: valor>0;True;valor > 0: sim;CONFERE;;;2
+B07;BBAS3;B07;nucleo;Lucro por R$ 100 de receitas de intermediação 1S26;R$ 3,96;3.96;R$;2;S;3.95836717790155784694212301690218836526047988643827222926068;3.96;3.95;3.96;True;False;True;;True;;CONFERE;;;1
+B08a;BBAS3;B08;nucleo;Resultado bruto de intermediação financeira 1S26;R$ 49,46 bilhões;49.46;bi;2;S;49463309000.0000000000;49.46;49.46;n/a;True;True;False;;True;;CONFERE;;;1
+B08b;BBAS3;B08;nucleo;Variação do resultado bruto de intermediação;3,1%;3.1;%;1;M;3.12527057887539053789907680285929356409804418057223607685675;3.1;3.1;3.1;True;True;True;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+B09a;BBAS3;B09;nucleo;Despesas de intermediação financeira 1S26;-R$ 111,28 bilhões;-111.28;bi;2;S;-111283805000.0000000000;-111.28;-111.28;n/a;True;True;False;;True;;CONFERE;;;1
+B09b;BBAS3;B09;nucleo;Variação da magnitude das despesas de intermediação;9,9%;9.9;%;1;M;9.86839681228259823476509759135400823684668105122057759182316;9.9;9.8;9.9;True;False;True;mais negativas, aumentando: valor>0;True;valor > 0: sim;CONFERE;;;1
+B10a;BBAS3;B10;nucleo;Caixa e equivalentes 30/06/2026;R$ 65,02 bilhões;65.02;bi;2;S;65017849000.0000000000;65.02;65.01;n/a;True;False;False;;True;;CONFERE;;;2
+B10b;BBAS3;B10;nucleo;Variação do caixa e equivalentes;9,0%;9.0;%;1;M;9.02536533383415338424538058481081536550571157041042231119790;9.0;9.0;9.0;True;True;True;aumento: valor>0;True;valor > 0: sim;CONFERE;;;2
+B11a;BBAS3;B11;nucleo;Depósitos 30/06/2026;R$ 954,02 bilhões;954.02;bi;2;S;954018837000.0000000000;954.02;954.01;n/a;True;False;False;;True;;CONFERE;;;2
+B11b;BBAS3;B11;nucleo;Variação dos depósitos;6,2%;6.2;%;1;M;6.24557847124605224032704309228559638790608008153138070088443;6.2;6.2;6.2;True;True;True;aumento: valor>0;True;valor > 0: sim;CONFERE;;;2
+B12a;BBAS3;B12;nucleo;Captações no mercado aberto 30/06/2026;R$ 845,41 bilhões;845.41;bi;2;S;845408764000.0000000000;845.41;845.40;n/a;True;False;False;;True;;CONFERE;;;2
+B12b;BBAS3;B12;nucleo;Variação das captações no mercado aberto;16,3%;16.3;%;1;M;16.2810353757972573384336155376767438801003269635043512307115;16.3;16.2;16.3;True;False;True;cresceu: valor>0;True;valor > 0: sim;CONFERE;;;2
+B13a;BBAS3;B13;nucleo;Caixa líquido das atividades operacionais 1S26;R$ 34,04 bilhões;34.04;bi;2;S;34039212000.0000000000;34.04;34.03;n/a;True;False;False;;True;;CONFERE;;;2
+B13b;BBAS3;B13;nucleo;Caixa líquido das atividades operacionais 1S25;R$ 72,35 bilhões;72.35;bi;2;S;72354447000.0000000000;72.35;72.35;n/a;True;True;False;;True;;CONFERE;;;1
+B13c;BBAS3;B13;nucleo;Variação do caixa operacional;53,0%;53.0;%;1;M;-52.9549137456609957920070897646415568624275436726093698152375;-53.0;-52.9;-53.0;True;False;True;diminuiu: valor<0;True;valor < 0: sim;CONFERE;;;2
+B14a;BBAS3;B14;nucleo;Aumento (redução) de caixa e equivalentes 1S26;R$ 5,38 bilhões;5.38;bi;2;S;5382324000.0000000000;5.38;5.38;n/a;True;True;False;passou de negativo para positivo: DFC(6.05,S25)<0 e DFC(6.05,S26)>0;True;DFC(6.05,S25) < 0: sim | DFC(6.05,S26) > 0: sim;CONFERE;;;1
+B14b;BBAS3;B14;nucleo;Aumento (redução) de caixa e equivalentes 1S25;R$ 18,23 bilhões;18.23;bi;2;M;-18231980000.0000000000;-18.23;-18.23;n/a;True;True;False;redução: valor<0;True;valor < 0: sim;CONFERE;;;1
+B15a;BBAS3;B15;nucleo;Patrimônio líquido consolidado 30/06/2026;R$ 190,77 bilhões;190.77;bi;2;S;190767860000.0000000000;190.77;190.76;n/a;True;False;False;;True;;CONFERE;;;1
+B15b;BBAS3;B15;nucleo;Variação do patrimônio líquido consolidado;1,4%;1.4;%;1;M;-1.44629507272029709793718587430024896338958205651719812181612;-1.4;-1.4;-1.4;True;True;True;diminuiu: valor<0;True;valor < 0: sim;CONFERE;;;1
+BC1a;BBAS3;BC1;complementar;Caixa líquido das atividades de investimento 1S25;-R$ 81,64 bilhões;-81.64;bi;2;S;-81637289000.0000000000;-81.64;-81.63;n/a;True;False;False;;True;;CONFERE;;;1
+BC1b;BBAS3;BC1;complementar;Caixa líquido das atividades de investimento 1S26;-R$ 18,70 bilhões;-18.70;bi;2;S;-18703994000.0000000000;-18.70;-18.70;n/a;True;True;False;ficou menos negativo: DFC(6.02,S25)<DFC(6.02,S26)<0;True;DFC(6.02,S25) < DFC(6.02,S26): sim | DFC(6.02,S26) < 0: sim;CONFERE;;;1
+BC2a;BBAS3;BC2;complementar;Caixa líquido das atividades de financiamento 1S25;-R$ 1,29 bilhão;-1.29;bi;2;S;-1289277000.0000000000;-1.29;-1.28;n/a;True;False;False;;True;;CONFERE;;;1
+BC2b;BBAS3;BC2;complementar;Caixa líquido das atividades de financiamento 1S26;-R$ 6,98 bilhões;-6.98;bi;2;S;-6975877000.0000000000;-6.98;-6.97;n/a;True;False;False;ficou mais negativo: DFC(6.03,S26)<DFC(6.03,S25)<0;True;DFC(6.03,S26) < DFC(6.03,S25): sim | DFC(6.03,S25) < 0: sim;CONFERE;;;1
+Z01a;ZAMP3;Z01;nucleo;Prejuízo consolidado 1S26;-R$ 154,68 milhões;-154.68;mi;2;S;-154679000.0000000000;-154.68;-154.67;n/a;True;False;False;;True;;CONFERE;;;3
+Z01b;ZAMP3;Z01;nucleo;Prejuízo consolidado 1S25;-R$ 116,01 milhões;-116.01;mi;2;S;-116011000.0000000000;-116.01;-116.01;n/a;True;True;False;;True;;CONFERE;;;2
+Z01c;ZAMP3;Z01;nucleo;Razão entre as magnitudes do prejuízo;1,3 vezes;1.3;x;1;M;1.33331322029807518252579496771857841066795390092318831834912;1.3;1.3;1.3;True;True;True;maior: valor>1;True;valor > 1: sim;CONFERE;;;2
+Z01d;ZAMP3;Z01;nucleo;Aumento percentual da magnitude do prejuízo;33,3%;33.3;%;1;M;33.3313220298075182525794967718578410667953900923188318349122;33.3;33.3;33.3;True;True;True;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+Z02a;ZAMP3;Z02;nucleo;Receita 1S26;R$ 2,72 bilhões;2.72;bi;2;S;2716534000.0000000000;2.72;2.71;n/a;True;False;False;;True;;CONFERE;;;2
+Z02b;ZAMP3;Z02;nucleo;Receita 1S25;R$ 2,44 bilhões;2.44;bi;2;S;2442664000.0000000000;2.44;2.44;n/a;True;True;False;;True;;CONFERE;;;1
+Z02c;ZAMP3;Z02;nucleo;Variação da receita;11,2%;11.2;%;1;M;11.2119390960033799163536204733847962716116502310592042131050;11.2;11.2;11.5;True;True;False;aumento: valor>0;True;valor > 0: sim;CONFERE;;;2
+Z03;ZAMP3;Z03;nucleo;Perda por R$ 100 de receita 1S26;R$ 5,69;5.69;R$;2;M;-5.69398358349278897300751619526941315661795508541398708795841;-5.69;-5.69;-5.69;True;True;True;perda: valor<0;True;valor < 0: sim;CONFERE;;;1
+Z04a;ZAMP3;Z04;nucleo;Resultado antes do resultado financeiro e dos tributos 1S25;R$ 22,53 milhões;22.53;mi;2;S;22533000.0000000000;22.53;22.53;n/a;True;True;False;;True;;CONFERE;;;1
+Z04b;ZAMP3;Z04;nucleo;Resultado antes do resultado financeiro e dos tributos 1S26;R$ 26,76 milhões;26.76;mi;2;S;26758000.0000000000;26.76;26.75;n/a;True;False;False;;True;;CONFERE;;;2
+Z04c;ZAMP3;Z04;nucleo;Variação do resultado antes do resultado financeiro e dos tributos;18,8%;18.8;%;1;M;18.7502773709670261394399325433808192428882084054497847601296;18.8;18.7;18.8;True;False;True;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+Z04d;ZAMP3;Z04;nucleo;Contribuição do resultado antes do resultado financeiro e dos tributos;+R$ 4,22 milhões;4.22;mi;2;S;4225000.0000000000;4.23;4.22;4.23;False;True;False;contribuiu positivamente: valor>0;True;valor > 0: sim;DIV_ARREDONDAMENTO;A1 truncamento;;1
+Z05a;ZAMP3;Z05;nucleo;Variação do resultado bruto (abertura do subtotal);+R$ 278,33 milhões;278.33;mi;2;S;278330000.0000000000;278.33;278.33;278.33;True;True;True;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+Z05b;ZAMP3;Z05;nucleo;Variação de Despesas/Receitas Operacionais (abertura do subtotal);-R$ 274,11 milhões;-274.11;mi;2;S;-274105000.0000000000;-274.11;-274.10;-274.10;True;False;False;mais negativas, reduzindo o subtotal: valor<0;True;valor < 0: sim;CONFERE;;;1
+Z06a;ZAMP3;Z06;nucleo;Contribuição do resultado financeiro;-R$ 24,68 milhões;-24.68;mi;2;S;-24676000.0000000000;-24.68;-24.67;-24.68;True;False;True;reduziu o resultado: valor<0;True;valor < 0: sim;CONFERE;;;1
+Z06b;ZAMP3;Z06;nucleo;Resultado financeiro 1S26;-R$ 169,28 milhões;-169.28;mi;2;S;-169280000.0000000000;-169.28;-169.28;n/a;True;True;False;;True;;CONFERE;;;1
+Z06c;ZAMP3;Z06;nucleo;Variação da magnitude do resultado financeiro negativo;17,1%;17.1;%;1;M;17.0645348676385162236176039390334983817875024204033083455506;17.1;17.0;17.1;True;False;True;mais negativo, aumentando: valor>0 e DRE(3.06,S25)<0;True;valor > 0: sim | DRE(3.06,S25) < 0: sim;CONFERE;;;1
+Z07a;ZAMP3;Z07;nucleo;Resultado antes dos tributos 1S26;-R$ 142,52 milhões;-142.52;mi;2;S;-142522000.0000000000;-142.52;-142.52;n/a;True;True;False;;True;;CONFERE;;;1
+Z07b;ZAMP3;Z07;nucleo;Resultado antes dos tributos 1S25;-R$ 122,07 milhões;-122.07;mi;2;S;-122071000.0000000000;-122.07;-122.07;n/a;True;True;False;;True;;CONFERE;;;1
+Z08a;ZAMP3;Z08;nucleo;IR/CS 1S25;R$ 6,06 milhões;6.06;mi;2;S;6060000.0000000000;6.06;6.06;n/a;True;True;False;valor positivo: valor>0;True;valor > 0: sim;CONFERE;;;1
+Z08b;ZAMP3;Z08;nucleo;IR/CS 1S26;-R$ 12,16 milhões;-12.16;mi;2;S;-12157000.0000000000;-12.16;-12.15;n/a;True;False;False;valor negativo: valor<0;True;valor < 0: sim;CONFERE;;;1
+Z08c;ZAMP3;Z08;nucleo;Contribuição do IR/CS;-R$ 18,22 milhões;-18.22;mi;2;S;-18217000.0000000000;-18.22;-18.21;-18.22;True;False;True;reduziu o resultado: valor<0;True;valor < 0: sim;CONFERE;;;1
+Z09a;ZAMP3;Z09;nucleo;Receitas financeiras 1S26;R$ 40,32 milhões;40.32;mi;2;S;40322000.0000000000;40.32;40.32;n/a;True;True;False;;True;;CONFERE;;;1
+Z09b;ZAMP3;Z09;nucleo;Variação das receitas financeiras;21,4%;21.4;%;1;M;21.4006141988318179081110375143011982898777623893538869151563;21.4;21.4;21.4;True;True;True;aumentaram: valor>0;True;valor > 0: sim;CONFERE;;;1
+Z10a;ZAMP3;Z10;nucleo;Resultado bruto 1S26;R$ 1,85 bilhões;1.85;bi;2;S;1848281000.0000000000;1.85;1.84;n/a;True;False;False;;True;;CONFERE;;;1
+Z10b;ZAMP3;Z10;nucleo;Variação do resultado bruto;17,7%;17.7;%;1;M;17.7285787900386699967069035912585806818174579970967246748465;17.7;17.7;17.8;True;True;False;aumentou: valor>0;True;valor > 0: sim;CONFERE;;;1
+Z11;ZAMP3;Z11;nucleo;Liquidez total 30/06/2026;R$ 368,55 milhões;368.55;mi;2;S;368545000.0000000000;368.55;368.54;368.54;True;False;False;;True;;CONFERE;;;1
+Z12a;ZAMP3;Z12;nucleo;Caixa e equivalentes 31/12/2025;R$ 208,26 milhões;208.26;mi;2;S;208256000.0000000000;208.26;208.25;n/a;True;False;False;;True;;CONFERE;;;2
+Z12b;ZAMP3;Z12;nucleo;Caixa e equivalentes 30/06/2026;R$ 135,65 milhões;135.65;mi;2;S;135651000.0000000000;135.65;135.65;n/a;True;True;False;;True;;CONFERE;;;2
+Z12c;ZAMP3;Z12;nucleo;Variação do caixa e equivalentes;34,9%;34.9;%;1;M;-34.8633412722802704363859864781807006760909649661954517516902;-34.9;-34.8;-34.9;True;False;True;caiu: valor<0;True;valor < 0: sim;CONFERE;;;2
+Z13a;ZAMP3;Z13;nucleo;Dívida bruta 30/06/2026;R$ 1,55 bilhões;1.55;bi;2;S;1545074000.0000000000;1.55;1.54;1.55;True;False;True;;True;;CONFERE;;;2
+Z13b;ZAMP3;Z13;nucleo;Dívida bruta 31/12/2025;R$ 1,26 bilhões;1.26;bi;2;S;1257455000.0000000000;1.26;1.25;1.25;True;False;False;;True;;CONFERE;;;1
+Z13c;ZAMP3;Z13;nucleo;Variação da dívida bruta;22,9%;22.9;%;1;M;22.8731048029551753343061978361054669948427577925253786417804;22.9;22.8;23.0;True;False;False;aumento: valor>0;True;valor > 0: sim;CONFERE;;;2
+Z14a;ZAMP3;Z14;nucleo;Dívida líquida 31/12/2025;R$ 679,53 milhões;679.53;mi;2;S;679531000.0000000000;679.53;679.53;679.52;True;True;False;;True;;CONFERE;;;2
+Z14b;ZAMP3;Z14;nucleo;Dívida líquida 30/06/2026;R$ 1,18 bilhões;1.18;bi;2;S;1176529000.0000000000;1.18;1.17;1.18;True;False;True;;True;;CONFERE;;;2
+Z15a;ZAMP3;Z15;nucleo;Passivos de arrendamento 30/06/2026;R$ 884,29 milhões;884.29;mi;2;S;884294000.0000000000;884.29;884.29;884.30;True;True;False;;True;;CONFERE;;;1
+Z15b;ZAMP3;Z15;nucleo;Dívida bruta com arrendamentos 30/06/2026;R$ 2,43 bilhões;2.43;bi;2;S;2429368000.0000000000;2.43;2.42;2.43;True;False;True;;True;;CONFERE;;;1
+Z15c;ZAMP3;Z15;nucleo;Dívida líquida com arrendamentos 30/06/2026;R$ 2,06 bilhões;2.06;bi;2;S;2060823000.0000000000;2.06;2.06;2.06;True;True;True;;True;;CONFERE;;;1

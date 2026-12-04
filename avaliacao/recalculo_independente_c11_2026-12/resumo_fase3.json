@@ -1,0 +1,80 @@
+{
+  "fase": 3,
+  "executado_em_utc": "2026-12-04T02:39:36+00:00",
+  "empresas": {
+    "WEGE3": {
+      "afirmacoes_previstas": 36,
+      "afirmacoes_verificaveis": 36,
+      "nao_verificaveis": 0,
+      "nao_aplicaveis": 0,
+      "afirmacoes_conformes_estrito": 36,
+      "afirmacoes_conformes_com_arredondamento_justificado": 36,
+      "classes": {
+        "CONFERE": 36
+      },
+      "indicadores_previstos": 21,
+      "indicadores_integralmente_conformes_estrito": 21,
+      "indicadores_integralmente_conformes_com_arredondamento": 21,
+      "ocorrencias_previstas": 50,
+      "ocorrencias_cobertas": 50,
+      "ocorrencias_conformes_estrito": 50,
+      "ocorrencias_conformes_com_arredondamento": 50
+    },
+    "BBAS3": {
+      "afirmacoes_previstas": 32,
+      "afirmacoes_verificaveis": 32,
+      "nao_verificaveis": 0,
+      "nao_aplicaveis": 0,
+      "afirmacoes_conformes_estrito": 32,
+      "afirmacoes_conformes_com_arredondamento_justificado": 32,
+      "classes": {
+        "CONFERE": 32
+      },
+      "indicadores_previstos": 17,
+      "indicadores_integralmente_conformes_estrito": 17,
+      "indicadores_integralmente_conformes_com_arredondamento": 17,
+      "ocorrencias_previstas": 48,
+      "ocorrencias_cobertas": 48,
+      "ocorrencias_conformes_estrito": 48,
+      "ocorrencias_conformes_com_arredondamento": 48
+    },
+    "ZAMP3": {
+      "afirmacoes_previstas": 38,
+      "afirmacoes_verificaveis": 38,
+      "nao_verificaveis": 0,
+      "nao_aplicaveis": 0,
+      "afirmacoes_conformes_estrito": 37,
+      "afirmacoes_conformes_com_arredondamento_justificado": 38,
+      "classes": {
+        "CONFERE": 37,
+        "DIV_ARREDONDAMENTO": 1
+      },
+      "indicadores_previstos": 15,
+      "indicadores_integralmente_conformes_estrito": 14,
+      "indicadores_integralmente_conformes_com_arredondamento": 15,
+      "ocorrencias_previstas": 52,
+      "ocorrencias_cobertas": 52,
+      "ocorrencias_conformes_estrito": 51,
+      "ocorrencias_conformes_com_arredondamento": 52
+    },
+    "TOTAL": {
+      "afirmacoes_previstas": 106,
+      "afirmacoes_verificaveis": 106,
+      "nao_verificaveis": 0,
+      "nao_aplicaveis": 0,
+      "afirmacoes_conformes_estrito": 105,
+      "afirmacoes_conformes_com_arredondamento_justificado": 106,
+      "classes": {
+        "CONFERE": 105,
+        "DIV_ARREDONDAMENTO": 1
+      },
+      "indicadores_previstos": 53,
+      "indicadores_integralmente_conformes_estrito": 52,
+      "indicadores_integralmente_conformes_com_arredondamento": 53,
+      "ocorrencias_previstas": 150,
+      "ocorrencias_cobertas": 150,
+      "ocorrencias_conformes_estrito": 149,
+      "ocorrencias_conformes_com_arredondamento": 150
+    }
+  }
+}

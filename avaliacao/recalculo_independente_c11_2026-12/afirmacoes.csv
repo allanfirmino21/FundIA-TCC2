@@ -1,0 +1,107 @@
+id;empresa;cd_cvm;indicador;bloco;descricao;formula;unidade;casas;modo;literal_citado;atributos
+W01a;WEGE3;5410;W01;nucleo;Lucro consolidado 1S26;DRE(3.11,S26);bi;2;S;R$ 3,23 bilhões;
+W01b;WEGE3;5410;W01;nucleo;Lucro consolidado 1S25;DRE(3.11,S25);bi;2;S;R$ 3,33 bilhões;
+W01c;WEGE3;5410;W01;nucleo;Variação do lucro consolidado 1S26 x 1S25;PCT(DRE(3.11,S26),DRE(3.11,S25));%;1;M;3,1%;queda: valor<0
+W02a;WEGE3;5410;W02;nucleo;Receita 1S26;DRE(3.01,S26);bi;2;S;R$ 19,61 bilhões;
+W02b;WEGE3;5410;W02;nucleo;Receita 1S25;DRE(3.01,S25);bi;2;S;R$ 20,29 bilhões;
+W02c;WEGE3;5410;W02;nucleo;Variação da receita;PCT(DRE(3.01,S26),DRE(3.01,S25));%;1;M;3,3%;diminuição: valor<0
+W03;WEGE3;5410;W03;nucleo;Lucro por R$ 100 de receita 1S26;100*DRE(3.11,S26)/DRE(3.01,S26);R$;2;S;R$ 16,45;
+W04;WEGE3;5410;W04;nucleo;Variação absoluta do lucro;DRE(3.11,S26)-DRE(3.11,S25);mi;2;M;R$ 103,60 milhões;de 3,33 para 3,23 bi: valor<0
+W05;WEGE3;5410;W05;nucleo;Contribuição do resultado antes do resultado financeiro e dos tributos;DRE(3.05,S26)-DRE(3.05,S25);mi;2;M;R$ 159,93 milhões;reduziu o resultado: valor<0
+W06a;WEGE3;5410;W06;nucleo;Variação do resultado bruto (abertura do subtotal);DRE(3.03,S26)-DRE(3.03,S25);mi;2;M;R$ 383,21 milhões;diminuição, reduziu o subtotal: valor<0
+W06b;WEGE3;5410;W06;nucleo;Variação de Despesas/Receitas Operacionais (abertura do subtotal);DRE(3.04,S26)-DRE(3.04,S25);mi;2;M;R$ 223,28 milhões;redução das despesas, aumentou o subtotal: valor>0
+W07;WEGE3;5410;W07;nucleo;Contribuição do resultado financeiro consolidado;DRE(3.06,S26)-DRE(3.06,S25);mi;2;M;R$ 18,22 milhões;aumentou o resultado: valor>0
+W08a;WEGE3;5410;W08;nucleo;Resultado antes dos tributos 1S26;DRE(3.07,S26);bi;2;S;R$ 3,87 bilhões;
+W08b;WEGE3;5410;W08;nucleo;Variação do resultado antes dos tributos;DRE(3.07,S26)-DRE(3.07,S25);mi;2;M;R$ 141,71 milhões;diminuição: valor<0
+W09;WEGE3;5410;W09;nucleo;Contribuição do IR/CS;DRE(3.08,S26)-DRE(3.08,S25);mi;2;M;R$ 38,11 milhões;aumentou o resultado: valor>0
+W10a;WEGE3;5410;W10;nucleo;Liquidez total 30/06/2026;BPA(1.01.01,J26)+BPA(1.01.02,J26);bi;2;S;R$ 8,80 bilhões;
+W10b;WEGE3;5410;W10;nucleo;Caixa e equivalentes 30/06/2026;BPA(1.01.01,J26);bi;2;S;R$ 7,75 bilhões;
+W10c;WEGE3;5410;W10;nucleo;Aplicações financeiras de curto prazo 30/06/2026;BPA(1.01.02,J26);bi;2;S;R$ 1,05 bilhões;
+W11;WEGE3;5410;W11;nucleo;Variação do caixa e equivalentes 30/06/2026 x 31/12/2025;PCT(BPA(1.01.01,J26),BPA(1.01.01,D25));%;1;M;23,1%;aumentou: valor>0
+W12a;WEGE3;5410;W12;nucleo;Dívida bruta 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26);bi;2;S;R$ 5,07 bilhões;
+W12b;WEGE3;5410;W12;nucleo;Dívida bruta 31/12/2025;BPP(2.01.04,D25)+BPP(2.02.01,D25);bi;2;S;R$ 4,59 bilhões;
+W12c;WEGE3;5410;W12;nucleo;Variação da dívida bruta;PCT(BPP(2.01.04,J26)+BPP(2.02.01,J26),BPP(2.01.04,D25)+BPP(2.02.01,D25));%;1;M;10,4%;aumento: valor>0
+W13a;WEGE3;5410;W13;nucleo;Passivos de arrendamento 30/06/2026;BPP(2.01.05.02.07,J26)+BPP(2.02.02.02.05,J26);mi;2;S;R$ 768,39 milhões;
+W13b;WEGE3;5410;W13;nucleo;Dívida bruta com arrendamentos 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26)+BPP(2.01.05.02.07,J26)+BPP(2.02.02.02.05,J26);bi;2;S;R$ 5,83 bilhões;
+W14;WEGE3;5410;W14;nucleo;Dívida líquida 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26)-BPA(1.01.01,J26)-BPA(1.01.02,J26);bi;2;M;R$ 3,73 bilhões;negativa: valor<0
+W15a;WEGE3;5410;W15;nucleo;Resultado bruto 1S26;DRE(3.03,S26);bi;2;S;R$ 6,37 bilhões;
+W15b;WEGE3;5410;W15;nucleo;Variação do resultado bruto;PCT(DRE(3.03,S26),DRE(3.03,S25));%;1;M;5,7%;diminuiu: valor<0
+WC1a;WEGE3;5410;WC1;complementar;Caixa líquido das atividades operacionais 1S26;DFC(6.01,S26);bi;2;S;R$ 2,45 bilhões;
+WC1b;WEGE3;5410;WC1;complementar;Variação do caixa operacional;PCT(DFC(6.01,S26),DFC(6.01,S25));%;1;M;24,6%;aumento: valor>0
+WC2;WEGE3;5410;WC2;complementar;Caixa líquido das atividades de investimento 1S26;DFC(6.02,S26);bi;2;S;-R$ 1,42 bilhões;ficou mais negativo: DFC(6.02,S26)<DFC(6.02,S25)<0
+WC3;WEGE3;5410;WC3;complementar;Caixa líquido das atividades de financiamento 1S26;DFC(6.03,S26);mi;2;S;R$ 627,84 milhões;passou de negativo para positivo: DFC(6.03,S25)<0 e DFC(6.03,S26)>0
+WC4;WEGE3;5410;WC4;complementar;Aumento (redução) de caixa e equivalentes 1S26;DFC(6.05,S26);bi;2;S;R$ 1,45 bilhões;passou de negativo para positivo: DFC(6.05,S25)<0 e DFC(6.05,S26)>0
+WC5a;WEGE3;5410;WC5;complementar;Patrimônio líquido consolidado 30/06/2026;BPP(2.03,J26);bi;2;S;R$ 20,19 bilhões;
+WC5b;WEGE3;5410;WC5;complementar;Variação do patrimônio líquido consolidado;PCT(BPP(2.03,J26),BPP(2.03,D25));%;1;M;8,8%;cresceu: valor>0
+WC6a;WEGE3;5410;WC6;complementar;Ativo total 30/06/2026;BPA(1,J26);bi;2;S;R$ 46,67 bilhões;
+WC6b;WEGE3;5410;WC6;complementar;Variação do ativo total;PCT(BPA(1,J26),BPA(1,D25));%;1;M;9,4%;aumentou: valor>0
+B01a;BBAS3;1023;B01;nucleo;Lucro consolidado 1S26;DRE(3.11,S26);bi;2;S;R$ 6,36 bilhões;
+B01b;BBAS3;1023;B01;nucleo;Lucro consolidado 1S25;DRE(3.11,S25);bi;2;S;R$ 7,76 bilhões;
+B01c;BBAS3;1023;B01;nucleo;Variação do lucro consolidado;PCT(DRE(3.11,S26),DRE(3.11,S25));%;1;M;18,0%;queda: valor<0
+B02;BBAS3;1023;B02;nucleo;Variação absoluta do lucro;DRE(3.11,S26)-DRE(3.11,S25);bi;2;M;R$ 1,40 bilhão;diminuiu: valor<0
+B03;BBAS3;1023;B03;nucleo;Contribuição do resultado antes dos tributos;DRE(3.05,S26)-DRE(3.05,S25);bi;2;M;R$ 1,08 bilhão;contribuiu positivamente, aumentou o resultado: valor>0
+B04a;BBAS3;1023;B04;nucleo;Variação do resultado bruto de intermediação (abertura do subtotal);DRE(3.03,S26)-DRE(3.03,S25);bi;2;M;R$ 1,50 bilhão;aumentou o subtotal: valor>0
+B04b;BBAS3;1023;B04;nucleo;Variação de Outras Despesas e Receitas Operacionais (abertura do subtotal);DRE(3.04,S26)-DRE(3.04,S25);mi;2;M;R$ 417,26 milhões;reduziram o subtotal: valor<0
+B05;BBAS3;1023;B05;nucleo;Contribuição do IR/CS;DRE(3.06,S26)-DRE(3.06,S25);bi;2;M;R$ 2,48 bilhões;reduziu o resultado: valor<0
+B06a;BBAS3;1023;B06;nucleo;Receitas de intermediação financeira 1S26;DRE(3.01,S26);bi;2;S;R$ 160,75 bilhões;
+B06b;BBAS3;1023;B06;nucleo;Variação das receitas de intermediação;PCT(DRE(3.01,S26),DRE(3.01,S25));%;1;M;7,7%;aumento: valor>0
+B07;BBAS3;1023;B07;nucleo;Lucro por R$ 100 de receitas de intermediação 1S26;100*DRE(3.11,S26)/DRE(3.01,S26);R$;2;S;R$ 3,96;
+B08a;BBAS3;1023;B08;nucleo;Resultado bruto de intermediação financeira 1S26;DRE(3.03,S26);bi;2;S;R$ 49,46 bilhões;
+B08b;BBAS3;1023;B08;nucleo;Variação do resultado bruto de intermediação;PCT(DRE(3.03,S26),DRE(3.03,S25));%;1;M;3,1%;aumentou: valor>0
+B09a;BBAS3;1023;B09;nucleo;Despesas de intermediação financeira 1S26;DRE(3.02,S26);bi;2;S;-R$ 111,28 bilhões;
+B09b;BBAS3;1023;B09;nucleo;Variação da magnitude das despesas de intermediação;PCTM(DRE(3.02,S26),DRE(3.02,S25));%;1;M;9,9%;mais negativas, aumentando: valor>0
+B10a;BBAS3;1023;B10;nucleo;Caixa e equivalentes 30/06/2026;BPA(1.01,J26);bi;2;S;R$ 65,02 bilhões;
+B10b;BBAS3;1023;B10;nucleo;Variação do caixa e equivalentes;PCT(BPA(1.01,J26),BPA(1.01,D25));%;1;M;9,0%;aumento: valor>0
+B11a;BBAS3;1023;B11;nucleo;Depósitos 30/06/2026;BPP(2.02.01,J26);bi;2;S;R$ 954,02 bilhões;
+B11b;BBAS3;1023;B11;nucleo;Variação dos depósitos;PCT(BPP(2.02.01,J26),BPP(2.02.01,D25));%;1;M;6,2%;aumento: valor>0
+B12a;BBAS3;1023;B12;nucleo;Captações no mercado aberto 30/06/2026;BPP(2.02.02,J26);bi;2;S;R$ 845,41 bilhões;
+B12b;BBAS3;1023;B12;nucleo;Variação das captações no mercado aberto;PCT(BPP(2.02.02,J26),BPP(2.02.02,D25));%;1;M;16,3%;cresceu: valor>0
+B13a;BBAS3;1023;B13;nucleo;Caixa líquido das atividades operacionais 1S26;DFC(6.01,S26);bi;2;S;R$ 34,04 bilhões;
+B13b;BBAS3;1023;B13;nucleo;Caixa líquido das atividades operacionais 1S25;DFC(6.01,S25);bi;2;S;R$ 72,35 bilhões;
+B13c;BBAS3;1023;B13;nucleo;Variação do caixa operacional;PCT(DFC(6.01,S26),DFC(6.01,S25));%;1;M;53,0%;diminuiu: valor<0
+B14a;BBAS3;1023;B14;nucleo;Aumento (redução) de caixa e equivalentes 1S26;DFC(6.05,S26);bi;2;S;R$ 5,38 bilhões;passou de negativo para positivo: DFC(6.05,S25)<0 e DFC(6.05,S26)>0
+B14b;BBAS3;1023;B14;nucleo;Aumento (redução) de caixa e equivalentes 1S25;DFC(6.05,S25);bi;2;M;R$ 18,23 bilhões;redução: valor<0
+B15a;BBAS3;1023;B15;nucleo;Patrimônio líquido consolidado 30/06/2026;BPP(2.07,J26);bi;2;S;R$ 190,77 bilhões;
+B15b;BBAS3;1023;B15;nucleo;Variação do patrimônio líquido consolidado;PCT(BPP(2.07,J26),BPP(2.07,D25));%;1;M;1,4%;diminuiu: valor<0
+BC1a;BBAS3;1023;BC1;complementar;Caixa líquido das atividades de investimento 1S25;DFC(6.02,S25);bi;2;S;-R$ 81,64 bilhões;
+BC1b;BBAS3;1023;BC1;complementar;Caixa líquido das atividades de investimento 1S26;DFC(6.02,S26);bi;2;S;-R$ 18,70 bilhões;ficou menos negativo: DFC(6.02,S25)<DFC(6.02,S26)<0
+BC2a;BBAS3;1023;BC2;complementar;Caixa líquido das atividades de financiamento 1S25;DFC(6.03,S25);bi;2;S;-R$ 1,29 bilhão;
+BC2b;BBAS3;1023;BC2;complementar;Caixa líquido das atividades de financiamento 1S26;DFC(6.03,S26);bi;2;S;-R$ 6,98 bilhões;ficou mais negativo: DFC(6.03,S26)<DFC(6.03,S25)<0
+Z01a;ZAMP3;24317;Z01;nucleo;Prejuízo consolidado 1S26;DRE(3.11,S26);mi;2;S;-R$ 154,68 milhões;
+Z01b;ZAMP3;24317;Z01;nucleo;Prejuízo consolidado 1S25;DRE(3.11,S25);mi;2;S;-R$ 116,01 milhões;
+Z01c;ZAMP3;24317;Z01;nucleo;Razão entre as magnitudes do prejuízo;VEZES(DRE(3.11,S26),DRE(3.11,S25));x;1;M;1,3 vezes;maior: valor>1
+Z01d;ZAMP3;24317;Z01;nucleo;Aumento percentual da magnitude do prejuízo;PCTM(DRE(3.11,S26),DRE(3.11,S25));%;1;M;33,3%;aumentou: valor>0
+Z02a;ZAMP3;24317;Z02;nucleo;Receita 1S26;DRE(3.01,S26);bi;2;S;R$ 2,72 bilhões;
+Z02b;ZAMP3;24317;Z02;nucleo;Receita 1S25;DRE(3.01,S25);bi;2;S;R$ 2,44 bilhões;
+Z02c;ZAMP3;24317;Z02;nucleo;Variação da receita;PCT(DRE(3.01,S26),DRE(3.01,S25));%;1;M;11,2%;aumento: valor>0
+Z03;ZAMP3;24317;Z03;nucleo;Perda por R$ 100 de receita 1S26;100*DRE(3.11,S26)/DRE(3.01,S26);R$;2;M;R$ 5,69;perda: valor<0
+Z04a;ZAMP3;24317;Z04;nucleo;Resultado antes do resultado financeiro e dos tributos 1S25;DRE(3.05,S25);mi;2;S;R$ 22,53 milhões;
+Z04b;ZAMP3;24317;Z04;nucleo;Resultado antes do resultado financeiro e dos tributos 1S26;DRE(3.05,S26);mi;2;S;R$ 26,76 milhões;
+Z04c;ZAMP3;24317;Z04;nucleo;Variação do resultado antes do resultado financeiro e dos tributos;PCT(DRE(3.05,S26),DRE(3.05,S25));%;1;M;18,8%;aumentou: valor>0
+Z04d;ZAMP3;24317;Z04;nucleo;Contribuição do resultado antes do resultado financeiro e dos tributos;DRE(3.05,S26)-DRE(3.05,S25);mi;2;S;+R$ 4,22 milhões;contribuiu positivamente: valor>0
+Z05a;ZAMP3;24317;Z05;nucleo;Variação do resultado bruto (abertura do subtotal);DRE(3.03,S26)-DRE(3.03,S25);mi;2;S;+R$ 278,33 milhões;aumentou: valor>0
+Z05b;ZAMP3;24317;Z05;nucleo;Variação de Despesas/Receitas Operacionais (abertura do subtotal);DRE(3.04,S26)-DRE(3.04,S25);mi;2;S;-R$ 274,11 milhões;mais negativas, reduzindo o subtotal: valor<0
+Z06a;ZAMP3;24317;Z06;nucleo;Contribuição do resultado financeiro;DRE(3.06,S26)-DRE(3.06,S25);mi;2;S;-R$ 24,68 milhões;reduziu o resultado: valor<0
+Z06b;ZAMP3;24317;Z06;nucleo;Resultado financeiro 1S26;DRE(3.06,S26);mi;2;S;-R$ 169,28 milhões;
+Z06c;ZAMP3;24317;Z06;nucleo;Variação da magnitude do resultado financeiro negativo;PCTM(DRE(3.06,S26),DRE(3.06,S25));%;1;M;17,1%;mais negativo, aumentando: valor>0 e DRE(3.06,S25)<0
+Z07a;ZAMP3;24317;Z07;nucleo;Resultado antes dos tributos 1S26;DRE(3.07,S26);mi;2;S;-R$ 142,52 milhões;
+Z07b;ZAMP3;24317;Z07;nucleo;Resultado antes dos tributos 1S25;DRE(3.07,S25);mi;2;S;-R$ 122,07 milhões;
+Z08a;ZAMP3;24317;Z08;nucleo;IR/CS 1S25;DRE(3.08,S25);mi;2;S;R$ 6,06 milhões;valor positivo: valor>0
+Z08b;ZAMP3;24317;Z08;nucleo;IR/CS 1S26;DRE(3.08,S26);mi;2;S;-R$ 12,16 milhões;valor negativo: valor<0
+Z08c;ZAMP3;24317;Z08;nucleo;Contribuição do IR/CS;DRE(3.08,S26)-DRE(3.08,S25);mi;2;S;-R$ 18,22 milhões;reduziu o resultado: valor<0
+Z09a;ZAMP3;24317;Z09;nucleo;Receitas financeiras 1S26;DRE(3.06.01,S26);mi;2;S;R$ 40,32 milhões;
+Z09b;ZAMP3;24317;Z09;nucleo;Variação das receitas financeiras;PCT(DRE(3.06.01,S26),DRE(3.06.01,S25));%;1;M;21,4%;aumentaram: valor>0
+Z10a;ZAMP3;24317;Z10;nucleo;Resultado bruto 1S26;DRE(3.03,S26);bi;2;S;R$ 1,85 bilhões;
+Z10b;ZAMP3;24317;Z10;nucleo;Variação do resultado bruto;PCT(DRE(3.03,S26),DRE(3.03,S25));%;1;M;17,7%;aumentou: valor>0
+Z11;ZAMP3;24317;Z11;nucleo;Liquidez total 30/06/2026;BPA(1.01.01,J26)+BPA(1.01.02,J26);mi;2;S;R$ 368,55 milhões;
+Z12a;ZAMP3;24317;Z12;nucleo;Caixa e equivalentes 31/12/2025;BPA(1.01.01,D25);mi;2;S;R$ 208,26 milhões;
+Z12b;ZAMP3;24317;Z12;nucleo;Caixa e equivalentes 30/06/2026;BPA(1.01.01,J26);mi;2;S;R$ 135,65 milhões;
+Z12c;ZAMP3;24317;Z12;nucleo;Variação do caixa e equivalentes;PCT(BPA(1.01.01,J26),BPA(1.01.01,D25));%;1;M;34,9%;caiu: valor<0
+Z13a;ZAMP3;24317;Z13;nucleo;Dívida bruta 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26);bi;2;S;R$ 1,55 bilhões;
+Z13b;ZAMP3;24317;Z13;nucleo;Dívida bruta 31/12/2025;BPP(2.01.04,D25)+BPP(2.02.01,D25);bi;2;S;R$ 1,26 bilhões;
+Z13c;ZAMP3;24317;Z13;nucleo;Variação da dívida bruta;PCT(BPP(2.01.04,J26)+BPP(2.02.01,J26),BPP(2.01.04,D25)+BPP(2.02.01,D25));%;1;M;22,9%;aumento: valor>0
+Z14a;ZAMP3;24317;Z14;nucleo;Dívida líquida 31/12/2025;BPP(2.01.04,D25)+BPP(2.02.01,D25)-BPA(1.01.01,D25)-BPA(1.01.02,D25);mi;2;S;R$ 679,53 milhões;
+Z14b;ZAMP3;24317;Z14;nucleo;Dívida líquida 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26)-BPA(1.01.01,J26)-BPA(1.01.02,J26);bi;2;S;R$ 1,18 bilhões;
+Z15a;ZAMP3;24317;Z15;nucleo;Passivos de arrendamento 30/06/2026;BPP(2.01.05.02.08,J26)+BPP(2.02.02.02.06,J26);mi;2;S;R$ 884,29 milhões;
+Z15b;ZAMP3;24317;Z15;nucleo;Dívida bruta com arrendamentos 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26)+BPP(2.01.05.02.08,J26)+BPP(2.02.02.02.06,J26);bi;2;S;R$ 2,43 bilhões;
+Z15c;ZAMP3;24317;Z15;nucleo;Dívida líquida com arrendamentos 30/06/2026;BPP(2.01.04,J26)+BPP(2.02.01,J26)+BPP(2.01.05.02.08,J26)+BPP(2.02.02.02.06,J26)-BPA(1.01.01,J26)-BPA(1.01.02,J26);bi;2;S;R$ 2,06 bilhões;

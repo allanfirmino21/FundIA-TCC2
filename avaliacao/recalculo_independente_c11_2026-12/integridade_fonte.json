@@ -1,0 +1,496 @@
+{
+  "fase": 1,
+  "executado_em_utc": "2026-12-04T01:36:47+00:00",
+  "zip_sha256": "56a82941d1c381b421a8075a584b498e4f183986ad526546e14682422773e6a1",
+  "linhas_extraidas": 3198,
+  "chave_contabil": [
+    "ARQUIVO",
+    "CD_CVM",
+    "VERSAO",
+    "GRUPO_DFP",
+    "ORDEM_EXERC",
+    "DT_INI_EXERC",
+    "DT_FIM_EXERC",
+    "CD_CONTA"
+  ],
+  "duplicidades": [],
+  "outras_versoes_descartadas": {},
+  "por_empresa_arquivo": {
+    "WEGE3|BPA_con": {
+      "linhas": 138,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "WEGE3|BPP_con": {
+      "linhas": 238,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "WEGE3|DRE_con": {
+      "linhas": 136,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "PENÚLTIMO|2025-04-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30",
+        "ÚLTIMO|2026-04-01|2026-06-30"
+      ]
+    },
+    "WEGE3|DFC_MI_con": {
+      "linhas": 108,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30"
+      ]
+    },
+    "WEGE3|BPA_ind": {
+      "linhas": 128,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "WEGE3|BPP_ind": {
+      "linhas": 224,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "WEGE3|DRE_ind": {
+      "linhas": 120,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "PENÚLTIMO|2025-04-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30",
+        "ÚLTIMO|2026-04-01|2026-06-30"
+      ]
+    },
+    "WEGE3|DFC_MI_ind": {
+      "linhas": 72,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "84.429.695/0001-11"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30"
+      ]
+    },
+    "BBAS3|BPA_con": {
+      "linhas": 82,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "BBAS3|BPP_con": {
+      "linhas": 84,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "BBAS3|DRE_con": {
+      "linhas": 148,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "PENÚLTIMO|2025-04-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30",
+        "ÚLTIMO|2026-04-01|2026-06-30"
+      ]
+    },
+    "BBAS3|DFC_MI_con": {
+      "linhas": 90,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30"
+      ]
+    },
+    "BBAS3|BPA_ind": {
+      "linhas": 96,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "BBAS3|BPP_ind": {
+      "linhas": 94,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "BBAS3|DRE_ind": {
+      "linhas": 164,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "PENÚLTIMO|2025-04-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30",
+        "ÚLTIMO|2026-04-01|2026-06-30"
+      ]
+    },
+    "BBAS3|DFC_MI_ind": {
+      "linhas": 88,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "00.000.000/0001-91"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30"
+      ]
+    },
+    "ZAMP3|BPA_con": {
+      "linhas": 134,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "ZAMP3|BPP_con": {
+      "linhas": 226,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "ZAMP3|DRE_con": {
+      "linhas": 128,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "PENÚLTIMO|2025-04-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30",
+        "ÚLTIMO|2026-04-01|2026-06-30"
+      ]
+    },
+    "ZAMP3|DFC_MI_con": {
+      "linhas": 106,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30"
+      ]
+    },
+    "ZAMP3|BPA_ind": {
+      "linhas": 134,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "ZAMP3|BPP_ind": {
+      "linhas": 228,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO||2025-12-31",
+        "ÚLTIMO||2026-06-30"
+      ]
+    },
+    "ZAMP3|DRE_ind": {
+      "linhas": 120,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "PENÚLTIMO|2025-04-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30",
+        "ÚLTIMO|2026-04-01|2026-06-30"
+      ]
+    },
+    "ZAMP3|DFC_MI_ind": {
+      "linhas": 112,
+      "versao": [
+        "1"
+      ],
+      "moeda": [
+        "REAL"
+      ],
+      "escala": [
+        "MIL"
+      ],
+      "cnpj": [
+        "13.574.594/0001-96"
+      ],
+      "periodos": [
+        "PENÚLTIMO|2025-01-01|2025-06-30",
+        "ÚLTIMO|2026-01-01|2026-06-30"
+      ]
+    }
+  },
+  "conferencias": {
+    "sem_duplicidade": true,
+    "versao_unica_1": true,
+    "moeda_real": true,
+    "escala_mil": true,
+    "um_cnpj_por_empresa": true,
+    "arquivos_sem_linhas": []
+  }
+}

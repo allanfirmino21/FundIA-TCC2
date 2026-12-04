@@ -1,0 +1,16 @@
+{
+  "fase": 2,
+  "executado_em_utc": "2026-12-04T01:39:49+00:00",
+  "afirmacoes_comparadas": 106,
+  "afirmacoes_divergentes": [],
+  "fechamentos_comparados": 23,
+  "fechamentos_divergentes": [],
+  "contas_referenciadas": 129,
+  "contas_status": {
+    "OK": 129,
+    "AUSENTE": 0,
+    "DUPLICADA": 0
+  },
+  "criterio": "valor integral: diferença <= max(1e-6; 1e-12 x |valor|); P, A1, A2: iguais a 1e-9",
+  "resultado": "CONCORDANCIA_TOTAL"
+}
