@@ -27,3 +27,6 @@ avaliacao/reauditoria_auditor_21_2026-12-02/** -text
 # Recálculo independente das métricas da terceira rodada (C.1.1, Etapa 5.1, 03/12/2026):
 # os manifestos SHA256_*.txt registram os bytes exatos dos arquivos.
 avaliacao/recalculo_independente_c11_2026-12/** -text
+# Custo estimado de redação no Flash × Pro (A.4, Etapa 5.2, 04/12/2026): o manifesto
+# SHA256_MANIFESTO.txt registra os bytes exatos dos arquivos.
+avaliacao/custo_flash_pro_2026-12/** -text

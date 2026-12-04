@@ -1,0 +1,10 @@
+{
+  "executado_em_utc": "2026-12-04T18:02:01+00:00",
+  "geracoes": 28,
+  "valores_por_geracao_comparados": 364,
+  "valores_do_resumo_comparados": 90,
+  "tolerancia": "1e-12 * max(1, |valor|)",
+  "maior_diferenca_absoluta": "2.19327e-15",
+  "falhas": [],
+  "situacao": "CONCORDANCIA_TOTAL"
+}

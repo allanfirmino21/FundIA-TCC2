@@ -1,0 +1,217 @@
+# Trechos de texto das páginas de documentação da Gemini API (Google), extraídos por
+# calcular_custos.py --gerar-trechos das cópias arquivadas pelo Internet Archive listadas em
+# FONTES.md, sem alteração além da extração do texto do HTML. Cada seção começa com "=== " e o
+# nome do arquivo integral de origem (não publicado; endereços e SHA-256 em FONTES.md).
+# Conteúdo: Google, documentação da Gemini API, licenciado sob Creative Commons Attribution 4.0
+# (CC BY 4.0), conforme o rodapé das páginas; https://creativecommons.org/licenses/by/4.0/
+
+=== precos_gemini_api_wayback_20260830231358.html
+Gemini 2.5 Pro
+gemini-2.5-pro
+Try it in Google AI Studio
+A Pro model which excels at coding and complex reasoning tasks.
+Standard
+Free Tier
+Paid Tier, per 1M tokens in USD
+Input price
+Free of charge
+$1.25, prompts <= 200k tokens
+$2.50, prompts > 200k tokens
+Output price (including thinking tokens)
+Free of charge
+$10.00, prompts <= 200k tokens
+$15.00, prompts > 200k
+Context caching price
+Not available
+$0.125, prompts <= 200k tokens
+$0.25, prompts > 200k
+$4.50 / 1,000,000 tokens per hour (storage price)
+Grounding with Google Search
+Not available
+1,500 RPD (free), then $35 / 1,000 grounded prompts
+Grounding with Google Maps
+Not available
+10,000 RPD (free), then $25 / 1,000 grounded prompts
+Used to improve our products
+Yes
+No
+Batch
+Gemini 2.5 Flash
+gemini-2.5-flash
+Try it in Google AI Studio
+Our first hybrid reasoning model which supports a 1M token context window and
+has thinking budgets.
+Standard
+Free Tier
+Paid Tier, per 1M tokens in USD
+Input price
+Free of charge
+$0.30 (text / image / video)
+$1.00 (audio)
+Output price (including thinking tokens)
+Free of charge
+$2.50
+Context caching price
+Not available
+$0.03 (text / image / video)
+$0.1 (audio)
+$1.00 / 1,000,000 tokens per hour (storage price)
+Grounding with Google Search
+Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
+1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000 grounded prompts
+Grounding with Google Maps
+500 RPD
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+Used to improve our products
+Yes
+No
+Batch
+Last updated 2026-08-28 UTC.
+=== precos_gemini_api_wayback_20260802003957.html.gz
+Gemini 2.5 Pro
+gemini-2.5-pro
+Try it in Google AI Studio
+Our state-of-the-art multipurpose model, which excels at coding and complex
+reasoning tasks.
+Standard
+Free Tier
+Paid Tier, per 1M tokens in USD
+Input price
+Free of charge
+$1.25, prompts <= 200k tokens
+$2.50, prompts > 200k tokens
+Output price (including thinking tokens)
+Free of charge
+$10.00, prompts <= 200k tokens
+$15.00, prompts > 200k
+Context caching price
+Not available
+$0.125, prompts <= 200k tokens
+$0.25, prompts > 200k
+$4.50 / 1,000,000 tokens per hour (storage price)
+Grounding with Google Search
+Not available
+1,500 RPD (free), then $35 / 1,000 grounded prompts
+Grounding with Google Maps
+Not available
+10,000 RPD (free), then $25 / 1,000 grounded prompts
+Used to improve our products
+Yes
+No
+Batch
+Gemini 2.5 Flash
+gemini-2.5-flash
+Try it in Google AI Studio
+Our first hybrid reasoning model which supports a 1M token context window and
+has thinking budgets.
+Standard
+Free Tier
+Paid Tier, per 1M tokens in USD
+Input price
+Free of charge
+$0.30 (text / image / video)
+$1.00 (audio)
+Output price (including thinking tokens)
+Free of charge
+$2.50
+Context caching price
+Not available
+$0.03 (text / image / video)
+$0.1 (audio)
+$1.00 / 1,000,000 tokens per hour (storage price)
+Grounding with Google Search
+Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
+1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000 grounded prompts
+Grounding with Google Maps
+500 RPD
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+Used to improve our products
+Yes
+No
+Batch
+Last updated 2026-07-30 UTC.
+=== precos_gemini_api_wayback_20261102112127.html.gz
+Gemini 2.5 Pro
+gemini-2.5-pro
+Try it in Google AI Studio
+A Pro model which excels at coding and complex reasoning tasks.
+Standard
+Free Tier
+Paid Tier, per 1M tokens in USD
+Input price
+Free of charge
+$1.25, prompts <= 200k tokens
+$2.50, prompts > 200k tokens
+Output price (including thinking tokens)
+Free of charge
+$10.00, prompts <= 200k tokens
+$15.00, prompts > 200k
+Context caching price
+Not available
+$0.125, prompts <= 200k tokens
+$0.25, prompts > 200k
+$4.50 / 1,000,000 tokens per hour (storage price)
+Grounding with Google Search
+Not available
+1,500 RPD (free), then $35 / 1,000 grounded prompts
+Grounding with Google Maps
+Not available
+10,000 RPD (free), then $25 / 1,000 grounded prompts
+Used to improve our products
+Yes
+No
+Batch
+Gemini 2.5 Flash
+gemini-2.5-flash
+Try it in Google AI Studio
+Our first hybrid reasoning model which supports a 1M token context window and
+has thinking budgets.
+Standard
+Free Tier
+Paid Tier, per 1M tokens in USD
+Input price
+Free of charge
+$0.30 (text / image / video)
+$1.00 (audio)
+Output price (including thinking tokens)
+Free of charge
+$2.50
+Context caching price
+Not available
+$0.03 (text / image / video)
+$0.1 (audio)
+$1.00 / 1,000,000 tokens per hour (storage price)
+Grounding with Google Search
+Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
+1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000 grounded prompts
+Grounding with Google Maps
+500 RPD
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+Used to improve our products
+Yes
+No
+Batch
+Last updated 2026-10-30 UTC.
+=== cache_gemini_api_wayback_20260901185550.html.gz
+Implicit caching
+Implicit caching is enabled by default for all Gemini 2.5 and newer models. It is
+supported for both stateful (using previous_interaction_id)
+and stateless conversation modes.
+We automatically pass on cost savings if your request hits caches. There is nothing you need to do
+in order to enable this. The minimum input
+token count for context caching is listed in the following table for each model:
+Model
+Min token limit
+Gemini 3.7 Flash
+4,096
+Gemini 3.6 Flash
+4,096
+Gemini 3.5 Flash
+4,096
+Gemini 3.1 Pro Preview
+4,096
+Gemini 2.5 Flash
+2,048
+Gemini 2.5 Pro
+2,048
+Last updated 2026-08-13 UTC.

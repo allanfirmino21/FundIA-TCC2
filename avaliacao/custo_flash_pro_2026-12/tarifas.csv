@@ -1,0 +1,7 @@
+modelo;componente;usd_por_milhao;trecho_na_fonte
+flash;entrada;0.30;$0.30 (text / image / video)
+flash;saida_com_raciocinio;2.50;$2.50
+flash;cache;0.03;$0.03 (text / image / video)
+pro;entrada;1.25;$1.25, prompts <= 200k tokens
+pro;saida_com_raciocinio;10.00;$10.00, prompts <= 200k tokens
+pro;cache;0.125;$0.125, prompts <= 200k tokens

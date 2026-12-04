@@ -1,0 +1,393 @@
+{
+  "descricao": "Custo estimado de redação por narrativa, experimento Flash x Pro (Etapa 5.2, A.4). Estimativa pelas tarifas públicas do nível pago, modalidade Standard, sem desconto por cache. Não é despesa efetivamente paga.",
+  "formulas": {
+    "usd_total": "(E * p_entrada + (S + R) * p_saida) / 1.000.000",
+    "brl_total": "usd_total * PTAX de venda; arredondamento só na apresentação",
+    "reducao_maxima_cache": "E * (p_entrada - p_cache) / 1.000.000",
+    "razao_pro_flash": "estatística do Pro / mesma estatística do Flash",
+    "participacao_raciocinio": "soma(R * p_saida / 1.000.000) / soma(usd_total), por braço"
+  },
+  "tarifas_usd_por_milhao": {
+    "flash/entrada": "0.30",
+    "flash/saida_com_raciocinio": "2.50",
+    "flash/cache": "0.03",
+    "pro/entrada": "1.25",
+    "pro/saida_com_raciocinio": "10",
+    "pro/cache": "0.125"
+  },
+  "conferencia_tarifas_nas_fontes": {
+    "precos_gemini_api_wayback_20260830231358.html": {
+      "last_updated": "Last updated 2026-08-28 UTC.",
+      "trechos_encontrados": {
+        "flash/entrada": "$0.30 (text / image / video)",
+        "flash/saida_com_raciocinio": "$2.50",
+        "flash/cache": "$0.03 (text / image / video)",
+        "pro/entrada": "$1.25, prompts <= 200k tokens",
+        "pro/saida_com_raciocinio": "$10.00, prompts <= 200k tokens",
+        "pro/cache": "$0.125, prompts <= 200k tokens"
+      }
+    },
+    "precos_gemini_api_wayback_20260802003957.html.gz": {
+      "last_updated": "Last updated 2026-07-30 UTC.",
+      "trechos_encontrados": {
+        "flash/entrada": "$0.30 (text / image / video)",
+        "flash/saida_com_raciocinio": "$2.50",
+        "flash/cache": "$0.03 (text / image / video)",
+        "pro/entrada": "$1.25, prompts <= 200k tokens",
+        "pro/saida_com_raciocinio": "$10.00, prompts <= 200k tokens",
+        "pro/cache": "$0.125, prompts <= 200k tokens"
+      }
+    },
+    "precos_gemini_api_wayback_20261102112127.html.gz": {
+      "last_updated": "Last updated 2026-10-30 UTC.",
+      "trechos_encontrados": {
+        "flash/entrada": "$0.30 (text / image / video)",
+        "flash/saida_com_raciocinio": "$2.50",
+        "flash/cache": "$0.03 (text / image / video)",
+        "pro/entrada": "$1.25, prompts <= 200k tokens",
+        "pro/saida_com_raciocinio": "$10.00, prompts <= 200k tokens",
+        "pro/cache": "$0.125, prompts <= 200k tokens"
+      }
+    }
+  },
+  "documentacao_cache": {
+    "frase": "Implicit caching is enabled by default for all Gemini 2.5 and newer models.",
+    "minimo_tokens_cache_implicito": {
+      "flash": 2048,
+      "pro": 2048
+    },
+    "last_updated": "Last updated 2026-08-13 UTC."
+  },
+  "ptax": {
+    "20260828": {
+      "compra": "5.19990",
+      "venda": "5.20050",
+      "dataHoraCotacao": "2026-08-28 13:11:19.963529",
+      "arquivo": "ptax_bcb_2026-08-24_a_2026-09-04.json"
+    },
+    "20260831": {
+      "compra": "5.18100",
+      "venda": "5.18160",
+      "dataHoraCotacao": "2026-08-31 13:08:57.200562",
+      "arquivo": "ptax_bcb_2026-08-24_a_2026-09-04.json"
+    },
+    "20261203": {
+      "compra": "5.60590",
+      "venda": "5.60650",
+      "dataHoraCotacao": "2026-12-03 13:07:19.57246",
+      "arquivo": "ptax_bcb_2026-11-27_a_2026-12-04.json"
+    }
+  },
+  "cambio_principal": "20260828",
+  "versionadas": {
+    "flash": {
+      "n": 10,
+      "tokens_entrada": {
+        "n": 10,
+        "media": "4280.6",
+        "mediana": "4278",
+        "minimo": "3983",
+        "maximo": "4467",
+        "soma": "42806"
+      },
+      "tokens_saida_visivel": {
+        "n": 10,
+        "media": "1135.2",
+        "mediana": "1093.5",
+        "minimo": "888",
+        "maximo": "1437",
+        "soma": "11352"
+      },
+      "tokens_raciocinio": {
+        "n": 10,
+        "media": "4135.9",
+        "mediana": "4176.5",
+        "minimo": "2137",
+        "maximo": "6605",
+        "soma": "41359"
+      },
+      "usd_total": {
+        "n": 10,
+        "media": "0.01446193",
+        "mediana": "0.0141980",
+        "minimo": "0.0093734",
+        "maximo": "0.0214241",
+        "soma": "0.1446193"
+      },
+      "brl_total_ptax_principal": {
+        "n": 10,
+        "media": "0.075209266965",
+        "mediana": "0.073836699000",
+        "minimo": "0.048746366700",
+        "maximo": "0.111416032050",
+        "soma": "0.752092669650"
+      },
+      "participacao_raciocinio_no_custo": "0.71496335551340657851",
+      "participacao_saida_visivel_no_custo": "0.19623936777456397590",
+      "participacao_entrada_no_custo": "0.08879727671202944559",
+      "latencia_s": {
+        "n": 10,
+        "media": "28.7213",
+        "mediana": "25.9065",
+        "minimo": "15.279",
+        "maximo": "54.015",
+        "soma": "287.213"
+      },
+      "conferem": 323,
+      "total_numeros": 325,
+      "mediana_total_numeros": "32.5"
+    },
+    "pro": {
+      "n": 10,
+      "tokens_entrada": {
+        "n": 10,
+        "media": "4280.6",
+        "mediana": "4278",
+        "minimo": "3983",
+        "maximo": "4467",
+        "soma": "42806"
+      },
+      "tokens_saida_visivel": {
+        "n": 10,
+        "media": "917.5",
+        "mediana": "907.5",
+        "minimo": "834",
+        "maximo": "1027",
+        "soma": "9175"
+      },
+      "tokens_raciocinio": {
+        "n": 10,
+        "media": "3506.7",
+        "mediana": "3521",
+        "minimo": "3155",
+        "maximo": "3796",
+        "soma": "35067"
+      },
+      "usd_total": {
+        "n": 10,
+        "media": "0.04959275",
+        "mediana": "0.04943000",
+        "minimo": "0.04637375",
+        "maximo": "0.05320875",
+        "soma": "0.49592750"
+      },
+      "brl_total_ptax_principal": {
+        "n": 10,
+        "media": "0.2579070963750",
+        "mediana": "0.2570607150000",
+        "minimo": "0.2411666868750",
+        "maximo": "0.2767121043750",
+        "soma": "2.5790709637500"
+      },
+      "participacao_raciocinio_no_custo": "0.70709932399393056445",
+      "participacao_saida_visivel_no_custo": "0.18500688104612065272",
+      "participacao_entrada_no_custo": "0.10789379495994878284",
+      "latencia_s": {
+        "n": 10,
+        "media": "32.2406",
+        "mediana": "31.9325",
+        "minimo": "30.201",
+        "maximo": "34.843",
+        "soma": "322.406"
+      },
+      "conferem": 218,
+      "total_numeros": 218,
+      "mediana_total_numeros": "20"
+    }
+  },
+  "razao_pro_flash_usd": {
+    "media": "3.42919306067724017472",
+    "mediana": "3.48147626426257219327"
+  },
+  "descartadas": {
+    "flash": {
+      "n": 4,
+      "usd_total": {
+        "n": 4,
+        "media": "0.012838325",
+        "mediana": "0.01263965",
+        "minimo": "0.0109774",
+        "maximo": "0.0150966",
+        "soma": "0.0513533"
+      },
+      "brl_total_ptax_principal": {
+        "n": 4,
+        "media": "0.0667657091625",
+        "mediana": "0.065732499825",
+        "minimo": "0.057087968700",
+        "maximo": "0.078509868300",
+        "soma": "0.267062836650"
+      }
+    },
+    "pro": {
+      "n": 4,
+      "usd_total": {
+        "n": 4,
+        "media": "0.05083250",
+        "mediana": "0.0508825",
+        "minimo": "0.04895875",
+        "maximo": "0.05260625",
+        "soma": "0.20333000"
+      },
+      "brl_total_ptax_principal": {
+        "n": 4,
+        "media": "0.2643544162500",
+        "mediana": "0.264614441250",
+        "minimo": "0.2546099793750",
+        "maximo": "0.2735788031250",
+        "soma": "1.0574176650000"
+      }
+    },
+    "total": {
+      "n": 8,
+      "usd_soma": "0.25468330",
+      "brl_soma_ptax_principal": "1.3244805016500"
+    }
+  },
+  "geracoes_registradas": {
+    "flash": {
+      "n": 14,
+      "usd_soma": "0.1959726",
+      "brl_soma_ptax_principal": "1.019155506300"
+    },
+    "pro": {
+      "n": 14,
+      "usd_soma": "0.69925750",
+      "brl_soma_ptax_principal": "3.6364886287500"
+    },
+    "total": {
+      "n": 28,
+      "usd_soma": "0.89523010",
+      "brl_soma_ptax_principal": "4.6556441350500"
+    }
+  },
+  "cache_reducao_maxima_teorica": {
+    "flash": {
+      "tarifa_cache_usd_por_milhao": "0.03",
+      "reducao_maxima_usd": {
+        "n": 10,
+        "media": "0.001155762",
+        "mediana": "0.00115506",
+        "minimo": "0.00107541",
+        "maximo": "0.00120609",
+        "soma": "0.01155762"
+      },
+      "custo_com_cache_maximo_usd": {
+        "n": 10,
+        "media": "0.013306168",
+        "mediana": "0.013017425",
+        "minimo": "0.00821834",
+        "maximo": "0.02023691",
+        "soma": "0.13306168"
+      },
+      "reducao_maxima_relativa_media": "0.07991754904082650103"
+    },
+    "pro": {
+      "tarifa_cache_usd_por_milhao": "0.125",
+      "reducao_maxima_usd": {
+        "n": 10,
+        "media": "0.004815675",
+        "mediana": "0.00481275",
+        "minimo": "0.004480875",
+        "maximo": "0.005025375",
+        "soma": "0.048156750"
+      },
+      "custo_com_cache_maximo_usd": {
+        "n": 10,
+        "media": "0.044777075",
+        "mediana": "0.044608125",
+        "minimo": "0.041348375",
+        "maximo": "0.048727875",
+        "soma": "0.447770750"
+      },
+      "reducao_maxima_relativa_media": "0.09710441546395390455"
+    },
+    "razao_pro_flash_media_com_cache_maximo": "3.36513675462387067411"
+  },
+  "sensibilidade_cambial": {
+    "20260828": {
+      "papel": "principal",
+      "ptax_venda": "5.20050",
+      "flash": {
+        "n": 10,
+        "media": "0.075209266965",
+        "mediana": "0.073836699000",
+        "minimo": "0.048746366700",
+        "maximo": "0.111416032050",
+        "soma": "0.752092669650"
+      },
+      "pro": {
+        "n": 10,
+        "media": "0.2579070963750",
+        "mediana": "0.2570607150000",
+        "minimo": "0.2411666868750",
+        "maximo": "0.2767121043750",
+        "soma": "2.5790709637500"
+      },
+      "registradas_brl_soma": "4.6556441350500"
+    },
+    "20260831": {
+      "papel": "sensibilidade",
+      "ptax_venda": "5.18160",
+      "flash": {
+        "n": 10,
+        "media": "0.074935936488",
+        "mediana": "0.073568356800",
+        "minimo": "0.048569209440",
+        "maximo": "0.111011116560",
+        "soma": "0.749359364880"
+      },
+      "pro": {
+        "n": 10,
+        "media": "0.2569697934000",
+        "mediana": "0.2561264880000",
+        "minimo": "0.2402902230000",
+        "maximo": "0.2757064590000",
+        "soma": "2.5696979340000"
+      },
+      "registradas_brl_soma": "4.6387242861600"
+    },
+    "20261203": {
+      "papel": "sensibilidade",
+      "ptax_venda": "5.60650",
+      "flash": {
+        "n": 10,
+        "media": "0.081080810545",
+        "mediana": "0.079601087000",
+        "minimo": "0.052551967100",
+        "maximo": "0.120114216650",
+        "soma": "0.810808105450"
+      },
+      "pro": {
+        "n": 10,
+        "media": "0.2780417528750",
+        "mediana": "0.2771292950000",
+        "minimo": "0.2599944293750",
+        "maximo": "0.2983148568750",
+        "soma": "2.7804175287500"
+      },
+      "registradas_brl_soma": "5.0191075556500"
+    }
+  },
+  "resultados_originais_preservados": {
+    "fonte": "flash_pro/resumo_experimento_flash_pro.json (lido, sem alteração)",
+    "fidelidade_agregada": {
+      "flash": {
+        "conferem": 323,
+        "total_numeros": 325,
+        "taxa_pct": 99.3846
+      },
+      "pro": {
+        "conferem": 218,
+        "total_numeros": 218,
+        "taxa_pct": 100.0
+      }
+    },
+    "mediana_total_numeros": {
+      "flash": 32.5,
+      "pro": 20.0
+    },
+    "equivalentes_pelo_criterio_pre_registrado": false,
+    "observacao": "medidas de custo são descritivas e não alteram o veredito"
+  }
+}
