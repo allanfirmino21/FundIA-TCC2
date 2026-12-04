@@ -76,8 +76,9 @@ A verificação de 04/12/2026 foi feita na cópia privada de desenvolvimento (co
 `ec632c2`, não publicado). O repositório público tem todos os insumos: o código em `modulos/` e
 `frontend/`, a página offline, `frontend/package-lock.json`, os artefatos da terceira rodada em
 `avaliacao/validacao_manual/` e a resposta gravada na pasta da reauditoria. Os artefatos históricos
-são idênticos byte a byte; os arquivos de código têm o mesmo conteúdo, com fim de linha LF no
-público e CRLF na cópia privada. `correspondencia_repositorio_publico.json` registra essa
+são idênticos byte a byte; os arquivos de código têm o mesmo conteúdo, com fim de linha que depende
+do checkout (LF no repositório público; CRLF na maioria dos arquivos da cópia privada; o Git no
+Windows pode converter para CRLF). `correspondencia_repositorio_publico.json` registra essa
 conferência arquivo por arquivo.
 
 Numa cópia limpa do repositório público:
@@ -86,13 +87,16 @@ Numa cópia limpa do repositório público:
    `npm ci --prefix frontend`.
 2. Passos 1 a 3 da seção anterior (build, capturas, verificação).
 3. `python -I avaliacao/demonstracao_bancaria_2026-12/conferir_correspondencia.py`: espera-se
-   `CORRESPONDE`.
+   `CORRESPONDE`. Os hashes de referência estão fixos no script; o resultado não depende de
+   `verificacao_reexecucao.json`, que o passo 2 sobrescreve.
 
 Diferenças esperadas em relação aos arquivos publicados:
 
 - `verificacao_reexecucao.json`: `executado_em_utc`, `versoes.git_head` e `versoes.git_describe`
-  (outro commit) e `versoes.codigo_sha256` (bytes com LF); a situação, os hashes dos artefatos
-  históricos, as diferenças de métricas e as auditorias saem iguais;
+  (outro commit) e, conforme o fim de linha do checkout, parte de `versoes.codigo_sha256`; a
+  situação, os hashes dos artefatos históricos, as diferenças de métricas e as auditorias saem
+  iguais. Num clone limpo feito em 04/12/2026 (Windows, conversão para CRLF), só esses campos
+  mudaram, e as quatro capturas saíram com o mesmo SHA-256 das publicadas;
 - capturas: o SHA-256 pode mudar com outro navegador, sistema ou conjunto de fontes; o conteúdo se
   confere visualmente.
 

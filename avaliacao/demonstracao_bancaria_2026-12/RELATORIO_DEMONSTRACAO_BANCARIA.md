@@ -242,3 +242,8 @@ manifesto da época. Imagens, resultados numéricos e código não mudaram.
 5. **Publicação:** script `conferir_correspondencia.py` e resultado no repositório público
    (`correspondencia_repositorio_publico.json`); seção de reprodução a partir do repositório
    público no `LEIAME.md`; manifesto atualizado.
+6. **Correção do script de correspondência**, depois do primeiro commit da publicação (`4ca6b24`):
+   num clone limpo, a versão inicial lia as referências de `verificacao_reexecucao.json`, que a
+   reexecução sobrescreve, e não previa checkout com CRLF. A versão corrigida fixa os 13 hashes
+   registrados e aceita LF ou CRLF; acusou uma alteração plantada num teste. A versão inicial fica
+   no histórico do repositório.

@@ -1,7 +1,7 @@
 {
-  "executado_em_utc": "2026-12-04T19:50:06+00:00",
-  "checkout_head": "5fa151e4a2e55d709a426e0f8c58568aac6289e6",
-  "referencia": "verificacao_reexecucao.json (cópia privada, commit ec632c2)",
+  "executado_em_utc": "2026-12-04T19:53:40+00:00",
+  "checkout_head": "4ca6b24ed534c72d2b7341a82f368e5db7f6ffa9",
+  "referencia": "hashes registrados em verificacao_reexecucao.json (cópia privada, commit ec632c2), fixados neste script",
   "arquivos": {
     "avaliacao/reauditoria_auditor_21_2026-12-02/interface/respostas/bbas3_r3_v21.json": {
       "registrado_ec632c2": "8dffc00a3a97a778d81e85a5d872bbdab8ff14d0e008323831c0c0a732c742d2",
@@ -43,31 +43,31 @@
       "registrado_ec632c2": "8a38f084eca955dff2ef9c208ab9972859154b14a36f6273be842be412322c30",
       "sha256_checkout": "6e4618fc78fdc798bab2fc485dc5091223020c4c3e7ad1267d0d47a639814b7a",
       "sha256_conteudo_lf": "6e4618fc78fdc798bab2fc485dc5091223020c4c3e7ad1267d0d47a639814b7a",
-      "situacao": "mesmo conteúdo, fim de linha LF (registrado com CRLF)"
+      "situacao": "mesmo conteúdo; registrado com CRLF, checkout com LF"
     },
     "frontend/src/components/Analise.jsx": {
       "registrado_ec632c2": "de950c34fc4e17d968152569d2198a35d65e26def67faca008448f328d30cb14",
       "sha256_checkout": "a9e233765266b0b37d40f728eba5a3bc22d66ebc2d8b80f330827c50329503ed",
       "sha256_conteudo_lf": "a9e233765266b0b37d40f728eba5a3bc22d66ebc2d8b80f330827c50329503ed",
-      "situacao": "mesmo conteúdo, fim de linha LF (registrado com CRLF)"
+      "situacao": "mesmo conteúdo; registrado com CRLF, checkout com LF"
     },
     "frontend/src/offline.jsx": {
       "registrado_ec632c2": "68a72e769a707b0847fc5e90a1c4096ea575c134125460f4c8fd1c2436ce4b51",
       "sha256_checkout": "79f294583828e628a817921127bf29fb22e03f6bfe9e18e982673986f1662436",
       "sha256_conteudo_lf": "79f294583828e628a817921127bf29fb22e03f6bfe9e18e982673986f1662436",
-      "situacao": "mesmo conteúdo, fim de linha LF (registrado com CRLF)"
+      "situacao": "mesmo conteúdo; registrado com CRLF, checkout com LF"
     },
     "frontend/vite.offline.config.js": {
       "registrado_ec632c2": "213a8fd26f8a49f16581f79dcba376e9bba1e44f9953f7f04e804ac28df0298c",
       "sha256_checkout": "197e5b4364a59a0821858d20e354a5c44e5947c738045f04f86867f49af01895",
       "sha256_conteudo_lf": "197e5b4364a59a0821858d20e354a5c44e5947c738045f04f86867f49af01895",
-      "situacao": "mesmo conteúdo, fim de linha LF (registrado com CRLF)"
+      "situacao": "mesmo conteúdo; registrado com CRLF, checkout com LF"
     },
     "modulos/auditoria.py": {
       "registrado_ec632c2": "e71e2023d831be7661059f3ca211cf1138164ede3e7e78efdfcb8dfb5fff1e77",
       "sha256_checkout": "8fb9ab7161e585a025da88ff8a7b3969a6329afb728711507284b4ef925fceb8",
       "sha256_conteudo_lf": "8fb9ab7161e585a025da88ff8a7b3969a6329afb728711507284b4ef925fceb8",
-      "situacao": "mesmo conteúdo, fim de linha LF (registrado com CRLF)"
+      "situacao": "mesmo conteúdo; registrado com CRLF, checkout com LF"
     },
     "modulos/extracao.py": {
       "registrado_ec632c2": "29b0ca4bab74d37d06c81ede58c35fc0c97ec0657045db70a97a6a4be4bed1e7",
@@ -79,7 +79,7 @@
       "registrado_ec632c2": "7cd6dfc8538594c35f59f43b56f7aee7bc325a6eb360553ccc286a8a72b48fde",
       "sha256_checkout": "09eb2b6aa3a3926411134d3d23b2e44344c9d232006fed7a63bd6775105ffb8a",
       "sha256_conteudo_lf": "09eb2b6aa3a3926411134d3d23b2e44344c9d232006fed7a63bd6775105ffb8a",
-      "situacao": "mesmo conteúdo, fim de linha LF (registrado com CRLF)"
+      "situacao": "mesmo conteúdo; registrado com CRLF, checkout com LF"
     }
   },
   "falhas": [],
